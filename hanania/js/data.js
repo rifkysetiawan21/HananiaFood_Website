@@ -154,10 +154,12 @@ function kartuPesanan(p, isiTambahan) {
     .map(s => `<span class="${s === p.status ? "on" : ""}">${s}</span>`).join("");
   const butuh = p.tglButuh
     ? `<p class="sub">${ambil ? "Diambil sendiri" : "Diantar"}: <b>${fmtTanggal(p.tglButuh)}, pukul ${p.jamButuh}</b>${ambil ? "" : " ke " + p.alamat}</p>` : "";
+  const prod = p.produksi && p.produksi.status && p.produksi.status !== "Belum dijadwalkan"
+    ? `<p class="sub">Produksi: <b>${p.produksi.status}</b>${p.produksi.jadwal ? ", jadwal " + fmtTanggal(p.produksi.jadwal) : ""}${p.produksi.catatan ? ". Catatan: " + p.produksi.catatan : ""}</p>` : "";
   return `<div class="box">
     <div class="row sp"><b>${p.noInvoice} - ${p.namaPelanggan}</b><span class="lencana w">${p.status}</span></div>
     <div class="alur">${alur}</div>
-    <p class="sub">${ringkas}. ${rp(p.total)}</p>${butuh}${isiTambahan}</div>`;
+    <p class="sub">${ringkas}. ${rp(p.total)}</p>${butuh}${prod}${isiTambahan}</div>`;
 }
 function daftarPesanan(daftar, fungsiIsi, pesanKosong) {
   if (daftar.length === 0) return `<div class="kosong">${pesanKosong}</div>`;
