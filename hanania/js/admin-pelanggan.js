@@ -6,9 +6,9 @@ function pelanggan() { return db.users.filter(u => u.role === "pelanggan"); }
 function tampilStat() {
   const p = pelanggan(), menunggu = p.filter(u => u.aktif === false).length;
   document.getElementById("stat-pelanggan").innerHTML =
-    `<span>Total pelanggan: <b>${p.length}</b></span>
-     <span>Menunggu aktivasi: <b>${menunggu}</b></span>
-     <span>Aktif: <b>${p.length - menunggu}</b></span>`;
+    kpi("pelanggan", "Total pelanggan", p.length, "hijau") +
+    kpi("waktu", "Menunggu aktivasi", menunggu, "jingga") +
+    kpi("selesai", "Aktif", p.length - menunggu, "kuning");
 }
 function tampil() {
   const daftar = pelanggan();
@@ -18,7 +18,7 @@ function tampil() {
       const aktif = u.aktif !== false;
       return `<tr><td>${u.nama}</td><td>${u.username}</td><td>${u.alamat || "-"}</td>
         <td><span class="lencana ${aktif ? "" : "w"}">${aktif ? "Aktif" : "Menunggu aktivasi"}</span></td>
-        <td><button class="kecil ${aktif ? "bahaya" : ""}" onclick="ubahStatus('${u.username}')">${aktif ? "Nonaktifkan" : "Aktifkan"}</button></td></tr>`;
+        <td><label class="saklar"><input type="checkbox" role="switch" ${aktif ? "checked" : ""} aria-label="Akun ${u.nama} aktif" onchange="ubahStatus('${u.username}')"><span class="trek" aria-hidden="true"></span></label></td></tr>`;
     }).join("");
   tampilStat();
 }
