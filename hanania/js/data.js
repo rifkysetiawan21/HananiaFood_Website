@@ -133,6 +133,7 @@ function tampilNavbar() {
   const keluarBtn = nav.querySelector(".nav-keluar");
   if (keluarBtn) keluarBtn.addEventListener("click", keluar);
   perbaruiBadge();
+  tampilPopup();
 
   const tombol = document.querySelector(".menu-btn");
   if (!tombol) return;
@@ -155,6 +156,48 @@ function infoEstimasi(p) {
   if (p.serah === "Ambil" || !p.estimasiTiba || !["Siap Dikirim", "Dikirim"].includes(p.status)) return "";
   const tgl = p.jadwal || p.tglButuh;
   return `<p class="sub">Posisi kurir belum tersedia. Estimasi tiba: <b>${tgl ? fmtTanggal(tgl) + ", " : ""}pukul ${p.estimasiTiba} WIB</b></p>`;
+}
+
+// Popup pemberitahuan, tampil sekali per pesanan: pelanggan tahu pesanannya sudah diantar kurir,
+// admin tahu ada bukti antar yang perlu diverifikasi.
+function popupTertunda(u) {
+  const belum = (p, kunci) => p.status === "Terkirim" && !(p.dilihat && p.dilihat[kunci]);
+  if (u.role === "pelanggan") {
+    return db.pesanan.filter(p => p.pelanggan === u.username && belum(p, "pelanggan")).map(p => ({
+      p: p, kunci: "pelanggan", judul: "Pesanan sudah diantar",
+      teks: `Pesanan ${p.noInvoice} sudah diantar oleh kurir ${p.kurir}. Admin sedang memverifikasi bukti serah terima sebelum pesanan dinyatakan selesai.`,
+      tautan: "pesanan.html", label: "Lihat pesanan"
+    }));
+  }
+  if (u.role === "admin") {
+    return db.pesanan.filter(p => belum(p, "admin")).map(p => ({
+      p: p, kunci: "admin", judul: "Kurir sudah mengantar",
+      teks: `Kurir ${p.kurir} mengunggah bukti antar untuk ${p.noInvoice} (${p.namaPelanggan}). Mohon diverifikasi.`,
+      tautan: "admin-kirim.html", label: "Verifikasi sekarang"
+    }));
+  }
+  return [];
+}
+function tampilPopup() {
+  const u = userAktif();
+  if (!u || document.querySelector(".popup-latar")) return;
+  const antre = popupTertunda(u);
+  if (antre.length === 0) return;
+  const n = antre[0], latar = document.createElement("div");
+  latar.className = "popup-latar";
+  latar.innerHTML = `<div class="popup" role="dialog" aria-modal="true" aria-labelledby="popup-judul">
+    <h2 id="popup-judul">${n.judul}</h2><p>${n.teks}</p>
+    <div class="row"><a class="btn" href="${n.tautan}">${n.label}</a><button type="button" class="out" id="popup-tutup">Tutup</button></div></div>`;
+  document.body.appendChild(latar);
+  const tutup = () => {
+    n.p.dilihat = n.p.dilihat || {}; n.p.dilihat[n.kunci] = true; simpan();
+    latar.remove(); document.removeEventListener("keydown", esc); tampilPopup();
+  };
+  const esc = e => { if (e.key === "Escape") tutup(); };
+  document.addEventListener("keydown", esc);
+  latar.querySelector("#popup-tutup").addEventListener("click", tutup);
+  latar.querySelector("a.btn").addEventListener("click", () => { n.p.dilihat = n.p.dilihat || {}; n.p.dilihat[n.kunci] = true; simpan(); });
+  latar.querySelector("#popup-tutup").focus();
 }
 
 function kartuPesanan(p, isiTambahan) {
