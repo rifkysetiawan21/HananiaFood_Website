@@ -198,7 +198,9 @@
 
 #alasan {
   background: var(--tinta);
-  color: var(--jingga-muda)
+  color: var(--jingga-muda);
+  min-height: 0;
+  padding-block: 64px
 }
 
 #alasan h2 {
@@ -210,20 +212,18 @@
 }
 
 .alasan {
-  flex: 1;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 24px
+  gap: 32px
 }
 
 .alasan article {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 24px;
+  justify-content: flex-start;
+  gap: 12px;
   border-top: 3px solid var(--jingga-muda);
-  padding-top: 20px;
-  min-height: 260px
+  padding-top: 20px
 }
 
 .alasan h3 {
@@ -234,16 +234,14 @@
 }
 
 .alasan .ikon {
-  flex: 1;
   display: grid;
-  place-items: center;
-  min-height: 0
+  place-items: center start
 }
 
 .alasan .ikon img {
   display: block;
   width: auto;
-  height: clamp(130px, 15vw, 200px);
+  height: clamp(84px, 9vw, 112px);
   max-width: 100%
 }
 
