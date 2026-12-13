@@ -76,6 +76,23 @@ function hargaMenu(m) {
   return total * (1 - m.diskon / 100);
 }
 
+// Menu dianggap tersedia kalau statusnya tersedia dan (untuk paket) semua isinya juga tersedia.
+function menuTersedia(m) {
+  if (!m || !m.tersedia) return false;
+  if (m.kategori === "Paket") return m.isi.every(id => { const x = cariMenu(id); return x && x.tersedia; });
+  return true;
+}
+function lencanaStok(m) {
+  return menuTersedia(m) ? `<span class="lencana">Tersedia</span>` : `<span class="lencana r">Tidak tersedia</span>`;
+}
+// Ringkasan ketersediaan untuk daftar item {id, jumlah}: dipakai di keranjang dan checkout.
+function ringkasStok(items) {
+  const habis = items.filter(i => !menuTersedia(cariMenu(i.id)));
+  return habis.length === 0
+    ? `<span class="lencana">Semua item tersedia</span>`
+    : `<span class="lencana r">${habis.length} item tidak tersedia</span> Hapus item tersebut dari keranjang untuk melanjutkan.`;
+}
+
 function userAktif() { return db.users.find(u => u.username === db.sesi) || null; }
 function wajibLogin(role) {
   const u = userAktif();

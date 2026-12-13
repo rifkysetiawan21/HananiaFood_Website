@@ -5,7 +5,7 @@ function tampil() {
   const kat = document.getElementById("kat").value;
   let html = "";
   db.menu.forEach(m => {
-    if (!m.tersedia || !m.nama.toLowerCase().includes(kata) || (kat && m.kategori !== kat)) return;
+    if (!menuTersedia(m) || !m.nama.toLowerCase().includes(kata) || (kat && m.kategori !== kat)) return;
     html += `<div class="kartu-menu">
       <div class="foto ${m.kategori.split(' ').pop()}"><img src="${fotoMenu(m)}" alt="${m.nama}" width="800" height="600" loading="lazy" data-kat="${m.kategori}"></div>
       <div class="isi"><h3>${m.nama}</h3><p>${m.deskripsi}</p>
