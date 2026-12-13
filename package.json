@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "scripts": {
+    "css": "tailwindcss -i src/tailwind.css -o hanania/css/tailwind.css --minify",
+    "css:pantau": "tailwindcss -i src/tailwind.css -o hanania/css/tailwind.css --watch"
+  },
+  "devDependencies": { "tailwindcss": "3.4.17" }
+}
