@@ -147,6 +147,13 @@ function tampilNavbar() {
   window.matchMedia("(min-width: 961px)").addEventListener("change", e => { if (e.matches) atur(false); });
 }
 
+// Posisi kurir belum bisa dilacak, jadi yang ditampilkan estimasi jam tiba. Dipakai di halaman pelanggan, admin, dan kurir.
+function infoEstimasi(p) {
+  if (p.serah === "Ambil" || !p.estimasiTiba || !["Siap Dikirim", "Dikirim"].includes(p.status)) return "";
+  const tgl = p.jadwal || p.tglButuh;
+  return `<p class="sub">Posisi kurir belum tersedia. Estimasi tiba: <b>${tgl ? fmtTanggal(tgl) + ", " : ""}pukul ${p.estimasiTiba} WIB</b></p>`;
+}
+
 function kartuPesanan(p, isiTambahan) {
   const ringkas = p.detail.map(d => d.nama + " x" + d.jumlah).join(", ");
   const ambil = p.serah === "Ambil";
@@ -159,7 +166,7 @@ function kartuPesanan(p, isiTambahan) {
   return `<div class="box">
     <div class="row sp"><b>${p.noInvoice} - ${p.namaPelanggan}</b><span class="lencana w">${p.status}</span></div>
     <div class="alur">${alur}</div>
-    <p class="sub">${ringkas}. ${rp(p.total)}</p>${butuh}${prod}${isiTambahan}</div>`;
+    <p class="sub">${ringkas}. ${rp(p.total)}</p>${butuh}${prod}${infoEstimasi(p)}${isiTambahan}</div>`;
 }
 function daftarPesanan(daftar, fungsiIsi, pesanKosong) {
   if (daftar.length === 0) return `<div class="kosong">${pesanKosong}</div>`;
