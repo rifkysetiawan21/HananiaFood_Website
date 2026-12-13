@@ -1,0 +1,191 @@
+/* Semua @media: responsif, reduced-motion, print. Muat paling akhir. */
+
+@media(max-width:1000px) {
+  .alasan {
+    grid-template-columns: 1fr
+  }
+  .alasan article {
+    min-height: 0;
+    display: grid;
+    grid-template-columns: clamp(84px, 18vw, 130px) minmax(0, 1fr);
+    grid-template-areas: "ikon judul" "ikon teks";
+    align-content: center;
+    align-items: center;
+    gap: 8px 20px
+  }
+  .alasan article h3 {
+    grid-area: judul;
+    align-self: end
+  }
+  .alasan article p {
+    grid-area: teks;
+    align-self: start
+  }
+  .alasan .ikon {
+    grid-area: ikon
+  }
+  .alasan .ikon img {
+    width: 100%;
+    height: auto
+  }
+  .dua {
+    grid-template-columns: 1fr
+  }
+  .dua #checkout {
+    position: static
+  }
+}
+
+@media(max-width:960px) {
+  .menu-btn {
+    display: inline-flex
+  }
+  header nav {
+    display: none
+  }
+  body.menu-buka header nav {
+    display: flex;
+    position: fixed;
+    top: var(--tinggi-header);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    background: #fff;
+    padding: 20px var(--pad);
+    overflow: auto;
+    z-index: 4
+  }
+  body.menu-buka header nav a,
+  body.menu-buka header nav button.nav-keluar {
+    min-height: 56px;
+    font-size: 1.15rem;
+    padding: 0 16px
+  }
+  body.menu-buka header nav a::after {
+    display: none
+  }
+}
+
+@media(max-width:960px) {
+  body.nav-ringkas .menu-btn {
+    display: none
+  }
+  body.nav-ringkas header nav {
+    display: flex
+  }
+}
+
+@media(max-width:480px) {
+  .logo {
+    font-size: 1.05rem;
+    gap: 8px
+  }
+  .logo img {
+    height: 38px
+  }
+  .auth-side .logo img {
+    height: 40px
+  }
+  .alasan article {
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 6px 14px
+  }
+  header .wrap {
+    gap: 8px
+  }
+  nav a {
+    padding: 0 10px
+  }
+}
+
+@media(max-width:900px) {
+  .grid-menu {
+    grid-template-columns: repeat(2, 1fr)
+  }
+  footer .dalam {
+    grid-template-columns: 1fr
+  }
+}
+
+@media(max-width:760px) {
+  body.auth {
+    grid-template-columns: 1fr
+  }
+  .auth-side {
+    padding: 28px 24px
+  }
+  .auth-side h2 {
+    font-size: 1.5rem
+  }
+  .auth-side small {
+    display: none
+  }
+  .langkah li {
+    grid-template-columns: 64px 1fr;
+    gap: 4px 16px;
+    padding-block: 18px
+  }
+  .langkah p {
+    grid-column: 2
+  }
+  .hero .aksi-hero .btn {
+    width: 100%
+  }
+}
+
+@media(max-width:600px) {
+  .seksi {
+    padding-block: 48px
+  }
+  .grid-menu {
+    grid-template-columns: 1fr
+  }
+  .item {
+    grid-template-columns: 56px 1fr
+  }
+  .item .k {
+    width: 56px;
+    height: 56px
+  }
+  .aksi {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between
+  }
+  .kartu-menu .bawah button {
+    width: 100%
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior: auto
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important
+  }
+  .kartu-menu:hover,
+  .kartu-menu:hover .foto img,
+  button:hover,
+  .btn:hover {
+    transform: none
+  }
+}
+
+@media print {
+  header,
+  footer,
+  .bar,
+  button,
+  #toast,
+  .skip {
+    display: none !important
+  }
+}

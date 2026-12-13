@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id" data-type="service" data-radius="soft" data-buttons="solid">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kelola Pelanggan - Hanania Food</title>
+  <meta name="description" content="Verifikasi dan aktivasi akun pelanggan.">
+  <meta name="page-type" content="service">
+  <meta name="site-kind" content="other">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/png" href="img/brand/hanania-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="skip" href="#utama">Lewati ke isi halaman</a>
+  <header>
+    <div class="wrap">
+      <a class="logo" href="index.html" aria-label="Hanania Food - beranda"><img src="img/brand/hanania-logo.png" alt="Hanania Food" width="907" height="311"></a>
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav" aria-label="Utama"></nav>
+    </div>
+  </header>
+  <main id="utama">
+    <section class="halaman">
+      <div class="wrap">
+        <h1>Kelola pelanggan</h1>
+        <p class="sub">Aktifkan akun pelanggan baru agar bisa masuk dan memesan.</p>
+        <div class="box stat" id="stat-pelanggan"></div>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr><th>Nama</th><th>Username</th><th>Alamat</th><th>Status</th><th>Aksi</th></tr>
+            </thead>
+            <tbody id="isi"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="toast" role="status"></div>
+  <script src="js/data.js"></script>
+  <script src="js/admin-pelanggan.js"></script>
+</body>
+</html>

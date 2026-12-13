@@ -1,0 +1,500 @@
+/* Gaya dasar, dipakai semua halaman: warna & variabel, tipografi, tombol, form, kartu (.box), tabel, lencana, toast, logo. */
+
+[hidden] {
+  display: none !important
+}
+
+:root {
+  --tinta: #486C2F;
+  --tinta-2: #3a5826;
+  --jingga: #8B2626;
+  --jingga-gelap: #6e1e1e;
+  --kunyit: #EF6905;
+  --terra: #8B2626;
+  --spice: #8B2626;
+  --spice-gelap: #6e1e1e;
+  --jingga-muda: #F1E5A1;
+  --latar: #FBF7DF;
+  --putih: #FFFFFF;
+  --teks: #1d2a17;
+  --teks-gelap: #121c0d;
+  --abu: #4d5a45;
+  --garis: #e4dfbf;
+  --merah: #8B2626;
+  --hijau: #486C2F;
+  --hijau-muda: #e3ecd9;
+  --font: "Plus Jakarta Sans", system-ui, Arial, sans-serif;
+  --r: 16px;
+  --r-s: 10px;
+  --pad: clamp(18px, 4vw, 32px);
+  --maks: 1200px;
+  --tinggi-header: 64px;
+}
+
+* {
+  box-sizing: border-box
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--tinggi-header) + 8px)
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--latar);
+  color: var(--teks);
+  line-height: 1.6;
+  font-size: 16px
+}
+
+h1,
+h2,
+h3,
+.logo {
+  font-family: var(--font);
+  color: var(--tinta)
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -.02em;
+  margin: 0 0 8px
+}
+
+h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 26px 0 10px
+}
+
+h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0
+}
+
+.sub {
+  color: var(--abu);
+  margin: 0 0 22px;
+  max-width: 60ch
+}
+
+a {
+  color: var(--jingga-gelap);
+  font-weight: 600
+}
+
+.wrap {
+  width: min(100% - 2 * var(--pad), var(--maks));
+  margin-inline: auto
+}
+
+main p a,
+.kosong a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  background: linear-gradient(currentColor, currentColor) 0 100%/0 2px no-repeat;
+  transition: background-size .2s
+}
+
+main p a:hover,
+.kosong a:hover {
+  background-size: 100% 2px
+}
+
+:focus-visible {
+  outline: 3px solid var(--tinta);
+  outline-offset: 2px
+}
+
+.skip {
+  position: absolute;
+  left: var(--pad);
+  top: -120px;
+  z-index: 30;
+  background: var(--tinta);
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: var(--r-s);
+  text-decoration: none
+}
+
+.skip:focus {
+  top: 8px;
+  outline-color: var(--jingga-muda)
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap
+}
+
+.logo {
+  font-weight: 800;
+  font-size: 1.2rem;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  white-space: nowrap
+}
+
+.logo img {
+  display: block;
+  height: 46px;
+  width: auto;
+  max-width: 100%
+}
+
+button,
+.btn {
+  font: inherit;
+  font-weight: 700;
+  min-height: 44px;
+  border: 1.5px solid transparent;
+  border-radius: var(--r-s);
+  padding: 10px 20px;
+  background: var(--jingga);
+  color: #fff;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background .15s, transform .1s, border-color .15s
+}
+
+button:hover,
+.btn:hover {
+  background: var(--jingga-gelap);
+  transform: translateY(-1px)
+}
+
+button:active,
+.btn:active {
+  transform: translateY(1px) scale(.98)
+}
+
+button.alt {
+  background: var(--jingga)
+}
+
+button.alt:hover {
+  background: var(--jingga-gelap)
+}
+
+button.out,
+.btn.out {
+  background: var(--putih);
+  color: var(--tinta);
+  border-color: var(--garis)
+}
+
+button.out:hover,
+.btn.out:hover {
+  background: var(--latar);
+  border-color: var(--tinta)
+}
+
+button.bahaya {
+  background: var(--putih);
+  color: var(--merah);
+  border-color: #e8b9b4
+}
+
+button.bahaya:hover {
+  background: #fbeceb;
+  border-color: var(--merah)
+}
+
+button.kecil {
+  padding: 8px 16px;
+  font-size: .9rem
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+  align-items: end
+}
+
+.bar label {
+  display: grid;
+  gap: 4px;
+  font-weight: 600;
+  font-size: .88rem
+}
+
+.bar label.cari {
+  flex: 1;
+  min-width: 200px
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  padding: 10px 14px;
+  min-height: 44px;
+  border: 1.5px solid var(--garis);
+  border-radius: var(--r-s);
+  background: #fff;
+  min-width: 0;
+  color: var(--teks)
+}
+
+textarea {
+  min-height: 96px
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--tinta);
+  outline: 0;
+  box-shadow: 0 0 0 3px var(--jingga-muda)
+}
+
+input[type=checkbox] {
+  width: 22px;
+  min-height: 22px;
+  height: 22px;
+  flex: none;
+  accent-color: var(--jingga)
+}
+
+form.f {
+  display: grid;
+  gap: 14px;
+  max-width: 420px
+}
+
+form.f label {
+  font-weight: 600;
+  font-size: .92rem;
+  display: grid;
+  gap: 6px
+}
+
+form.f label.cek {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-weight: 500;
+  color: var(--abu);
+  min-height: 44px
+}
+
+.hero-foto {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden
+}
+
+.hero-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block
+}
+
+.stand {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  letter-spacing: -.02em;
+  color: var(--tinta);
+  text-align: center;
+  padding: 12px
+}
+
+.hrg {
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--tinta);
+  white-space: nowrap
+}
+
+.halaman {
+  padding-block: 40px 80px
+}
+
+.box {
+  background: #fff;
+  border: 1px solid var(--garis);
+  border-radius: var(--r);
+  padding: 20px;
+  margin-bottom: 14px
+}
+
+.box.stat {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  background: var(--jingga-muda);
+  color: var(--teks);
+  border-color: var(--jingga-muda)
+}
+
+.box.stat b {
+  color: var(--tinta)
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-top: 10px
+}
+
+.row label {
+  display: grid;
+  gap: 4px;
+  font-weight: 600;
+  font-size: .88rem
+}
+
+.row.sp {
+  justify-content: space-between;
+  margin-top: 0
+}
+
+.lencana {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 99px;
+  font-size: .82rem;
+  font-weight: 700;
+  background: var(--hijau-muda);
+  color: var(--hijau)
+}
+
+.lencana.w {
+  background: var(--jingga-muda);
+  color: var(--spice-gelap)
+}
+
+.lencana.r {
+  background: #f6dedb;
+  color: var(--spice-gelap)
+}
+
+.alur {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  font-size: .82rem;
+  margin: 10px 0
+}
+
+.alur span {
+  padding: 2px 10px;
+  border-radius: 99px;
+  background: var(--latar);
+  color: var(--abu)
+}
+
+.alur span.on {
+  background: var(--tinta);
+  color: #fff;
+  font-weight: 700
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border: 1px solid var(--garis);
+  border-radius: var(--r);
+  overflow: hidden
+}
+
+th,
+td {
+  text-align: left;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--garis);
+  font-size: .95rem
+}
+
+th {
+  background: var(--latar);
+  color: var(--tinta)
+}
+
+.scroll {
+  overflow-x: auto
+}
+
+.kosong {
+  text-align: center;
+  color: var(--abu);
+  padding: 40px 14px;
+  background: #fff;
+  border: 2px dashed var(--garis);
+  border-radius: var(--r)
+}
+
+#toast {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--tinta);
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: var(--r-s);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s;
+  max-width: 90vw;
+  font-weight: 500;
+  z-index: 20
+}
+
+#toast.on {
+  opacity: 1
+}
+
+.popup-latar {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(18, 28, 13, .55)
+}
+
+.popup {
+  width: 100%;
+  max-width: 420px;
+  padding: 24px;
+  background: #fff;
+  border-radius: var(--r);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .25)
+}
+
+.popup h2 {
+  margin-top: 0
+}
