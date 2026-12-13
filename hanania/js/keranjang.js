@@ -1,9 +1,8 @@
 tampilNavbar();
 
 const user = wajibLogin("pelanggan");
-document.getElementById("alamat").value = user.alamat || "";
 
-function ambilKeranjang() { return (db.keranjang[user.username] || []).filter(i => cariMenu(i.id)); }
+function ambilKeranjang() { if (!user) return []; return (db.keranjang[user.username] || []).filter(i => cariMenu(i.id)); }
 
 function tampil() {
   const k = ambilKeranjang();
@@ -30,22 +29,5 @@ function ubah(id, selisih) {
   db.keranjang[user.username] = k.filter(x => x.jumlah > 0);
   simpan(); tampil();
 }
-function buatPesanan(e) {
-  e.preventDefault();
-  if (ambilKeranjang().some(i => !cariMenu(i.id).tersedia)) { toast("Ada menu yang sedang kosong. Hapus dulu dari keranjang."); return; }
-  const detail = ambilKeranjang().map(i => ({ nama: cariMenu(i.id).nama, jumlah: i.jumlah, harga: hargaMenu(cariMenu(i.id)) }));
-  const total = detail.reduce((t, d) => t + d.harga * d.jumlah, 0);
-  const alamat = bersihkan(document.getElementById("alamat").value);
-  user.alamat = alamat;
-  db.pesanan.push({
-    id: db.nextPesanan, noInvoice: "INV-" + String(db.nextPesanan).padStart(4, "0"),
-    pelanggan: user.username, namaPelanggan: user.nama, detail: detail, alamat: alamat,
-    tanggal: new Date().toISOString(), total: total, metode: document.getElementById("metode").value,
-    status: "Menunggu Pembayaran", bukti: "", catatan: "", kurir: "", jadwal: ""
-  });
-  db.nextPesanan++; db.keranjang[user.username] = [];
-  simpan(); location.href = "pesanan.html";
-}
 tampil();
 
-document.querySelector("form.f").addEventListener("submit", buatPesanan);

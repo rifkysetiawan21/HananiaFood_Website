@@ -1,0 +1,153 @@
+/* Khusus login.html dan daftar.html: panel samping, kotak form, tautan kembali, info akun demo. */
+
+.auth-box a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  background: linear-gradient(currentColor, currentColor) 0 100%/0 2px no-repeat;
+  transition: background-size .2s
+}
+
+.auth-box a:hover {
+  background-size: 100% 2px
+}
+
+body.auth {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr
+}
+
+.auth-side {
+  position: relative;
+  isolation: isolate;
+  background: var(--tinta);
+  color: #fff;
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px
+}
+
+.auth-side::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(18, 30, 13, .6)
+}
+
+.auth-side.tanpa-foto::before,
+.auth-side.tanpa-foto .hero-foto {
+  display: none
+}
+
+.auth-side h2,
+.auth-side p {
+  text-shadow: 0 1px 10px rgba(0, 0, 0, .35)
+}
+
+.auth-side .logo {
+  color: #fff
+}
+
+.auth-side .logo {
+  align-self: flex-start;
+  background: var(--putih);
+  border-radius: var(--r-s);
+  padding: 6px 14px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, .25)
+}
+
+.auth-side .logo img {
+  height: 48px
+}
+
+.auth-side h2 {
+  color: #fff;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  line-height: 1.2;
+  margin: 0 0 12px;
+  max-width: 16ch
+}
+
+.auth-side p {
+  color: var(--jingga-muda);
+  max-width: 38ch;
+  margin: 0
+}
+
+.auth-side small {
+  color: var(--jingga-muda)
+}
+
+.auth-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  background: #fff
+}
+
+.auth-box {
+  width: 100%;
+  max-width: 400px
+}
+
+.auth-box h1 {
+  font-size: 1.7rem
+}
+
+.auth-box form.f {
+  max-width: none;
+  margin-top: 20px
+}
+
+.auth-box button {
+  width: 100%;
+  padding: 13px
+}
+
+.auth-box button.tautan {
+  background: none;
+  color: var(--abu);
+  font-weight: 500;
+  font-size: .88rem;
+  padding: 4px;
+  text-decoration: underline;
+  border-color: transparent
+}
+
+.auth-box button.tautan:hover {
+  background: none;
+  color: var(--tinta);
+  transform: none
+}
+
+.auth-alt {
+  margin-top: 22px;
+  text-align: center;
+  color: var(--abu);
+  font-size: .92rem
+}
+
+.auth-back {
+  display: inline-block;
+  margin-bottom: 22px;
+  font-size: .88rem;
+  color: var(--abu);
+  text-decoration: none;
+  font-weight: 500
+}
+
+.demo {
+  background: var(--latar);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: .84rem;
+  color: var(--abu);
+  margin-top: 18px
+}

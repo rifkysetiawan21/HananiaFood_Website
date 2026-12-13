@@ -1,4 +1,7 @@
-const STATUS = ["Menunggu Pembayaran", "Menunggu Verifikasi", "Diterima", "Diproses", "Siap Dikirim", "Dikirim", "Selesai"];
+const STATUS = ["Menunggu Pembayaran", "Menunggu Verifikasi", "Diterima", "Diproses", "Siap Dikirim", "Siap Diambil", "Dikirim", "Selesai"];
+
+// Aturan layanan (jam layanan masih asumsi, sama dengan teks di footer beranda)
+const LAYANAN = { jamBuka: "08:00", jamTutup: "17:00", hariLibur: [0], hariMinimal: 1 }; // 0 = Minggu, H-1 = 1 hari
 
 const DATA_AWAL = {
   sesi: null,
@@ -20,7 +23,7 @@ const DATA_AWAL = {
   pesanan: []
 };
 
-const KONTAK = { email: "halo@hanania-food.example" };
+const KONTAK = { email: "halo@hanania-food.example", alamat: "Jl. Contoh, Gubeng, Surabaya" };
 function kirimEmail(subjek) { location.href = "mailto:" + KONTAK.email + "?subject=" + encodeURIComponent(subjek); }
 
 let db = JSON.parse(localStorage.getItem("hanania")) || DATA_AWAL;
@@ -38,6 +41,13 @@ function perbaruiBadge() {
   if (lbl) lbl.textContent = n ? ", " + n + " item" : "";
 }
 
+function tglLokal(d) {
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+function tglMinimal() { const d = new Date(); d.setDate(d.getDate() + LAYANAN.hariMinimal); return tglLokal(d); }
+function fmtTanggal(str) {
+  return new Date(str + "T00:00").toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+}
 function rp(angka) { return "Rp" + Math.round(angka).toLocaleString("id-ID"); }
 function cariMenu(id) { return db.menu.find(m => m.id === id); }
 function cariPesanan(id) { return db.pesanan.find(p => p.id === id); }
@@ -91,7 +101,7 @@ function tampilNavbar() {
   if (!u) menu.push(["login.html", "Masuk"], ["daftar.html", "Daftar"]);
   if (u && u.role === "pelanggan") menu.push(["keranjang.html", "Keranjang"], ["pesanan.html", "Pesanan saya"]);
   if (u && u.role === "kurir") menu = [["kurir.html", "Tugas antar"]];
-  if (u && u.role === "admin") menu = [["admin-menu.html", "Kelola menu"], ["admin-bayar.html", "Verifikasi bayar"], ["admin-produksi.html", "Produksi"], ["admin-kirim.html", "Pengiriman"], ["admin-laporan.html", "Laporan"]];
+  if (u && u.role === "admin") menu = [["admin-dashboard.html", "Dashboard"], ["admin-pelanggan.html", "Pelanggan"], ["admin-menu.html", "Kelola menu"], ["admin-bayar.html", "Verifikasi bayar"], ["admin-produksi.html", "Produksi"], ["admin-kirim.html", "Pengiriman"], ["admin-laporan.html", "Laporan"]];
   const halaman = location.pathname.split("/").pop() || "index.html";
   let html = menu.map(([url, nama]) => {
     const isi = url === "keranjang.html"
@@ -122,11 +132,15 @@ function tampilNavbar() {
 
 function kartuPesanan(p, isiTambahan) {
   const ringkas = p.detail.map(d => d.nama + " x" + d.jumlah).join(", ");
-  const alur = STATUS.map(s => `<span class="${s === p.status ? "on" : ""}">${s}</span>`).join("");
+  const ambil = p.serah === "Ambil";
+  const alur = STATUS.filter(s => ambil ? s !== "Siap Dikirim" && s !== "Dikirim" : s !== "Siap Diambil")
+    .map(s => `<span class="${s === p.status ? "on" : ""}">${s}</span>`).join("");
+  const butuh = p.tglButuh
+    ? `<p class="sub">${ambil ? "Diambil sendiri" : "Diantar"}: <b>${fmtTanggal(p.tglButuh)}, pukul ${p.jamButuh}</b>${ambil ? "" : " ke " + p.alamat}</p>` : "";
   return `<div class="box">
     <div class="row sp"><b>${p.noInvoice} - ${p.namaPelanggan}</b><span class="lencana w">${p.status}</span></div>
     <div class="alur">${alur}</div>
-    <p class="sub">${ringkas}. ${rp(p.total)}</p>${isiTambahan}</div>`;
+    <p class="sub">${ringkas}. ${rp(p.total)}</p>${butuh}${isiTambahan}</div>`;
 }
 function daftarPesanan(daftar, fungsiIsi, pesanKosong) {
   if (daftar.length === 0) return `<div class="kosong">${pesanKosong}</div>`;
