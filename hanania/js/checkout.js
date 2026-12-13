@@ -27,16 +27,17 @@ function tampilRingkasan() {
   if (k.length === 0) { location.href = "keranjang.html"; return; }
   let total = 0;
   document.getElementById("ringkasan").innerHTML = k.map(i => {
-    const m = cariMenu(i.id), sub = hargaMenu(m) * i.jumlah;
-    if (m.tersedia) total += sub;
-    return `<div class="row sp"><span>${m.nama} x ${i.jumlah}</span><b>${m.tersedia ? rp(sub) : "Menu kosong"}</b></div>`;
-  }).join("");
+    const m = cariMenu(i.id), sub = hargaMenu(m) * i.jumlah, ada = menuTersedia(m);
+    if (ada) total += sub;
+    return `<div class="row sp"><span>${m.nama} x ${i.jumlah} ${lencanaStok(m)}</span><b>${ada ? rp(sub) : "Menu kosong"}</b></div>`;
+  }).join("") + `<p class="sub" role="status">${ringkasStok(k)}</p>`;
+  document.querySelector("form.f button").disabled = k.some(i => !menuTersedia(cariMenu(i.id)));
   document.getElementById("total").textContent = rp(total);
 }
 
 function buatPesanan(e) {
   e.preventDefault();
-  if (ambilKeranjang().some(i => !cariMenu(i.id).tersedia)) { toast("Ada menu yang sedang kosong. Hapus dulu dari keranjang."); return; }
+  if (ambilKeranjang().some(i => !menuTersedia(cariMenu(i.id)))) { toast("Ada menu yang sedang kosong. Hapus dulu dari keranjang."); return; }
   const detail = ambilKeranjang().map(i => ({ nama: cariMenu(i.id).nama, jumlah: i.jumlah, harga: hargaMenu(cariMenu(i.id)) }));
   const total = detail.reduce((t, d) => t + d.harga * d.jumlah, 0);
   const serah = elSerah.value, tglButuh = elTgl.value, jamButuh = elJam.value;
