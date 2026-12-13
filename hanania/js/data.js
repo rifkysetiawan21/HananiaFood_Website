@@ -118,7 +118,7 @@ function tampilNavbar() {
   if (!u) menu.push(["login.html", "Masuk"], ["daftar.html", "Daftar"]);
   if (u && u.role === "pelanggan") menu.push(["keranjang.html", "Keranjang"], ["pesanan.html", "Pesanan saya"]);
   if (u && u.role === "kurir") menu = [["kurir.html", "Tugas antar"]];
-  if (u && u.role === "admin") menu = [["admin-dashboard.html", "Dashboard"], ["admin-pelanggan.html", "Pelanggan"], ["admin-menu.html", "Kelola menu"], ["admin-bayar.html", "Verifikasi bayar"], ["admin-produksi.html", "Produksi"], ["admin-kirim.html", "Pengiriman"], ["admin-laporan.html", "Laporan"]];
+  if (u && u.role === "admin") menu = [["admin-dashboard.html", "Dashboard"], ["admin-pesanan.html", "Pesanan"], ["admin-pelanggan.html", "Pelanggan"], ["admin-menu.html", "Kelola menu"], ["admin-bayar.html", "Verifikasi bayar"], ["admin-produksi.html", "Produksi"], ["admin-kirim.html", "Pengiriman"], ["admin-laporan.html", "Laporan"]];
   const halaman = location.pathname.split("/").pop() || "index.html";
   let html = menu.map(([url, nama]) => {
     const isi = url === "keranjang.html"
