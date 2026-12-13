@@ -30,19 +30,18 @@
     <section class="halaman">
       <div class="wrap">
         <h1>Dashboard admin</h1>
+        <p class="sub">Ringkasan dari pesanan yang sudah selesai. Pesanan yang masih berjalan ada di halaman Pesanan.</p>
         <div class="box stat" id="stat"></div>
-        <h2>Penjualan 7 hari terakhir</h2>
+        <h2>Produk paling laris</h2>
         <div class="scroll"><table>
-          <thead><tr><th>Tanggal</th><th>Pesanan selesai</th><th>Penjualan</th></tr></thead>
-          <tbody id="mingguan"></tbody>
+          <thead><tr><th>Peringkat</th><th>Produk</th><th>Terjual</th><th>Pendapatan</th></tr></thead>
+          <tbody id="laris"></tbody>
         </table></div>
-        <h2>Transaksi 30 hari terakhir</h2>
+        <h2>Transaksi selesai 30 hari terakhir</h2>
         <div class="scroll"><table>
-          <thead><tr><th>Invoice</th><th>Pelanggan</th><th>Tanggal</th><th>Total</th><th>Status</th></tr></thead>
+          <thead><tr><th>Invoice</th><th>Pelanggan</th><th>Tanggal selesai</th><th>Total</th></tr></thead>
           <tbody id="bulanan"></tbody>
         </table></div>
-        <h2>Kelola status pesanan</h2>
-        <div id="kelola"></div>
       </div>
     </section>
   </main>

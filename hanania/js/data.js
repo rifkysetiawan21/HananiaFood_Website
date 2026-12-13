@@ -150,6 +150,7 @@ function tampilNavbar() {
 
 // Posisi kurir belum bisa dilacak, jadi yang ditampilkan estimasi jam tiba. Dipakai di halaman pelanggan, admin, dan kurir.
 // Pesanan baru dianggap selesai setelah admin memverifikasi (bukti antar untuk pesanan diantar, serah terima untuk ambil sendiri).
+function tglSelesaiPesanan(p) { return new Date(p.tglSelesai || p.tanggal); }
 function tandaiSelesai(p) { p.status = "Selesai"; p.tglSelesai = new Date().toISOString(); }
 
 function infoEstimasi(p) {
