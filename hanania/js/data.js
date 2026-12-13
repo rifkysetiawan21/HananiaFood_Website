@@ -27,7 +27,33 @@ const KONTAK = { email: "halo@hanania-food.example", alamat: "Jl. Contoh, Gubeng
 function kirimEmail(subjek) { location.href = "mailto:" + KONTAK.email + "?subject=" + encodeURIComponent(subjek); }
 
 let db = JSON.parse(localStorage.getItem("hanania")) || DATA_AWAL;
-function simpan() { localStorage.setItem("hanania", JSON.stringify(db)); perbaruiBadge(); }
+function simpan() { localStorage.setItem("hanania", JSON.stringify(db)); perbaruiBadge(); perbaruiAntrean(); }
+
+// Ikon garis (gaya lucide) untuk sidebar admin dan kartu ringkasan.
+const IKON = {
+  dashboard: '<rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>',
+  laporan: '<path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>',
+  pesanan: '<rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/>',
+  bayar: '<rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>',
+  produksi: '<path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"/><path d="M6 17h12"/>',
+  kirim: '<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',
+  menu: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
+  pelanggan: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  keluar: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/>',
+  situs: '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+  waktu: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+  uang: '<rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>',
+  piala: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
+  selesai: '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/>'
+};
+function ikon(nama, ukuran) {
+  const u = ukuran || 20;
+  return `<svg viewBox="0 0 24 24" width="${u}" height="${u}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IKON[nama]}</svg>`;
+}
+// Kartu ringkasan angka di halaman admin. warna: hijau, jingga, merah, kuning.
+function kpi(nama, label, nilai, warna) {
+  return `<div class="kpi k-${warna}"><span class="kpi-ikon">${ikon(nama, 24)}</span><div><small>${label}</small><b>${nilai}</b></div></div>`;
+}
 
 const IKON_KERANJANG = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>';
 function perbaruiBadge() {
@@ -112,27 +138,91 @@ function toast(teks) {
   setTimeout(() => t.classList.remove("on"), 2600);
 }
 
+// Halaman utama tiap peran: logo di header mengarah ke sini.
+const BERANDA_ROLE = { admin: "admin-dashboard.html", kurir: "kurir.html", pelanggan: "index.html" };
+
+const MENU_ADMIN = [
+  { judul: "Ringkasan", isi: [["admin-dashboard.html", "Dashboard", "dashboard"], ["admin-laporan.html", "Laporan", "laporan"]] },
+  { judul: "Alur pesanan", isi: [["admin-pesanan.html", "Semua pesanan", "pesanan"], ["admin-bayar.html", "Verifikasi bayar", "bayar"], ["admin-produksi.html", "Produksi", "produksi"], ["admin-kirim.html", "Pengiriman", "kirim"]] },
+  { judul: "Data", isi: [["admin-menu.html", "Kelola menu", "menu"], ["admin-pelanggan.html", "Pelanggan", "pelanggan"]] }
+];
+
+// Jumlah pekerjaan yang menunggu admin, ditampilkan sebagai angka kecil di sidebar.
+// Aturannya sama dengan antrean di tiap halaman admin.
+function hitungAntrean() {
+  const ada = (...s) => db.pesanan.filter(p => s.includes(p.status));
+  return {
+    "admin-bayar.html": ada("Menunggu Verifikasi").length,
+    "admin-produksi.html": ada("Diterima", "Diproses", "Siap Dikirim", "Siap Diambil").filter(p => !p.kurir).length,
+    "admin-kirim.html": ada("Siap Dikirim", "Siap Diambil", "Dikirim", "Terkirim").length,
+    "admin-pelanggan.html": db.users.filter(u => u.role === "pelanggan" && u.aktif === false).length
+  };
+}
+function perbaruiAntrean() {
+  const el = document.querySelectorAll(".sisi [data-antre]");
+  if (el.length === 0) return;
+  const n = hitungAntrean();
+  el.forEach(e => { const j = n[e.dataset.antre] || 0; e.textContent = j > 99 ? "99+" : j; e.hidden = j === 0; });
+}
+
+function inisial(nama) { return nama.split(/\s+/).filter(Boolean).slice(0, 2).map(k => k[0]).join("").toUpperCase(); }
+function htmlAkun(u) {
+  const peran = { admin: "Admin", pelanggan: "Pelanggan", kurir: "Kurir" }[u.role];
+  return `<span class="akun"><span class="avatar" aria-hidden="true">${inisial(u.nama)}</span><span class="akun-teks"><b>${u.nama}</b><small>${peran}</small></span></span>
+    <button type="button" class="nav-keluar">${ikon("keluar", 18)}<span>Keluar</span></button>`;
+}
+
+function pasangSidebar(halaman) {
+  const grup = MENU_ADMIN.map(g => `<div class="grup"><p class="grup-judul">${g.judul}</p>` + g.isi.map(([url, nama, ic]) =>
+    `<a href="${url}"${url === halaman ? ' class="on" aria-current="page"' : ""}>${ikon(ic, 20)}<span>${nama}</span><span class="antre" data-antre="${url}" hidden></span></a>`).join("") + `</div>`).join("");
+  const sisi = document.createElement("aside");
+  sisi.className = "sisi"; sisi.id = "sisi"; sisi.setAttribute("aria-label", "Menu admin");
+  sisi.innerHTML = `<div class="sisi-isi">${grup}</div>
+    <div class="sisi-bawah"><a class="lihat-situs" href="index.html">${ikon("situs", 18)}<span>Lihat situs pelanggan</span></a>
+    <button type="button" class="nav-keluar">${ikon("keluar", 18)}<span>Keluar</span></button></div>`;
+  document.querySelector("header").after(sisi);
+  return sisi;
+}
+
 function tampilNavbar() {
   const u = userAktif();
+  const halaman = location.pathname.split("/").pop() || "index.html";
+  const modeAdmin = !!u && u.role === "admin" && halaman.startsWith("admin-");
+  const logo = document.querySelector("header .logo");
+  if (logo) logo.href = u ? BERANDA_ROLE[u.role] : "index.html";
+  if (logo && u && u.role !== "pelanggan") logo.setAttribute("aria-label", "Hanania Food - " + (u.role === "admin" ? "dashboard admin" : "tugas antar"));
+
   let menu = [];
   if (!u) menu.push(["login.html", "Masuk"], ["daftar.html", "Daftar"]);
   if (u && u.role === "pelanggan") menu.push(["keranjang.html", "Keranjang"], ["pesanan.html", "Pesanan saya"]);
   if (u && u.role === "kurir") menu = [["kurir.html", "Tugas antar"]];
-  if (u && u.role === "admin") menu = [["admin-dashboard.html", "Dashboard"], ["admin-pesanan.html", "Pesanan"], ["admin-pelanggan.html", "Pelanggan"], ["admin-menu.html", "Kelola menu"], ["admin-bayar.html", "Verifikasi bayar"], ["admin-produksi.html", "Produksi"], ["admin-kirim.html", "Pengiriman"], ["admin-laporan.html", "Laporan"]];
-  const halaman = location.pathname.split("/").pop() || "index.html";
+  if (u && u.role === "admin") menu = [["admin-dashboard.html", "Kembali ke dashboard"]];
   let html = menu.map(([url, nama]) => {
     const isi = url === "keranjang.html"
       ? `<span class="ikon">${IKON_KERANJANG}<span class="badge" id="badge-keranjang" hidden>0</span></span>Keranjang<span class="sr"></span>`
       : nama;
     return `<a href="${url}" class="${url === halaman ? "on" : ""}${url === "daftar.html" ? " daftar" : ""}${url === "login.html" ? " masuk" : ""}"${url === halaman ? ' aria-current="page"' : ""}>${isi}</a>`;
   }).join("");
-  if (u) html += `<button type="button" class="nav-keluar">Keluar (${u.nama})</button>`;
   const nav = document.getElementById("nav");
   document.body.classList.toggle("nav-ringkas", !u);
-  nav.innerHTML = html;
-  const keluarBtn = nav.querySelector(".nav-keluar");
-  if (keluarBtn) keluarBtn.addEventListener("click", keluar);
+  let panel = nav;
+  if (modeAdmin) {
+    // Admin memakai sidebar. Nama akun dan tombol Keluar ada di kanan header.
+    document.body.classList.add("admin");
+    nav.hidden = true;
+    const bar = document.createElement("div");
+    bar.className = "akun-bar"; bar.innerHTML = htmlAkun(u);
+    document.querySelector("header .wrap").appendChild(bar);
+    panel = pasangSidebar(halaman);
+    const tombol = document.querySelector(".menu-btn");
+    if (tombol) tombol.setAttribute("aria-controls", "sisi");
+  } else {
+    if (u) html += htmlAkun(u);
+    nav.innerHTML = html;
+  }
+  document.querySelectorAll(".nav-keluar").forEach(b => b.addEventListener("click", keluar));
   perbaruiBadge();
+  perbaruiAntrean();
   tampilPopup();
 
   const tombol = document.querySelector(".menu-btn");
@@ -143,7 +233,7 @@ function tampilNavbar() {
     tombol.textContent = buka ? "Tutup" : "Menu";
   }
   tombol.addEventListener("click", () => atur(tombol.getAttribute("aria-expanded") !== "true"));
-  nav.addEventListener("click", e => { if (e.target.closest("a")) atur(false); });
+  panel.addEventListener("click", e => { if (e.target.closest("a")) atur(false); });
   document.addEventListener("keydown", e => { if (e.key === "Escape") atur(false); });
   window.matchMedia("(min-width: 961px)").addEventListener("change", e => { if (e.matches) atur(false); });
 }
@@ -201,18 +291,23 @@ function tampilPopup() {
   latar.querySelector("#popup-tutup").focus();
 }
 
+// Pengelompokan status untuk pewarnaan kartu pesanan.
+const TAHAP_WARNA = { "Menunggu Pembayaran": "tunggu", "Menunggu Verifikasi": "tunggu", "Diterima": "olah", "Diproses": "olah", "Siap Dikirim": "siap", "Siap Diambil": "siap", "Dikirim": "jalan", "Terkirim": "jalan", "Selesai": "selesai" };
+
 function kartuPesanan(p, isiTambahan) {
   const ringkas = p.detail.map(d => d.nama + " x" + d.jumlah).join(", ");
   const ambil = p.serah === "Ambil";
-  const alur = STATUS.filter(s => ambil ? !["Siap Dikirim", "Dikirim", "Terkirim"].includes(s) : s !== "Siap Diambil")
-    .map(s => `<span class="${s === p.status ? "on" : ""}">${s}</span>`).join("");
+  const langkah = STATUS.filter(s => ambil ? !["Siap Dikirim", "Dikirim", "Terkirim"].includes(s) : s !== "Siap Diambil");
+  const posisi = langkah.indexOf(p.status);
+  const alur = langkah.map((s, i) => `<span class="${s === p.status ? "on" : i < posisi ? "lalu" : ""}">${s}</span>`).join("");
+  const tahap = TAHAP_WARNA[p.status] || "tunggu";
   const butuh = p.tglButuh
     ? `<p class="sub">${ambil ? "Diambil sendiri" : "Diantar"}: <b>${fmtTanggal(p.tglButuh)}, pukul ${p.jamButuh}</b>${ambil ? "" : " ke " + p.alamat}</p>` : "";
   const prod = p.produksi && p.produksi.status && p.produksi.status !== "Belum dijadwalkan"
     ? `<p class="sub">Produksi: <b>${p.produksi.status}</b>${p.produksi.jadwal ? ", jadwal " + fmtTanggal(p.produksi.jadwal) : ""}${p.produksi.catatan ? ". Catatan: " + p.produksi.catatan : ""}</p>` : "";
   const antar = p.status === "Terkirim" ? `<p class="sub">Kurir sudah mengantar pesanan. Menunggu verifikasi admin sebelum pesanan dinyatakan selesai.</p>` : "";
-  return `<div class="box">
-    <div class="row sp"><b>${p.noInvoice} - ${p.namaPelanggan}</b><span class="lencana w">${p.status}</span></div>
+  return `<div class="box pesanan" data-tahap="${tahap}">
+    <div class="row sp"><b>${p.noInvoice} - ${p.namaPelanggan}</b><span class="lencana w st-${tahap}">${p.status}</span></div>
     <div class="alur">${alur}</div>
     <p class="sub">${ringkas}. ${rp(p.total)}</p>${butuh}${prod}${infoEstimasi(p)}${antar}${isiTambahan}</div>`;
 }
@@ -225,7 +320,7 @@ function tampilStatistik() {
   const selesai = db.pesanan.filter(p => p.status === "Selesai");
   const total = selesai.reduce((t, p) => t + p.total, 0);
   document.getElementById("stat").innerHTML =
-    `<span>Total pesanan: <b>${db.pesanan.length}</b></span>
-     <span>Menunggu verifikasi: <b>${db.pesanan.filter(p => p.status === "Menunggu Verifikasi").length}</b></span>
-     <span>Penjualan selesai: <b>${rp(total)}</b></span>`;
+    kpi("pesanan", "Total pesanan", db.pesanan.length, "hijau") +
+    kpi("waktu", "Menunggu verifikasi", db.pesanan.filter(p => p.status === "Menunggu Verifikasi").length, "jingga") +
+    kpi("uang", "Penjualan selesai", rp(total), "merah");
 }

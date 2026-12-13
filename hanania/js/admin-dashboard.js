@@ -18,14 +18,14 @@ function produkLaris() {
 function statistik(laris) {
   const selesai = pesananSelesai();
   document.getElementById("stat").innerHTML =
-    `<span>Pesanan selesai: <b>${selesai.length}</b></span>
-     <span>Total penjualan: <b>${rp(selesai.reduce((t, p) => t + p.total, 0))}</b></span>
-     <span>Produk terlaris: <b>${laris.length ? laris[0].nama : "-"}</b></span>`;
+    kpi("selesai", "Pesanan selesai", selesai.length, "hijau") +
+    kpi("uang", "Total penjualan", rp(selesai.reduce((t, p) => t + p.total, 0)), "merah") +
+    kpi("piala", "Produk terlaris", laris.length ? laris[0].nama : "-", "jingga");
 }
 function tabelLaris(laris) {
   document.getElementById("laris").innerHTML = laris.length === 0
     ? `<tr><td colspan="4">Belum ada pesanan selesai.</td></tr>`
-    : laris.slice(0, 5).map((x, i) => `<tr><td>${i + 1}</td><td>${x.nama}</td><td>${x.jumlah} porsi</td><td>${rp(x.pendapatan)}</td></tr>`).join("");
+    : laris.slice(0, 5).map((x, i) => `<tr><td><span class="peringkat${i < 3 ? " p" + (i + 1) : ""}">${i + 1}</span></td><td>${x.nama}</td><td>${x.jumlah} porsi</td><td>${rp(x.pendapatan)}</td></tr>`).join("");
 }
 function bulanan() {
   const mulai = new Date(Date.now() - 30 * HARI);
