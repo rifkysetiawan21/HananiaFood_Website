@@ -3,33 +3,36 @@ tampilNavbar();
 wajibLogin("admin");
 const HARI = 24 * 60 * 60 * 1000;
 
-function mingguan() {
-  let baris = "";
-  for (let i = 6; i >= 0; i--) {
-    const d = new Date(Date.now() - i * HARI), kunci = tglLokal(d);
-    const hariIni = db.pesanan.filter(p => p.status === "Selesai" && tglLokal(new Date(p.tanggal)) === kunci);
-    baris += `<tr><td>${fmtTanggal(kunci)}</td><td>${hariIni.length}</td><td>${rp(hariIni.reduce((t, p) => t + p.total, 0))}</td></tr>`;
-  }
-  document.getElementById("mingguan").innerHTML = baris;
+// Dashboard hanya memakai pesanan yang sudah berstatus Selesai.
+function pesananSelesai() { return db.pesanan.filter(p => p.status === "Selesai"); }
+
+function produkLaris() {
+  const hitung = {};
+  pesananSelesai().forEach(p => p.detail.forEach(d => {
+    hitung[d.nama] = hitung[d.nama] || { nama: d.nama, jumlah: 0, pendapatan: 0 };
+    hitung[d.nama].jumlah += d.jumlah;
+    hitung[d.nama].pendapatan += d.jumlah * d.harga;
+  }));
+  return Object.values(hitung).sort((a, b) => b.jumlah - a.jumlah || b.pendapatan - a.pendapatan);
+}
+function statistik(laris) {
+  const selesai = pesananSelesai();
+  document.getElementById("stat").innerHTML =
+    `<span>Pesanan selesai: <b>${selesai.length}</b></span>
+     <span>Total penjualan: <b>${rp(selesai.reduce((t, p) => t + p.total, 0))}</b></span>
+     <span>Produk terlaris: <b>${laris.length ? laris[0].nama : "-"}</b></span>`;
+}
+function tabelLaris(laris) {
+  document.getElementById("laris").innerHTML = laris.length === 0
+    ? `<tr><td colspan="4">Belum ada pesanan selesai.</td></tr>`
+    : laris.slice(0, 5).map((x, i) => `<tr><td>${i + 1}</td><td>${x.nama}</td><td>${x.jumlah} porsi</td><td>${rp(x.pendapatan)}</td></tr>`).join("");
 }
 function bulanan() {
   const mulai = new Date(Date.now() - 30 * HARI);
-  const data = db.pesanan.filter(p => new Date(p.tanggal) >= mulai).reverse();
+  const data = pesananSelesai().filter(p => tglSelesaiPesanan(p) >= mulai).sort((a, b) => tglSelesaiPesanan(b) - tglSelesaiPesanan(a));
   document.getElementById("bulanan").innerHTML = data.length === 0
-    ? `<tr><td colspan="5">Belum ada transaksi dalam 30 hari terakhir.</td></tr>`
-    : data.map(p => `<tr><td>${p.noInvoice}</td><td>${p.namaPelanggan}</td><td>${new Date(p.tanggal).toLocaleDateString("id-ID")}</td><td>${rp(p.total)}</td><td>${p.status}</td></tr>`).join("");
+    ? `<tr><td colspan="4">Belum ada pesanan selesai dalam 30 hari terakhir.</td></tr>`
+    : data.map(p => `<tr><td>${p.noInvoice}</td><td>${p.namaPelanggan}</td><td>${tglSelesaiPesanan(p).toLocaleDateString("id-ID")}</td><td>${rp(p.total)}</td></tr>`).join("");
 }
-function isiKartu(p) {
-  const opsi = STATUS.map(s => `<option${s === p.status ? " selected" : ""}>${s}</option>`).join("");
-  return `<div class="row"><label>Ubah status <select id="s${p.id}">${opsi}</select></label>
-    <button class="kecil" onclick="ubahStatus(${p.id})">Simpan</button></div>`;
-}
-function kelola() {
-  document.getElementById("kelola").innerHTML = daftarPesanan(db.pesanan.slice().reverse(), isiKartu, "Belum ada pesanan.");
-}
-function ubahStatus(id) {
-  cariPesanan(id).status = document.getElementById("s" + id).value;
-  simpan(); toast("Status diperbarui"); muat();
-}
-function muat() { tampilStatistik(); mingguan(); bulanan(); kelola(); }
-muat();
+const laris = produkLaris();
+statistik(laris); tabelLaris(laris); bulanan();
