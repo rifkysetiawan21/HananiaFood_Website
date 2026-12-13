@@ -44,11 +44,21 @@ const IKON = {
   waktu: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
   uang: '<rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>',
   piala: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
+  plus: '<path d="M5 12h14"/><path d="M12 5v14"/>',
+  pensil: '<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/>',
+  sampah: '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>',
+  cari: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  foto: '<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>',
+  tutup: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
   selesai: '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/>'
 };
 function ikon(nama, ukuran) {
   const u = ukuran || 20;
   return `<svg viewBox="0 0 24 24" width="${u}" height="${u}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IKON[nama]}</svg>`;
+}
+// Isi elemen <span data-ikon="nama"> dengan ikon SVG-nya.
+function pasangIkon(akar) {
+  (akar || document).querySelectorAll("[data-ikon]").forEach(e => { e.innerHTML = ikon(e.dataset.ikon, 18); e.removeAttribute("data-ikon"); e.classList.add("ik"); });
 }
 // Kartu ringkasan angka di halaman admin. warna: hijau, jingga, merah, kuning.
 function kpi(nama, label, nilai, warna) {
@@ -80,6 +90,7 @@ function cariPesanan(id) { return db.pesanan.find(p => p.id === id); }
 function bersihkan(teks) { return String(teks).replace(/[<>&"']/g, "").trim(); }
 
 function fotoMenu(m) {
+  if (m.foto && m.foto.startsWith("data:image/")) return m.foto; // foto yang diunggah admin
   const nama = m.foto || m.nama.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + ".jpg";
   return "img/menu/" + nama;
 }
@@ -131,6 +142,24 @@ function siapkanFotoAuth() {
   if (foto.complete && foto.naturalWidth === 0) tanpaFoto(); else foto.addEventListener("error", tanpaFoto, { once: true });
 }
 function keluar() { db.sesi = null; simpan(); location.href = "index.html"; }
+
+// Dialog konfirmasi (pengganti confirm bawaan browser). Hasilnya true kalau pengguna menekan tombol utama.
+function konfirmasi(judul, teks, label) {
+  return new Promise(selesai => {
+    const latar = document.createElement("div");
+    latar.className = "popup-latar";
+    latar.innerHTML = `<div class="popup" role="alertdialog" aria-modal="true" aria-labelledby="kf-judul" aria-describedby="kf-teks">
+      <h2 id="kf-judul">${judul}</h2><p id="kf-teks">${teks}</p>
+      <div class="row"><button type="button" id="kf-ya">${label}</button><button type="button" class="out" id="kf-tidak">Batal</button></div></div>`;
+    document.body.appendChild(latar);
+    const tutup = hasil => { document.removeEventListener("keydown", esc); latar.remove(); selesai(hasil); };
+    const esc = e => { if (e.key === "Escape") tutup(false); };
+    document.addEventListener("keydown", esc);
+    latar.querySelector("#kf-ya").addEventListener("click", () => tutup(true));
+    latar.querySelector("#kf-tidak").addEventListener("click", () => tutup(false));
+    latar.querySelector("#kf-tidak").focus();
+  });
+}
 
 function toast(teks) {
   const t = document.getElementById("toast");
