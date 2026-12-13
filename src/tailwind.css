@@ -18,3 +18,24 @@ tbody tr:hover td { @apply bg-krem/70; }
 .dlg::backdrop, .popup-latar { @apply backdrop-blur-sm; }
 #toast { @apply rounded-full shadow-angkat; }
 .langkah li { @apply rounded-2xl; }
+
+/* Gerak. Mati otomatis jika perangkat meminta gerak dikurangi. */
+@media (prefers-reduced-motion: no-preference) {
+  button, .btn, input, select, textarea, nav a, .sisi a, .chip, .trek, .trek::after { @apply transition-all duration-200 ease-out; }
+  button:not(:disabled):hover, .btn:hover { @apply -translate-y-0.5; }
+  button:not(:disabled):active, .btn:active { @apply translate-y-0 scale-95; }
+  .kartu-menu, .kpi, .item { @apply transition duration-300 ease-out; }
+  .kartu-menu:hover, .kpi:hover { @apply -translate-y-1.5 shadow-angkat; }
+  .kartu-menu .foto img { @apply transition-transform duration-500; }
+  .kartu-menu:hover .foto img { @apply scale-110; }
+  tbody td { @apply transition-colors; }
+  /* satu urutan masuk saat halaman dibuka; "backwards" supaya dialog tetap di tengah */
+  main { animation: naik .45s ease-out backwards; }
+  .kartu-menu { animation: naik .5s ease-out backwards; }
+  .kartu-menu:nth-child(2) { animation-delay: .07s; }
+  .kartu-menu:nth-child(3) { animation-delay: .14s; }
+  .kartu-menu:nth-child(n+4) { animation-delay: .21s; }
+  .dlg[open], .popup { animation: muncul .22s ease-out; }
+  .pilih-bar:not([hidden]) { animation: naik .2s ease-out; }
+  #toast { @apply transition-all duration-300; }
+}
