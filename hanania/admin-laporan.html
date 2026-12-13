@@ -34,9 +34,11 @@
     <div class="bar">
       <label>Periode
         <select id="periode">
-          <option value="1">Harian</option><option value="7">Mingguan</option><option value="30">Bulanan</option>
+          <option value="1">Harian</option><option value="7">Mingguan</option><option value="30">Bulanan</option><option value="">Pilih tanggal</option>
         </select>
       </label>
+      <label>Dari tanggal <input type="date" id="dari"></label>
+      <label>Sampai tanggal <input type="date" id="sampai"></label>
       <button class="out" id="cetak">Cetak laporan</button>
     </div>
     <div id="isi"></div>
