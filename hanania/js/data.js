@@ -1,4 +1,4 @@
-const STATUS = ["Menunggu Pembayaran", "Menunggu Verifikasi", "Diterima", "Diproses", "Siap Dikirim", "Siap Diambil", "Dikirim", "Selesai"];
+const STATUS = ["Menunggu Pembayaran", "Menunggu Verifikasi", "Diterima", "Diproses", "Siap Dikirim", "Siap Diambil", "Dikirim", "Terkirim", "Selesai"];
 
 // Aturan layanan (jam layanan masih asumsi, sama dengan teks di footer beranda)
 const LAYANAN = { jamBuka: "08:00", jamTutup: "17:00", hariLibur: [0], hariMinimal: 1 }; // 0 = Minggu, H-1 = 1 hari
@@ -148,6 +148,9 @@ function tampilNavbar() {
 }
 
 // Posisi kurir belum bisa dilacak, jadi yang ditampilkan estimasi jam tiba. Dipakai di halaman pelanggan, admin, dan kurir.
+// Pesanan baru dianggap selesai setelah admin memverifikasi (bukti antar untuk pesanan diantar, serah terima untuk ambil sendiri).
+function tandaiSelesai(p) { p.status = "Selesai"; p.tglSelesai = new Date().toISOString(); }
+
 function infoEstimasi(p) {
   if (p.serah === "Ambil" || !p.estimasiTiba || !["Siap Dikirim", "Dikirim"].includes(p.status)) return "";
   const tgl = p.jadwal || p.tglButuh;
@@ -157,16 +160,17 @@ function infoEstimasi(p) {
 function kartuPesanan(p, isiTambahan) {
   const ringkas = p.detail.map(d => d.nama + " x" + d.jumlah).join(", ");
   const ambil = p.serah === "Ambil";
-  const alur = STATUS.filter(s => ambil ? s !== "Siap Dikirim" && s !== "Dikirim" : s !== "Siap Diambil")
+  const alur = STATUS.filter(s => ambil ? !["Siap Dikirim", "Dikirim", "Terkirim"].includes(s) : s !== "Siap Diambil")
     .map(s => `<span class="${s === p.status ? "on" : ""}">${s}</span>`).join("");
   const butuh = p.tglButuh
     ? `<p class="sub">${ambil ? "Diambil sendiri" : "Diantar"}: <b>${fmtTanggal(p.tglButuh)}, pukul ${p.jamButuh}</b>${ambil ? "" : " ke " + p.alamat}</p>` : "";
   const prod = p.produksi && p.produksi.status && p.produksi.status !== "Belum dijadwalkan"
     ? `<p class="sub">Produksi: <b>${p.produksi.status}</b>${p.produksi.jadwal ? ", jadwal " + fmtTanggal(p.produksi.jadwal) : ""}${p.produksi.catatan ? ". Catatan: " + p.produksi.catatan : ""}</p>` : "";
+  const antar = p.status === "Terkirim" ? `<p class="sub">Kurir sudah mengantar pesanan. Menunggu verifikasi admin sebelum pesanan dinyatakan selesai.</p>` : "";
   return `<div class="box">
     <div class="row sp"><b>${p.noInvoice} - ${p.namaPelanggan}</b><span class="lencana w">${p.status}</span></div>
     <div class="alur">${alur}</div>
-    <p class="sub">${ringkas}. ${rp(p.total)}</p>${butuh}${prod}${infoEstimasi(p)}${isiTambahan}</div>`;
+    <p class="sub">${ringkas}. ${rp(p.total)}</p>${butuh}${prod}${infoEstimasi(p)}${antar}${isiTambahan}</div>`;
 }
 function daftarPesanan(daftar, fungsiIsi, pesanKosong) {
   if (daftar.length === 0) return `<div class="kosong">${pesanKosong}</div>`;

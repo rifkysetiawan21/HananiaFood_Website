@@ -367,6 +367,13 @@ form.f label.cek {
   margin-top: 10px
 }
 
+.row label {
+  display: grid;
+  gap: 4px;
+  font-weight: 600;
+  font-size: .88rem
+}
+
 .row.sp {
   justify-content: space-between;
   margin-top: 0
