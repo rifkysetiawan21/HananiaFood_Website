@@ -1,4 +1,4 @@
-/* Khusus keranjang.html: item keranjang (.item) dan layout dua kolom (.dua). */
+/* Khusus keranjang.html: kartu item kuliner modern (.item) dan panel ringkasan belanja (.dua). */
 
 .item .k.Snack {
   background: #ffe0c4
@@ -14,8 +14,8 @@
 
 .dua {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 380px;
-  gap: 28px;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 24px;
   align-items: start
 }
 
@@ -25,24 +25,36 @@
   margin: 0
 }
 
+/* ---------- Kartu item kuliner ---------- */
 .item {
   display: grid;
-  grid-template-columns: 64px 1fr auto;
+  grid-template-columns: 78px minmax(0, 1fr) auto 136px;
   gap: 16px;
   align-items: center;
-  padding: 14px 16px;
-  margin-bottom: 12px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
   background: #fff;
   border: 1px solid var(--garis);
-  border-radius: var(--r)
+  border-radius: var(--r);
+  transition: opacity .24s ease, transform .24s ease, border-color .2s ease
+}
+
+.item.keluar {
+  opacity: 0;
+  transform: translateX(-16px) scale(.98)
+}
+
+.item.galat {
+  border-color: #f3b5b0
 }
 
 .item .k {
-  width: 64px;
-  height: 64px;
-  border-radius: var(--r-s);
+  width: 78px;
+  height: 78px;
+  border-radius: 14px;
   background: var(--jingga-muda);
-  overflow: hidden
+  overflow: hidden;
+  border: 1px solid var(--garis)
 }
 
 .item .k img {
@@ -57,21 +69,285 @@
   padding: 0
 }
 
-.item p {
-  margin: 2px 0 0;
-  color: var(--abu);
-  font-size: .95rem;
-  max-width: 48ch
+.item-info {
+  min-width: 0;
+  display: grid;
+  gap: 5px
 }
 
-.aksi {
+.item-judul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px
+}
+
+.item-judul h3 {
+  font-size: 1.05rem;
+  color: var(--teks-gelap);
+  margin: 0
+}
+
+.item-satuan {
+  margin: 0;
+  font-size: .92rem;
+  color: var(--abu)
+}
+
+.item-satuan .harga-unit {
+  font-weight: 700;
+  color: var(--teks-gelap)
+}
+
+.item-satuan .satuan-unit {
+  font-weight: 500;
+  color: var(--abu)
+}
+
+.item-aturan {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px
+}
+
+.aturan-pil {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 99px;
+  background: var(--latar);
+  border: 1px solid var(--garis);
+  color: var(--abu);
+  font-size: .76rem;
+  font-weight: 700
+}
+
+.aturan-pil.hemat {
+  background: #ffe3cc;
+  border-color: #ffd0aa;
+  color: #a24200
+}
+
+.item-peringatan {
+  margin: 2px 0 0;
+  font-size: .82rem;
+  font-weight: 700;
+  color: var(--merah);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px
+}
+
+.btn-sesuai {
+  min-height: 28px;
+  padding: 2px 10px;
+  font-size: .78rem;
+  border-radius: 99px;
+  background: #fff8e1;
+  color: #7a3e00;
+  border: 1px solid #f59e0b;
+  box-shadow: none
+}
+
+.btn-sesuai:hover {
+  background: #fef0c7
+}
+
+/* Stepper pill */
+.item-stepper {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  align-items: flex-end
+  align-items: center;
+  gap: 6px
+}
+
+.stepper-pil {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  background: var(--latar);
+  border: 1.5px solid var(--garis);
+  border-radius: 99px
+}
+
+.stepper-pil button {
+  width: 34px;
+  min-height: 34px;
+  padding: 0;
+  border-radius: 99px;
+  background: #fff;
+  color: var(--tinta);
+  border: 1px solid var(--garis);
+  font-size: 1.05rem;
+  font-weight: 800;
+  box-shadow: none
+}
+
+.stepper-pil button:hover:not(:disabled) {
+  background: var(--tinta);
+  color: #fff;
+  border-color: var(--tinta)
+}
+
+.stepper-pil button:disabled {
+  opacity: .42;
+  cursor: not-allowed
+}
+
+.qty-nilai {
+  min-width: 34px;
+  text-align: center;
+  font-weight: 800;
+  font-size: .98rem;
+  color: var(--teks-gelap);
+  font-variant-numeric: tabular-nums
+}
+
+.btn-hapus {
+  min-height: 28px;
+  padding: 2px 10px;
+  border: 0;
+  background: transparent;
+  color: var(--merah);
+  font-size: .8rem;
+  font-weight: 600;
+  box-shadow: none
+}
+
+.btn-hapus:hover {
+  background: #fbeceb
+}
+
+/* Kotak subtotal terpisah */
+.item-subtotal {
+  background: var(--latar);
+  border: 1px solid var(--garis);
+  border-radius: 14px;
+  padding: 10px 14px;
+  text-align: right;
+  display: grid;
+  gap: 2px
+}
+
+.item-subtotal small {
+  font-size: .72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--abu)
+}
+
+.subtotal-angka {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--tinta);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap
+}
+
+/* ---------- Panel Ringkasan Checkout ---------- */
+.ringkas-box {
+  padding: 22px
+}
+
+.ringkas-judul {
+  margin: 0 0 14px;
+  font-size: 1.15rem;
+  color: var(--teks-gelap)
+}
+
+.ringkas-baris {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: .92rem;
+  color: var(--abu);
+  margin-bottom: 8px
+}
+
+.ringkas-baris b {
+  color: var(--teks-gelap);
+  font-variant-numeric: tabular-nums
+}
+
+.ringkas-garis {
+  height: 1px;
+  background: var(--garis);
+  margin: 12px 0
+}
+
+.ringkas-total b {
+  font-size: 1rem;
+  color: var(--teks-gelap)
+}
+
+.ringkas-total .hrg {
+  font-size: 1.35rem;
+  font-variant-numeric: tabular-nums
+}
+
+.info-validasi {
+  margin: 12px 0 16px
+}
+
+.validasi-kotak {
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: .84rem;
+  line-height: 1.4
+}
+
+.validasi-kotak.ok {
+  background: var(--hijau-muda);
+  color: var(--tinta-2)
+}
+
+.validasi-kotak.bahaya {
+  background: #fef2f2;
+  color: var(--merah);
+  border: 1px solid #f5c2c0
+}
+
+.validasi-kotak b {
+  font-size: .86rem
+}
+
+.btn-lanjut {
+  width: 100%;
+  text-align: center
 }
 
 .btn[aria-disabled="true"] {
   opacity: .5;
   cursor: not-allowed
+}
+
+/* Kosong dengan maskot */
+.kosong-keranjang {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 44px 20px
+}
+
+.kosong-keranjang img {
+  width: 108px;
+  height: auto;
+  display: block
+}
+
+.kosong-keranjang h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--teks-gelap)
+}
+
+.kosong-keranjang p {
+  margin: 0;
+  color: var(--abu)
 }

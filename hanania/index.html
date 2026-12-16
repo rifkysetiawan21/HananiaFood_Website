@@ -21,11 +21,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
-  <link rel="stylesheet" href="css/base.css?v=3">
-  <link rel="stylesheet" href="css/layout.css?v=3">
-  <link rel="stylesheet" href="css/beranda.css?v=3">
-  <link rel="stylesheet" href="css/tailwind.css?v=3">
-  <link rel="stylesheet" href="css/responsive.css?v=3">
+  <link rel="stylesheet" href="css/base.css?v=4">
+  <link rel="stylesheet" href="css/layout.css?v=4">
+  <link rel="stylesheet" href="css/beranda.css?v=4">
+  <link rel="stylesheet" href="css/tailwind.css?v=4">
+  <link rel="stylesheet" href="css/responsive.css?v=4">
 </head>
 
 <body>
@@ -33,24 +33,44 @@
   <a class="skip" href="#utama">Lewati ke isi halaman</a>
   <header>
     <div class="wrap">
-      <a class="logo" href="index.html" aria-label="Hanania Food - beranda"><img src="img/brand/hanania-logo.png" alt="Hanania Food" width="907" height="311"></a>
+      <a class="logo" href="index.html" aria-label="Hanania Food - beranda"><img src="img/brand/hanania-logo.png" alt="Hanania Food" width="900" height="315"></a>
       <button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
       <nav id="nav" aria-label="Utama"></nav>
     </div>
   </header>
   <main id="utama">
     <section class="hero" data-enter>
-      <div class="hero-foto"><img id="foto-hero" src="img/menu/hero-catering.jpeg" alt="Hidangan catering siap diantar"
-          width="1600" height="900" fetchpriority="high"></div>
+      <div class="hero-carousel" aria-hidden="true">
+        <div class="hero-slide aktif" data-caption="Hidangan catering hangat siap diantar">
+          <img id="foto-hero" src="img/menu/hero-catering.jpeg" alt="Hidangan catering siap diantar" width="1600" height="900" fetchpriority="high">
+        </div>
+        <div class="hero-slide" data-caption="Nasi Box Ayam Bakar favorit rapat">
+          <img src="img/menu/nasi-box-ayam-bakar.jpg" alt="Nasi Box Ayam Bakar" width="1000" height="666" loading="lazy">
+        </div>
+        <div class="hero-slide" data-caption="Nasi Kuning Komplit untuk syukuran">
+          <img src="img/menu/nasi-kuning-komplit.jpg" alt="Nasi Kuning Komplit" width="720" height="900" loading="lazy">
+        </div>
+        <div class="hero-slide" data-caption="Paket Rapat hemat lengkap dengan snack">
+          <img src="img/menu/paket-rapat.jpg" alt="Paket Rapat" width="800" height="600" loading="lazy">
+        </div>
+      </div>
       <div class="wrap">
         <div class="hero-teks">
           <h1>Catering nasi box untuk rapat, arisan, dan hajatan</h1>
           <p>Pilih nasi box, snack, minuman, atau paket. Kami mulai memasak setelah pembayaranmu diverifikasi.</p>
-          <p class="fakta"><span><b>Mulai <span id="harga-mulai">Rp22.000</span></b> per nasi box</span><span><b>Pesanan
-                minimal H-1</b></span></p>
+          <p class="fakta"><span><b>Mulai <span id="harga-mulai">Rp22.000</span></b> per nasi box</span><span><b>Pesanan minimal H-1</b></span></p>
           <div class="aksi-hero">
             <a class="btn" href="#menu">Lihat menu</a>
             <a class="btn out" href="#cara">Baca cara memesan</a>
+          </div>
+        </div>
+        <div class="hero-kontrol">
+          <span class="hero-caption" id="hero-caption">Hidangan catering hangat siap diantar</span>
+          <div class="hero-dots" id="hero-dots" role="tablist" aria-label="Pilih foto hidangan">
+            <button type="button" class="hero-dot aktif" data-slide="0" role="tab" aria-selected="true" aria-label="Slide 1"></button>
+            <button type="button" class="hero-dot" data-slide="1" role="tab" aria-selected="false" aria-label="Slide 2"></button>
+            <button type="button" class="hero-dot" data-slide="2" role="tab" aria-selected="false" aria-label="Slide 3"></button>
+            <button type="button" class="hero-dot" data-slide="3" role="tab" aria-selected="false" aria-label="Slide 4"></button>
           </div>
         </div>
       </div>
@@ -59,17 +79,15 @@
     <section class="seksi" id="menu">
       <div class="wrap">
         <h2>Menu nasi box, snack, minuman, dan paket</h2>
-        <div class="bar">
-          <label class="cari">Cari menu <input id="cari" type="search" autocomplete="off"></label>
-          <label>Kategori
-            <select id="kat">
-              <option value="">Semua kategori</option>
-              <option>Nasi Box</option>
-              <option>Snack</option>
-              <option>Minuman</option>
-              <option>Paket</option>
-            </select>
-          </label>
+        <div class="bar katalog-bar">
+          <label class="cari">Cari menu <input id="cari" type="search" placeholder="Misalnya ayam bakar, risoles, atau paket" autocomplete="off"></label>
+          <div class="kat-grup" id="kat-chip" role="group" aria-label="Filter kategori">
+            <button type="button" class="kat-chip" data-kat="" aria-pressed="true">Semua</button>
+            <button type="button" class="kat-chip" data-kat="Nasi Box" aria-pressed="false">Nasi Box</button>
+            <button type="button" class="kat-chip" data-kat="Snack" aria-pressed="false">Snack</button>
+            <button type="button" class="kat-chip" data-kat="Minuman" aria-pressed="false">Minuman</button>
+            <button type="button" class="kat-chip" data-kat="Paket" aria-pressed="false">Paket</button>
+          </div>
         </div>
         <div id="daftar"></div>
       </div>
@@ -77,21 +95,21 @@
 
     <section class="seksi" id="cara">
       <div class="wrap">
-        <h2>Empat langkah dari pesanan sampai antaran</h2>
+        <h2 data-reveal>Empat langkah dari pesanan sampai antaran</h2>
         <ol class="langkah">
-          <li><span class="no" aria-hidden="true">1</span>
+          <li data-reveal data-delay="0"><span class="no" aria-hidden="true">1</span>
             <h3>Pilih menu</h3>
             <p>Tambahkan nasi box, snack, minuman, atau paket ke keranjang.</p>
           </li>
-          <li><span class="no" aria-hidden="true">2</span>
+          <li data-reveal data-delay="80"><span class="no" aria-hidden="true">2</span>
             <h3>Bayar dan unggah bukti</h3>
             <p>Bayar lewat transfer bank atau QRIS, lalu unggah bukti pembayaran.</p>
           </li>
-          <li><span class="no" aria-hidden="true">3</span>
+          <li data-reveal data-delay="160"><span class="no" aria-hidden="true">3</span>
             <h3>Kami masak</h3>
             <p>Dapur mulai memasak setelah admin memverifikasi pembayaranmu.</p>
           </li>
-          <li><span class="no" aria-hidden="true">4</span>
+          <li data-reveal data-delay="240"><span class="no" aria-hidden="true">4</span>
             <h3>Kurir mengantar</h3>
             <p>Kurir kami mengantar pesanan ke alamatmu sesuai jadwal.</p>
           </li>
@@ -101,21 +119,35 @@
 
     <section class="seksi" id="alasan">
       <div class="wrap">
-        <h2>Alasan memesan di Hanania Food</h2>
+        <h2 data-reveal>Alasan memesan di Hanania Food</h2>
         <div class="alasan">
-          <article>
-            <div class="ikon"><img src="img/brand/ikon-antar.svg" alt="" width="260" height="244" loading="lazy"></div>
+          <article class="alasan-antar" tabindex="0" data-reveal data-delay="0">
+            <div class="ikon ikon-panggung">
+              <span class="angin" aria-hidden="true"><span></span><span></span><span></span></span>
+              <img src="img/brand/ikon-antar.svg" alt="" width="260" height="244" loading="lazy">
+              <span class="jalan-garis" aria-hidden="true"></span>
+            </div>
             <h3>Antaran tepat waktu</h3>
             <p>Pesanan dijadwalkan admin dan diantar langsung oleh kurir kami sampai ke alamatmu.</p>
           </article>
-          <article>
-            <div class="ikon"><img src="img/brand/ikon-segar.svg" alt="" width="260" height="244" loading="lazy"></div>
-            <h3>Masakan segar</h3>
-            <p>Dimasak setelah pembayaran diverifikasi, jadi makanan tiba dalam keadaan segar.</p>
+          <article class="alasan-segar" tabindex="0" data-reveal data-delay="90">
+            <div class="ikon ikon-panggung">
+              <span class="uap-wadah" aria-hidden="true"><span class="uap u1"></span><span class="uap u2"></span><span class="uap u3"></span></span>
+              <img src="img/brand/ikon-segar.svg" alt="" width="260" height="244" loading="lazy">
+              <span class="panci-bara" aria-hidden="true"></span>
+            </div>
+            <h3>Masakan selalu segar</h3>
+            <p>Dimasak setelah pembayaran diverifikasi, jadi makanan tiba dalam keadaan hangat dan segar.</p>
           </article>
-          <article>
-            <div class="ikon"><img src="img/brand/ikon-acara.svg" alt="" width="260" height="244" loading="lazy"></div>
-            <h3>Menu untuk banyak acara</h3>
+          <article class="alasan-acara" tabindex="0" data-reveal data-delay="180">
+            <div class="ikon ikon-panggung">
+              <span class="konfeti-wadah" aria-hidden="true">
+                <span class="konfeti k1"></span><span class="konfeti k2"></span><span class="konfeti k3"></span><span class="konfeti k4"></span>
+                <span class="konfeti k5"></span><span class="konfeti k6"></span><span class="konfeti k7"></span><span class="konfeti k8"></span>
+              </span>
+              <img src="img/brand/ikon-acara.svg" alt="" width="260" height="244" loading="lazy">
+            </div>
+            <h3>Siap segala acara</h3>
             <p>Rapat kantor, arisan, sampai hajatan. Tersedia nasi box, snack, minuman, dan paket hemat.</p>
           </article>
         </div>
@@ -127,28 +159,32 @@
     <div class="wrap">
       <div class="dalam">
         <div>
-          <img class="logo-footer" src="img/brand/hanania-logo.png" alt="Hanania Food" width="907" height="311" loading="lazy">
+          <img class="logo-footer" src="img/brand/hanania-logo.png" alt="Hanania Food" width="900" height="315" loading="lazy">
           <p>Catering nasi box untuk rapat, arisan, dan hajatan. Pesan online, bayar manual, pantau sampai tiba.</p>
         </div>
         <div>
           <b>Kontak</b>
-
-          <p><a href="mailto:halo@hanania-food.example">halo@hanania-food.example</a><br>Jl. Contoh, Gubeng, Surabaya
-          </p>
+          <ul class="footer-kontak">
+            <li><a href="mailto:halo@hanania-food.id">halo@hanania-food.id</a></li>
+            <li><a href="https://wa.me/6281234567890" target="_blank" rel="noopener">0812-3456-7890 (WhatsApp)</a></li>
+            <li>Jl. Gubeng Kertajaya VII No. 24, Kertajaya, Kec. Gubeng, Surabaya, Jawa Timur 60282</li>
+          </ul>
         </div>
         <div>
           <b>Jam layanan</b>
-
-          <p><span data-assumed>Senin - Sabtu, 08.00 - 17.00 WIB</span><br>Pesanan minimal H-1</p>
+          <ul class="footer-kontak">
+            <li>Senin - Sabtu, 08.00 - 17.00 WIB</li>
+            <li>Pesanan minimal H-1</li>
+          </ul>
         </div>
       </div>
       <small>&copy; 2026 Hanania Food</small>
-
     </div>
   </footer>
-  <div id="toast" role="status"></div>
-  <script src="js/data.js?v=3"></script>
-  <script src="js/index.js?v=3"></script>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="js/data.js?v=4"></script>
+  <script src="js/api.js?v=4"></script>
+  <script src="js/index.js?v=4"></script>
 </body>
 
 </html>

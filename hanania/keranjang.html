@@ -13,17 +13,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
-  <link rel="stylesheet" href="css/base.css?v=3">
-  <link rel="stylesheet" href="css/layout.css?v=3">
-  <link rel="stylesheet" href="css/keranjang.css?v=3">
-  <link rel="stylesheet" href="css/tailwind.css?v=3">
-  <link rel="stylesheet" href="css/responsive.css?v=3">
+  <link rel="stylesheet" href="css/base.css?v=4">
+  <link rel="stylesheet" href="css/layout.css?v=4">
+  <link rel="stylesheet" href="css/keranjang.css?v=4">
+  <link rel="stylesheet" href="css/tailwind.css?v=4">
+  <link rel="stylesheet" href="css/responsive.css?v=4">
 </head>
 <body>
   <a class="skip" href="#utama">Lewati ke isi halaman</a>
   <header>
     <div class="wrap">
-      <a class="logo" href="index.html" aria-label="Hanania Food - beranda"><img src="img/brand/hanania-logo.png" alt="Hanania Food" width="907" height="311"></a>
+      <a class="logo" href="index.html" aria-label="Hanania Food - beranda"><img src="img/brand/hanania-logo.png" alt="Hanania Food" width="900" height="315"></a>
       <button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
       <nav id="nav" aria-label="Utama"></nav>
     </div>
@@ -32,20 +32,25 @@
     <section class="halaman">
       <div class="wrap">
         <h1>Keranjang</h1>
-        <p class="sub">Periksa jumlah pesanan, lalu lanjut ke checkout.</p>
+        <p class="sub">Atur porsi pesananmu sebelum lanjut ke checkout.</p>
         <div class="dua">
           <div id="isi"></div>
-          <div class="box" id="checkout">
-            <div class="row sp"><b>Total</b><span class="hrg" id="total"></span></div>
-            <p class="sub" id="info-stok" role="status"></p>
-            <a class="btn" id="lanjut" href="checkout.html">Lanjut ke checkout</a>
-          </div>
+          <aside class="box ringkas-box" id="checkout" aria-label="Ringkasan belanja">
+            <h2 class="ringkas-judul">Ringkasan belanja</h2>
+            <div class="ringkas-baris"><span>Jenis menu</span><b id="ringkas-item">0</b></div>
+            <div class="ringkas-baris"><span>Total porsi</span><b id="ringkas-porsi">0</b></div>
+            <div class="ringkas-garis"></div>
+            <div class="row sp ringkas-total"><b>Total sementara</b><span class="hrg" id="total">Rp0</span></div>
+            <p class="sub info-validasi" id="info-stok" role="status"></p>
+            <a class="btn btn-lanjut" id="lanjut" href="checkout.html">Lanjut ke checkout</a>
+          </aside>
         </div>
       </div>
     </section>
   </main>
-  <div id="toast" role="status"></div>
-  <script src="js/data.js?v=3"></script>
-  <script src="js/keranjang.js?v=3"></script>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="js/data.js?v=4"></script>
+  <script src="js/api.js?v=4"></script>
+  <script src="js/keranjang.js?v=4"></script>
 </body>
 </html>

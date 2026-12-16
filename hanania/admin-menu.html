@@ -15,18 +15,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
-  <link rel="stylesheet" href="css/base.css?v=3">
-  <link rel="stylesheet" href="css/layout.css?v=3">
-  <link rel="stylesheet" href="css/admin.css?v=3">
-  <link rel="stylesheet" href="css/tailwind.css?v=3">
-  <link rel="stylesheet" href="css/responsive.css?v=3">
+  <link rel="stylesheet" href="css/base.css?v=4">
+  <link rel="stylesheet" href="css/layout.css?v=4">
+  <link rel="stylesheet" href="css/admin.css?v=4">
+  <link rel="stylesheet" href="css/tailwind.css?v=4">
+  <link rel="stylesheet" href="css/responsive.css?v=4">
 </head>
 
 <body>
   <a class="skip" href="#utama">Lewati ke isi halaman</a>
   <header>
     <div class="wrap">
-      <a class="logo" href="index.html" aria-label="Hanania Food - beranda"><img src="img/brand/hanania-logo.png" alt="Hanania Food" width="907" height="311"></a>
+      <a class="logo" href="index.html" aria-label="Hanania Food - beranda"><img src="img/brand/hanania-logo.png" alt="Hanania Food" width="900" height="315"></a>
       <button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
       <nav id="nav" aria-label="Utama"></nav>
     </div>
@@ -37,7 +37,7 @@
         <div class="kepala">
           <div>
             <h1>Kelola menu</h1>
-            <p class="sub">Tambah menu baru, ubah harga dan foto, atau tandai menu yang sedang kosong.</p>
+            <p class="sub">Tambah menu satuan atau paket catering, atur stok, minimal porsi, dan foto.</p>
           </div>
           <button type="button" id="buka-tambah"><span data-ikon="plus"></span>Tambah menu</button>
         </div>
@@ -87,12 +87,50 @@
               <p class="petunjuk">JPG atau PNG. Foto dipotong otomatis ke rasio 4:3 agar pas di katalog.</p>
             </div>
           </div>
-          <label>Nama menu <input id="n" required maxlength="60" autocomplete="off"></label>
+
           <div class="dua-kolom">
-            <label>Kategori <select id="k"><option>Nasi Box</option><option>Snack</option><option>Minuman</option></select></label>
-            <label>Harga (Rp) <input id="h" type="number" min="1000" step="100" required></label>
+            <label>Nama menu <input id="n" required maxlength="60" autocomplete="off"></label>
+            <label>Kategori
+              <select id="k">
+                <option>Nasi Box</option>
+                <option>Snack</option>
+                <option>Minuman</option>
+                <option>Paket</option>
+              </select>
+            </label>
           </div>
-          <p class="petunjuk" id="petunjuk-paket" hidden>Harga paket dihitung dari isi menu dan diskon, jadi tidak bisa diubah di sini.</p>
+
+          <div id="blok-satuan" class="tiga-kolom">
+            <label>Harga (Rp) <input id="h" type="number" min="500" step="100" required></label>
+            <label>Satuan
+              <input id="satuan" list="opsi-satuan" maxlength="20" placeholder="box / pcs" required>
+              <datalist id="opsi-satuan">
+                <option value="box"></option>
+                <option value="porsi"></option>
+                <option value="pcs"></option>
+                <option value="cup"></option>
+                <option value="gelas"></option>
+              </datalist>
+            </label>
+            <label>Stok <input id="stok" type="number" min="0" step="1" required></label>
+          </div>
+
+          <div id="blok-paket" class="paket-blok" hidden>
+            <div class="dua-kolom">
+              <label>Diskon paket (%) <input id="diskon" type="number" min="0" max="80" step="1" value="10"></label>
+              <label>Minimal porsi <input id="min-porsi" type="number" min="1" step="1" value="10"></label>
+            </div>
+            <div class="paket-isi-grup">
+              <span class="paket-label">Pilih isi menu satuan</span>
+              <div id="isi-paket" class="paket-cek-daftar"></div>
+            </div>
+            <div class="paket-kalkulasi" id="pratinjau-harga-paket">
+              <div><small id="pak-label-isi">Total isi (0 menu)</small><b id="pak-normal">Rp0</b></div>
+              <div><small id="pak-label-diskon">Potongan 0%</small><b id="pak-potongan">Rp0</b></div>
+              <div class="akhir"><small>Harga jual paket</small><b id="pak-akhir">Rp0</b></div>
+            </div>
+          </div>
+
           <label>Deskripsi <textarea id="d" maxlength="120" placeholder="Misalnya: Nasi, ayam bakar, lalapan, sambal."></textarea></label>
         </div>
         <div class="dlg-aksi">
@@ -102,9 +140,10 @@
       </form>
     </dialog>
   </main>
-  <div id="toast" role="status"></div>
-  <script src="js/data.js?v=3"></script>
-  <script src="js/admin-menu.js?v=3"></script>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="js/data.js?v=4"></script>
+  <script src="js/api.js?v=4"></script>
+  <script src="js/admin-menu.js?v=4"></script>
 </body>
 
 </html>

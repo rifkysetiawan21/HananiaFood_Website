@@ -765,6 +765,116 @@ button.ikon-saja {
   gap: 14px
 }
 
+.tiga-kolom {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr .9fr;
+  gap: 12px
+}
+
+.meta-pil {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 99px;
+  background: var(--latar);
+  border: 1px solid var(--garis);
+  font-size: .74rem;
+  color: var(--abu);
+  font-weight: 700
+}
+
+.paket-blok {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--latar);
+  border: 1px solid var(--garis)
+}
+
+.paket-label {
+  display: block;
+  font-size: .88rem;
+  font-weight: 700;
+  color: var(--teks-gelap);
+  margin-bottom: 6px
+}
+
+.paket-cek-daftar {
+  display: grid;
+  gap: 6px;
+  max-height: 170px;
+  overflow-y: auto;
+  padding: 4px
+}
+
+.paket-cek-item {
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  min-height: 42px;
+  background: #fff;
+  border: 1px solid var(--garis);
+  border-radius: 10px;
+  cursor: pointer
+}
+
+.paket-cek-teks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  flex: 1
+}
+
+.paket-cek-kanan {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px
+}
+
+.paket-item-kat {
+  padding: 1px 8px;
+  border-radius: 99px;
+  background: var(--latar);
+  color: var(--abu);
+  font-size: .74rem;
+  font-weight: 700
+}
+
+.paket-item-hrg {
+  font-size: .84rem;
+  color: var(--tinta-2);
+  font-variant-numeric: tabular-nums
+}
+
+.paket-kalkulasi {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 10px 12px;
+  background: #fff;
+  border: 1px solid var(--garis);
+  border-radius: 10px
+}
+
+.paket-kalkulasi small {
+  display: block;
+  font-size: .74rem;
+  color: var(--abu);
+  font-weight: 600
+}
+
+.paket-kalkulasi b {
+  font-size: .95rem;
+  color: var(--teks-gelap)
+}
+
+.paket-kalkulasi .akhir b {
+  color: var(--tinta)
+}
+
 .foto-blok {
   display: grid;
   grid-template-columns: 168px 1fr;
@@ -837,7 +947,9 @@ button.ikon-saja {
     max-width: 240px
   }
 
-  .dua-kolom {
+  .dua-kolom,
+  .tiga-kolom,
+  .paket-kalkulasi {
     grid-template-columns: 1fr
   }
 

@@ -164,12 +164,14 @@ const API = {
         tersedia: payload.tersedia !== false
       };
       if (baru.kategori === "Paket") {
-        baru.isi = Array.isArray(payload.isi) ? payload.isi : [];
-        baru.diskon = Number(payload.diskon) || 0;
-        baru.minimalPorsi = Number(payload.minimalPorsi) || 10;
+        baru.isi = Array.isArray(payload.isi) ? payload.isi.map(Number).filter(Boolean) : [];
+        if (baru.isi.length === 0) return errRes("Pilih minimal satu menu isi paket", 422);
+        baru.diskon = Math.min(90, Math.max(0, Number(payload.diskon) || 0));
+        baru.minimalPorsi = Math.max(1, Number(payload.minimalPorsi) || 10);
+        baru.harga = 0;
       } else {
-        baru.satuan = payload.satuan || satuanBawaan(baru.kategori);
-        baru.stok = typeof payload.stok === "number" ? payload.stok : 100;
+        baru.satuan = bersihkan(payload.satuan) || satuanBawaan(baru.kategori);
+        baru.stok = Math.max(0, typeof payload.stok === "number" ? payload.stok : (Number(payload.stok) || 0));
       }
       if (payload.foto) baru.foto = payload.foto;
       db.menu.push(baru);
@@ -184,15 +186,21 @@ const API = {
       if (payload.nama !== undefined) m.nama = bersihkan(payload.nama);
       if (payload.deskripsi !== undefined) m.deskripsi = bersihkan(payload.deskripsi);
       if (payload.tersedia !== undefined) m.tersedia = !!payload.tersedia;
+      if (payload.kategori !== undefined) m.kategori = payload.kategori;
       if (m.kategori !== "Paket") {
-        if (payload.kategori !== undefined) m.kategori = payload.kategori;
         if (payload.harga !== undefined) m.harga = Number(payload.harga) || 0;
-        if (payload.satuan !== undefined) m.satuan = payload.satuan;
-        if (payload.stok !== undefined) m.stok = Number(payload.stok);
+        if (payload.satuan !== undefined) m.satuan = bersihkan(payload.satuan) || satuanBawaan(m.kategori);
+        if (payload.stok !== undefined) m.stok = Math.max(0, Number(payload.stok) || 0);
+        delete m.isi; delete m.diskon; delete m.minimalPorsi;
       } else {
-        if (Array.isArray(payload.isi)) m.isi = payload.isi;
-        if (payload.diskon !== undefined) m.diskon = Number(payload.diskon) || 0;
-        if (payload.minimalPorsi !== undefined) m.minimalPorsi = Number(payload.minimalPorsi) || 1;
+        if (Array.isArray(payload.isi)) {
+          const isi = payload.isi.map(Number).filter(Boolean);
+          if (isi.length === 0) return errRes("Pilih minimal satu menu isi paket", 422);
+          m.isi = isi;
+        }
+        if (payload.diskon !== undefined) m.diskon = Math.min(90, Math.max(0, Number(payload.diskon) || 0));
+        if (payload.minimalPorsi !== undefined) m.minimalPorsi = Math.max(1, Number(payload.minimalPorsi) || 1);
+        m.harga = 0;
       }
       if (payload.foto) m.foto = payload.foto;
       simpan();
@@ -221,7 +229,20 @@ const API = {
       const items = (db.keranjang[u.username] || []).filter(i => cariMenu(i.id)).map(i => {
         const m = cariMenu(i.id);
         const harga = hargaMenu(m);
-        return { menuId: m.id, nama: m.nama, jumlah: i.jumlah, harga, subtotal: harga * i.jumlah, tersedia: menuTersedia(m) };
+        return {
+          menuId: m.id,
+          nama: m.nama,
+          kategori: m.kategori,
+          satuan: m.kategori === "Paket" ? "porsi" : (m.satuan || satuanBawaan(m.kategori)),
+          stok: m.kategori === "Paket" ? null : (Number(m.stok) || 0),
+          minimalPorsi: m.kategori === "Paket" ? (Number(m.minimalPorsi) || 1) : 1,
+          diskon: m.kategori === "Paket" ? (Number(m.diskon) || 0) : 0,
+          foto: fotoMenu(m),
+          jumlah: i.jumlah,
+          harga,
+          subtotal: harga * i.jumlah,
+          tersedia: menuTersedia(m)
+        };
       });
       const total = items.filter(i => i.tersedia).reduce((t, i) => t + i.subtotal, 0);
       return okRes({ items, total });
@@ -236,13 +257,16 @@ const API = {
       db.keranjang[u.username] = db.keranjang[u.username] || [];
       const list = db.keranjang[u.username];
       const idx = list.findIndex(x => x.id === m.id);
-      const qty = Number(jumlah);
+      const qty = Math.round(Number(jumlah));
       if (qty <= 0) {
         if (idx >= 0) list.splice(idx, 1);
-      } else if (idx >= 0) {
-        list[idx].jumlah = qty;
       } else {
-        list.push({ id: m.id, jumlah: qty });
+        if (!menuTersedia(m)) return errRes("Menu sedang kosong", 422);
+        if (m.kategori !== "Paket" && typeof m.stok === "number" && qty > m.stok) {
+          return errRes(`Stok ${m.nama} tersisa ${m.stok} ${m.satuan || "porsi"}`, 422);
+        }
+        if (idx >= 0) list[idx].jumlah = qty;
+        else list.push({ id: m.id, jumlah: qty });
       }
       simpan();
       return API.keranjang.get();
