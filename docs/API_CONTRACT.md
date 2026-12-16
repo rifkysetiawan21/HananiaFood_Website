@@ -1,0 +1,131 @@
+# Kontrak REST API Hanania Food
+
+Dokumen ini menjadi acuan bersama antara **Frontend** (`hanania/js/api.js`), **Backend Laravel** (Pemweb), dan **Backend Java/Spring Boot** (PBO). Kedua backend wajib mengembalikan struktur URL, payload, dan status HTTP yang identik.
+
+## 1. Konvensi Umum
+
+- **Base URL**: `/api` (same-origin agar tidak kena masalah CORS).
+- **Autentikasi**: Session cookie (`HttpOnly`, `SameSite=Lax`). Semua endpoint selain `/auth/login`, `/auth/register`, dan `GET /menu` wajib mengecek sesi dan role.
+- **Format Body**: `application/json`, kecuali unggah bukti bayar, bukti antar, dan foto menu yang memakai `multipart/form-data`.
+- **Format Respons Sukses**:
+  ```json
+  { "ok": true, "message": "Berhasil", "data": {} }
+  ```
+- **Format Respons Gagal**:
+  ```json
+  { "ok": false, "message": "Ringkasan error", "errors": { "field": ["Pesan detail"] } }
+  ```
+- **Kode Status HTTP**: `200` OK, `201` Created, `400` Bad Request, `401` Belum Login, `403` Role Tidak Diizinkan / Akun Nonaktif, `404` Tidak Ditemukan, `409` Konflik Data / Status, `422` Validasi Gagal.
+
+## 2. Aturan Bisnis Inti (Wajib Divalidasi di Backend)
+
+1. **Akun**: Kata sandi wajib di-hash (BCrypt). Pelanggan baru hasil `/auth/register` dibuat dengan `aktif = false` dan belum bisa login sebelum diaktifkan admin.
+2. **Jadwal Acara**: `tglButuh` minimal **H-1** dari tanggal server dan tidak boleh jatuh pada hari Minggu (`day = 0`). `jamButuh` wajib di antara `08:00` sampai `17:00`.
+3. **Paket & Stok**: Menu kategori `Paket` menghitung harga dari total komponen dikurangi diskon, dan wajib memenuhi `minimalPorsi` saat checkout. Menu satuan wajib memiliki `stok` cukup.
+4. **Unggah Berkas**: Hanya menerima `.jpg`, `.jpeg`, `.png`, atau `.pdf` (khusus foto menu hanya gambar), ukuran maksimal 2 MB.
+5. **Alur Status Pesanan**:
+   - `Menunggu Pembayaran` → `Menunggu Verifikasi` (unggah bukti)
+   - `Menunggu Verifikasi` → `Diterima` atau kembali ke `Menunggu Pembayaran` (ditolak dengan catatan)
+   - `Diterima` → `Diproses` → `Siap Dikirim` (Antar) / `Siap Diambil` (Ambil)
+   - `Siap Dikirim` → `Dikirim` → `Terkirim` → `Selesai`
+   - `Siap Diambil` → `Selesai`
+   - Pembatalan (`Dibatalkan`): pelanggan hanya boleh membatalkan saat status `Menunggu Pembayaran` atau `Menunggu Verifikasi`; admin boleh membatalkan sebelum `Selesai`.
+
+---
+
+## 3. Daftar Endpoint
+
+### A. Autentikasi & Akun (`/api/auth`)
+
+| Method | Endpoint | Role | Deskripsi |
+|---|---|---|---|
+| `POST` | `/api/auth/login` | Publik | Login dengan `{ username, password }` |
+| `POST` | `/api/auth/register` | Publik | Daftar pelanggan `{ nama, username, password, noTelp, alamat, setujuDataPribadi }` |
+| `POST` | `/api/auth/logout` | Semua | Hapus sesi aktif |
+| `GET` | `/api/auth/me` | Semua | Ambil profil user yang sedang login |
+| `PUT` | `/api/auth/password` | Semua | Ubah kata sandi `{ passwordLama, passwordBaru }` |
+
+Contoh response `GET /api/auth/me`:
+```json
+{
+  "ok": true,
+  "message": "OK",
+  "data": {
+    "user": {
+      "username": "budi",
+      "nama": "Budi Santoso",
+      "role": "pelanggan",
+      "noTelp": "081298765432",
+      "alamat": "Jl. Ahmad Yani 10, Surabaya",
+      "aktif": true
+    }
+  }
+}
+```
+
+### B. Katalog & Kelola Menu (`/api/menu` & `/api/admin/menu`)
+
+| Method | Endpoint | Role | Deskripsi |
+|---|---|---|---|
+| `GET` | `/api/menu` | Publik | List menu. Query opsional: `?q=...&kategori=...&tersedia=true` |
+| `GET` | `/api/kategori` | Publik | Daftar kategori menu |
+| `POST` | `/api/admin/menu` | Admin | Tambah menu satuan/paket (JSON atau `multipart/form-data` dengan field `foto`) |
+| `PUT` | `/api/admin/menu/{id}` | Admin | Ubah data menu, harga, stok, atau status `tersedia` |
+| `DELETE` | `/api/admin/menu/{id}` | Admin | Hapus menu (tolak `409` jika masih dipakai di paket aktif) |
+
+### C. Keranjang (`/api/keranjang`)
+
+| Method | Endpoint | Role | Deskripsi |
+|---|---|---|---|
+| `GET` | `/api/keranjang` | Pelanggan | Ambil isi keranjang + total sementara |
+| `PUT` | `/api/keranjang/items` | Pelanggan | Set jumlah item `{ menuId, jumlah }` (`jumlah <= 0` berarti hapus) |
+
+Contoh response `GET /api/keranjang`:
+```json
+{
+  "ok": true,
+  "message": "OK",
+  "data": {
+    "items": [
+      { "menuId": 1, "nama": "Nasi Box Ayam Bakar", "jumlah": 10, "harga": 25000, "subtotal": 250000, "tersedia": true }
+    ],
+    "total": 250000
+  }
+}
+```
+
+### D. Pesanan & Pembayaran (`/api/pesanan`)
+
+| Method | Endpoint | Role | Deskripsi |
+|---|---|---|---|
+| `GET` | `/api/pesanan` | Semua | List pesanan sesuai role (query `?status=...&q=...`) |
+| `GET` | `/api/pesanan/{id}` | Pelanggan/Admin/Kurir | Detail satu pesanan beserta histori pembayaran, produksi, pengiriman |
+| `POST` | `/api/pesanan/checkout` | Pelanggan | Buat pesanan `{ serah, tglButuh, jamButuh, alamat, metode }` |
+| `POST` | `/api/pesanan/{id}/batal` | Pelanggan/Admin | Batalkan pesanan `{ alasan }` |
+| `POST` | `/api/pesanan/{id}/pembayaran/bukti` | Pelanggan | Unggah bukti bayar (`multipart/form-data`, field `bukti`) |
+| `POST` | `/api/admin/pesanan/{id}/pembayaran/verifikasi` | Admin | Verifikasi `{ diterima: boolean, catatan: string }` |
+
+### E. Produksi, Pengiriman, & Kurir
+
+| Method | Endpoint | Role | Deskripsi |
+|---|---|---|---|
+| `PUT` | `/api/admin/pesanan/{id}/produksi` | Admin | Simpan `{ jadwal, status, catatan }` (`Belum dijadwalkan`..`Selesai dikemas`) |
+| `PUT` | `/api/admin/pesanan/{id}/pengiriman` | Admin | Tetapkan kurir `{ kurirUsername, jadwal, estimasiTiba }` |
+| `POST` | `/api/admin/pesanan/{id}/pengiriman/selesai-ambil` | Admin | Tandai pesanan `Siap Diambil` menjadi `Selesai` |
+| `POST` | `/api/admin/pesanan/{id}/pengiriman/verifikasi` | Admin | Verifikasi bukti antar `{ diterima: boolean, catatan: string }` |
+| `PATCH` | `/api/kurir/pesanan/{id}/mulai` | Kurir | Ubah `Siap Dikirim` → `Dikirim` `{ estimasiTiba }` |
+| `PATCH` | `/api/kurir/pesanan/{id}/estimasi` | Kurir/Admin | Perbarui `estimasiTiba` |
+| `POST` | `/api/kurir/pesanan/{id}/bukti-antar` | Kurir | Unggah bukti serah terima (`multipart/form-data`, field `buktiAntar`) → status `Terkirim` |
+| `PATCH` | `/api/kurir/ketersediaan` | Kurir | Ubah status ketersediaan kurir `{ tersedia: boolean }` |
+
+### F. Pelanggan, Dashboard, Laporan, & Notifikasi
+
+| Method | Endpoint | Role | Deskripsi |
+|---|---|---|---|
+| `GET` | `/api/admin/pelanggan` | Admin | Daftar semua pelanggan |
+| `PATCH` | `/api/admin/pelanggan/{username}/status` | Admin | Aktifkan/nonaktifkan `{ aktif: boolean }` |
+| `POST` | `/api/admin/pelanggan/{username}/reset-password` | Admin | Reset kata sandi `{ passwordBaru }` |
+| `GET` | `/api/admin/dashboard` | Admin | Ringkasan KPI selesai, produk terlaris, penjualan mingguan & 30 hari |
+| `GET` | `/api/admin/laporan/penjualan` | Admin | Rekap pesanan `Selesai` (`?dari=YYYY-MM-DD&sampai=YYYY-MM-DD`) |
+| `GET` | `/api/notifikasi` | Semua | Daftar notifikasi in-app untuk pengguna aktif |
+| `PATCH` | `/api/notifikasi/{id}/baca` | Semua | Tandai notifikasi sudah dibaca |

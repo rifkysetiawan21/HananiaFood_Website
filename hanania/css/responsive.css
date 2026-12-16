@@ -99,6 +99,17 @@
   nav a {
     padding: 0 10px
   }
+  .popup {
+    padding: 18px
+  }
+  .popup .row {
+    flex-direction: column-reverse;
+    align-items: stretch
+  }
+  .popup .row button,
+  .popup .row .btn {
+    width: 100%
+  }
 }
 
 @media(max-width:900px) {

@@ -1,4 +1,15 @@
-const STATUS = ["Menunggu Pembayaran", "Menunggu Verifikasi", "Diterima", "Diproses", "Siap Dikirim", "Siap Diambil", "Dikirim", "Terkirim", "Selesai"];
+const STATUS = [
+  "Menunggu Pembayaran",
+  "Menunggu Verifikasi",
+  "Diterima",
+  "Diproses",
+  "Siap Dikirim",
+  "Siap Diambil",
+  "Dikirim",
+  "Terkirim",
+  "Selesai",
+  "Dibatalkan"
+];
 
 // Aturan layanan (jam layanan masih asumsi, sama dengan teks di footer beranda)
 const LAYANAN = { jamBuka: "08:00", jamTutup: "17:00", hariLibur: [0], hariMinimal: 1 }; // 0 = Minggu, H-1 = 1 hari
@@ -7,26 +18,96 @@ const DATA_AWAL = {
   sesi: null,
   nextPesanan: 1,
   nextMenu: 6,
+  nextNotifikasi: 1,
   users: [
-    { username: "admin", nama: "Admin Hanania", password: "123", role: "admin" },
-    { username: "budi", nama: "Budi Santoso", password: "123", role: "pelanggan", alamat: "Jl. Ahmad Yani 10, Surabaya" },
-    { username: "kurir", nama: "Rudi Kurir", password: "123", role: "kurir", kendaraan: "Motor" }
+    { username: "admin", nama: "Admin Hanania", password: "123", role: "admin", noTelp: "081234567890", kodeAdmin: "ADM-001", aktif: true },
+    { username: "budi", nama: "Budi Santoso", password: "123", role: "pelanggan", noTelp: "081298765432", alamat: "Jl. Ahmad Yani 10, Surabaya", setujuDataPribadi: true, aktif: true },
+    { username: "kurir", nama: "Rudi Kurir", password: "123", role: "kurir", noTelp: "081345678901", kendaraan: "Motor", tersedia: true, aktif: true }
   ],
   menu: [
-    { id: 1, nama: "Nasi Box Ayam Bakar", kategori: "Nasi Box", harga: 25000, deskripsi: "Nasi, ayam bakar, lalapan, sambal.", tersedia: true },
-    { id: 2, nama: "Nasi Kuning Komplit", kategori: "Nasi Box", harga: 22000, deskripsi: "Nasi kuning, telur, serundeng, perkedel.", tersedia: true },
-    { id: 3, nama: "Risoles Ragout", kategori: "Snack", harga: 5000, deskripsi: "Isi ragout ayam dan sayur.", tersedia: true },
-    { id: 4, nama: "Es Teh Manis", kategori: "Minuman", harga: 4000, deskripsi: "Teh seduh dingin.", tersedia: true },
-    { id: 5, nama: "Paket Rapat", kategori: "Paket", harga: 0, deskripsi: "Satu nasi box, satu snack, satu minuman.", tersedia: true, isi: [1, 3, 4], diskon: 10 }
+    { id: 1, nama: "Nasi Box Ayam Bakar", kategori: "Nasi Box", harga: 25000, deskripsi: "Nasi, ayam bakar, lalapan, sambal.", tersedia: true, satuan: "box", stok: 100 },
+    { id: 2, nama: "Nasi Kuning Komplit", kategori: "Nasi Box", harga: 22000, deskripsi: "Nasi kuning, telur, serundeng, perkedel.", tersedia: true, satuan: "box", stok: 100 },
+    { id: 3, nama: "Risoles Ragout", kategori: "Snack", harga: 5000, deskripsi: "Isi ragout ayam dan sayur.", tersedia: true, satuan: "pcs", stok: 200 },
+    { id: 4, nama: "Es Teh Manis", kategori: "Minuman", harga: 4000, deskripsi: "Teh seduh dingin.", tersedia: true, satuan: "cup", stok: 200 },
+    { id: 5, nama: "Paket Rapat", kategori: "Paket", harga: 0, deskripsi: "Satu nasi box, satu snack, satu minuman.", tersedia: true, isi: [1, 3, 4], diskon: 10, minimalPorsi: 10 }
   ],
   keranjang: {},
-  pesanan: []
+  pesanan: [],
+  notifikasi: []
 };
 
-const KONTAK = { email: "halo@hanania-food.example", alamat: "Jl. Contoh, Gubeng, Surabaya" };
+const KONTAK = { email: "halo@hanania-food.example", alamat: "Jl. Contoh, Gubeng, Surabaya", whatsappAdmin: "6281234567890" };
 function kirimEmail(subjek) { location.href = "mailto:" + KONTAK.email + "?subject=" + encodeURIComponent(subjek); }
+function linkWhatsApp(pesan) { return "https://wa.me/" + KONTAK.whatsappAdmin + "?text=" + encodeURIComponent(pesan); }
 
-let db = JSON.parse(localStorage.getItem("hanania")) || DATA_AWAL;
+function salinData(obj) { return JSON.parse(JSON.stringify(obj)); }
+
+function satuanBawaan(kategori) {
+  if (kategori === "Snack") return "pcs";
+  if (kategori === "Minuman") return "cup";
+  return "box";
+}
+
+// Migrasi aman agar data localStorage lama tetap jalan dengan field baru.
+function migrasiDb(raw) {
+  const base = salinData(DATA_AWAL);
+  if (!raw || typeof raw !== "object") return base;
+
+  const hasil = {
+    sesi: typeof raw.sesi === "string" ? raw.sesi : null,
+    nextPesanan: Number(raw.nextPesanan) > 0 ? Number(raw.nextPesanan) : 1,
+    nextMenu: Number(raw.nextMenu) > 0 ? Number(raw.nextMenu) : 6,
+    nextNotifikasi: Number(raw.nextNotifikasi) > 0 ? Number(raw.nextNotifikasi) : 1,
+    users: Array.isArray(raw.users) ? raw.users : base.users,
+    menu: Array.isArray(raw.menu) ? raw.menu : base.menu,
+    keranjang: raw.keranjang && typeof raw.keranjang === "object" && !Array.isArray(raw.keranjang) ? raw.keranjang : {},
+    pesanan: Array.isArray(raw.pesanan) ? raw.pesanan : [],
+    notifikasi: Array.isArray(raw.notifikasi) ? raw.notifikasi : []
+  };
+
+  hasil.users.forEach(u => {
+    if (typeof u.noTelp !== "string") u.noTelp = "";
+    if (typeof u.aktif !== "boolean") u.aktif = true;
+    if (u.role === "admin" && !u.kodeAdmin) u.kodeAdmin = "ADM-001";
+    if (u.role === "pelanggan" && typeof u.setujuDataPribadi !== "boolean") u.setujuDataPribadi = true;
+    if (u.role === "kurir" && typeof u.tersedia !== "boolean") u.tersedia = true;
+  });
+
+  let maxMenuId = 0;
+  hasil.menu.forEach(m => {
+    if (Number(m.id) > maxMenuId) maxMenuId = Number(m.id);
+    if (m.kategori === "Paket") {
+      if (!Array.isArray(m.isi)) m.isi = [];
+      if (typeof m.diskon !== "number") m.diskon = 0;
+      if (typeof m.minimalPorsi !== "number") m.minimalPorsi = 10;
+    } else {
+      if (!m.satuan) m.satuan = satuanBawaan(m.kategori);
+      if (typeof m.stok !== "number") m.stok = 100;
+    }
+  });
+  if (hasil.nextMenu <= maxMenuId) hasil.nextMenu = maxMenuId + 1;
+
+  let maxPesananId = 0;
+  hasil.pesanan.forEach(p => { if (Number(p.id) > maxPesananId) maxPesananId = Number(p.id); });
+  if (hasil.nextPesanan <= maxPesananId) hasil.nextPesanan = maxPesananId + 1;
+
+  let maxNotifId = 0;
+  hasil.notifikasi.forEach(n => { if (Number(n.id) > maxNotifId) maxNotifId = Number(n.id); });
+  if (hasil.nextNotifikasi <= maxNotifId) hasil.nextNotifikasi = maxNotifId + 1;
+
+  return hasil;
+}
+
+function muatDb() {
+  try {
+    const teks = localStorage.getItem("hanania");
+    return migrasiDb(teks ? JSON.parse(teks) : null);
+  } catch (err) {
+    return salinData(DATA_AWAL);
+  }
+}
+
+let db = muatDb();
 function simpan() { localStorage.setItem("hanania", JSON.stringify(db)); perbaruiBadge(); perbaruiAntrean(); }
 
 // Ikon garis (gaya lucide) untuk sidebar admin dan kartu ringkasan.
@@ -80,14 +161,28 @@ function perbaruiBadge() {
 function tglLokal(d) {
   return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 }
-function tglMinimal() { const d = new Date(); d.setDate(d.getDate() + LAYANAN.hariMinimal); return tglLokal(d); }
+function tglMinimal() {
+  const d = new Date();
+  d.setDate(d.getDate() + LAYANAN.hariMinimal);
+  while (LAYANAN.hariLibur.includes(d.getDay())) d.setDate(d.getDate() + 1);
+  return tglLokal(d);
+}
 function fmtTanggal(str) {
   return new Date(str + "T00:00").toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
 }
 function rp(angka) { return "Rp" + Math.round(angka).toLocaleString("id-ID"); }
 function cariMenu(id) { return db.menu.find(m => m.id === id); }
 function cariPesanan(id) { return db.pesanan.find(p => p.id === id); }
-function bersihkan(teks) { return String(teks).replace(/[<>&"']/g, "").trim(); }
+
+function escHtml(teks) {
+  return String(teks ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function bersihkan(teks) {
+  return String(teks ?? "").replace(/[\u0000-\u001F\u007F<>]/g, "").trim();
+}
+function teksValid(teks, minPanjang = 1) {
+  return bersihkan(teks).length >= minPanjang;
+}
 
 function fotoMenu(m) {
   if (m.foto && m.foto.startsWith("data:image/")) return m.foto; // foto yang diunggah admin
@@ -107,16 +202,26 @@ function pasangFotoCadangan(akar) {
 }
 
 function hargaMenu(m) {
-  if (m.kategori !== "Paket") return m.harga;
+  if (!m) return 0;
+  if (m.kategori !== "Paket") return Number(m.harga) || 0;
+  const isi = Array.isArray(m.isi) ? m.isi : [];
   let total = 0;
-  m.isi.forEach(id => { total += cariMenu(id).harga; });
-  return total * (1 - m.diskon / 100);
+  isi.forEach(id => {
+    const item = cariMenu(id);
+    if (item) total += Number(item.harga) || 0;
+  });
+  return total * (1 - (Number(m.diskon) || 0) / 100);
 }
 
-// Menu dianggap tersedia kalau statusnya tersedia dan (untuk paket) semua isinya juga tersedia.
+// Menu dianggap tersedia kalau statusnya tersedia dan (untuk paket) semua isinya masih ada & tersedia.
 function menuTersedia(m) {
   if (!m || !m.tersedia) return false;
-  if (m.kategori === "Paket") return m.isi.every(id => { const x = cariMenu(id); return x && x.tersedia; });
+  if (m.kategori === "Paket") {
+    return Array.isArray(m.isi) && m.isi.length > 0 && m.isi.every(id => {
+      const x = cariMenu(id);
+      return x && x.tersedia;
+    });
+  }
   return true;
 }
 function lencanaStok(m) {
@@ -130,14 +235,50 @@ function ringkasStok(items) {
     : `<span class="lencana r">${habis.length} item tidak tersedia</span> Hapus item tersebut dari keranjang untuk melanjutkan.`;
 }
 
-function userAktif() { return db.users.find(u => u.username === db.sesi) || null; }
-function wajibLogin(role) {
-  const u = userAktif();
-  if (!u || u.role !== role) { location.href = "login.html"; return null; }
+function halamanSekarang() {
+  return location.pathname.split("/").pop() || "index.html";
+}
+
+function userAktif() {
+  if (!db.sesi) return null;
+  const u = db.users.find(x => x.username === db.sesi) || null;
+  if (!u) {
+    db.sesi = null;
+    localStorage.setItem("hanania", JSON.stringify(db));
+    return null;
+  }
+  if (u.aktif === false) {
+    db.sesi = null;
+    localStorage.setItem("hanania", JSON.stringify(db));
+    const h = halamanSekarang();
+    if (h !== "login.html" && h !== "daftar.html") {
+      document.querySelectorAll("main, .sisi").forEach(el => { el.hidden = true; });
+      location.replace("login.html?nonaktif=1");
+    }
+    return null;
+  }
   return u;
 }
+
+function wajibLogin(role) {
+  const u = userAktif();
+  if (!u || (role && u.role !== role)) {
+    document.querySelectorAll("main, .sisi").forEach(el => { el.hidden = true; });
+    location.replace("login.html");
+    return null;
+  }
+  return u;
+}
+
+function jalankanJikaLogin(role, fn) {
+  const u = wajibLogin(role);
+  if (u && typeof fn === "function") fn(u);
+  return u;
+}
+
 function siapkanFotoAuth() {
-  const panel = document.querySelector(".auth-side"), foto = panel.querySelector("img");
+  const panel = document.querySelector(".auth-side"), foto = panel && panel.querySelector("img");
+  if (!panel || !foto) return;
   const tanpaFoto = () => panel.classList.add("tanpa-foto");
   if (foto.complete && foto.naturalWidth === 0) tanpaFoto(); else foto.addEventListener("error", tanpaFoto, { once: true });
 }
@@ -149,8 +290,8 @@ function konfirmasi(judul, teks, label) {
     const latar = document.createElement("div");
     latar.className = "popup-latar";
     latar.innerHTML = `<div class="popup" role="alertdialog" aria-modal="true" aria-labelledby="kf-judul" aria-describedby="kf-teks">
-      <h2 id="kf-judul">${judul}</h2><p id="kf-teks">${teks}</p>
-      <div class="row"><button type="button" id="kf-ya">${label}</button><button type="button" class="out" id="kf-tidak">Batal</button></div></div>`;
+      <h2 id="kf-judul">${escHtml(judul)}</h2><p id="kf-teks">${escHtml(teks)}</p>
+      <div class="row"><button type="button" id="kf-ya">${escHtml(label)}</button><button type="button" class="out" id="kf-tidak">Batal</button></div></div>`;
     document.body.appendChild(latar);
     const tutup = hasil => { document.removeEventListener("keydown", esc); latar.remove(); selesai(hasil); };
     const esc = e => { if (e.key === "Escape") tutup(false); };
@@ -161,10 +302,72 @@ function konfirmasi(judul, teks, label) {
   });
 }
 
+// Dialog input teks (pengganti prompt bawaan browser). Mengembalikan teks atau null jika dibatalkan.
+function mintaAlasan(judul, teks, opsi = {}) {
+  const labelKirim = opsi.labelKirim || "Kirim";
+  const placeholder = opsi.placeholder || "Tulis alasan di sini...";
+  const wajib = opsi.wajib !== false;
+  const max = Number(opsi.maxlength) || 180;
+  return new Promise(selesai => {
+    const latar = document.createElement("div");
+    latar.className = "popup-latar";
+    latar.innerHTML = `<div class="popup" role="dialog" aria-modal="true" aria-labelledby="ma-judul" aria-describedby="ma-teks">
+      <h2 id="ma-judul">${escHtml(judul)}</h2>
+      <p id="ma-teks">${escHtml(teks)}</p>
+      <textarea id="ma-isi" rows="3" maxlength="${max}" placeholder="${escHtml(placeholder)}"></textarea>
+      <p class="galat" id="ma-galat" hidden></p>
+      <div class="row">
+        <button type="button" id="ma-kirim">${escHtml(labelKirim)}</button>
+        <button type="button" class="out" id="ma-batal">Batal</button>
+      </div></div>`;
+    document.body.appendChild(latar);
+    const input = latar.querySelector("#ma-isi");
+    const galat = latar.querySelector("#ma-galat");
+    const tutup = hasil => { document.removeEventListener("keydown", esc); latar.remove(); selesai(hasil); };
+    const esc = e => { if (e.key === "Escape") tutup(null); };
+    document.addEventListener("keydown", esc);
+    latar.querySelector("#ma-kirim").addEventListener("click", () => {
+      const nilai = bersihkan(input.value);
+      if (wajib && !nilai) {
+        galat.textContent = "Alasan belum diisi.";
+        galat.hidden = false;
+        input.focus();
+        return;
+      }
+      tutup(nilai);
+    });
+    latar.querySelector("#ma-batal").addEventListener("click", () => tutup(null));
+    input.focus();
+  });
+}
+
 function toast(teks) {
   const t = document.getElementById("toast");
+  if (!t) return;
   t.textContent = teks; t.classList.add("on");
   setTimeout(() => t.classList.remove("on"), 2600);
+}
+
+// Notifikasi in-app (disimpan di db.notifikasi)
+function tambahNotifikasi(tujuan, pesan, tautan = "") {
+  const item = {
+    id: db.nextNotifikasi++,
+    tujuan: tujuan,
+    pesan: bersihkan(pesan),
+    tautan: tautan,
+    dibaca: false,
+    tanggal: new Date().toISOString()
+  };
+  db.notifikasi.push(item);
+  simpan();
+  return item;
+}
+function notifikasiBelumDibaca(username) {
+  return db.notifikasi.filter(n => !n.dibaca && (n.tujuan === username || n.tujuan === "semua"));
+}
+function tandaiNotifikasiDibaca(id) {
+  const n = db.notifikasi.find(x => x.id === id);
+  if (n) { n.dibaca = true; simpan(); }
 }
 
 // Halaman utama tiap peran: logo di header mengarah ke sini.
@@ -194,28 +397,36 @@ function perbaruiAntrean() {
   el.forEach(e => { const j = n[e.dataset.antre] || 0; e.textContent = j > 99 ? "99+" : j; e.hidden = j === 0; });
 }
 
-function inisial(nama) { return nama.split(/\s+/).filter(Boolean).slice(0, 2).map(k => k[0]).join("").toUpperCase(); }
+function inisial(nama) { return String(nama || "").split(/\s+/).filter(Boolean).slice(0, 2).map(k => k[0]).join("").toUpperCase(); }
 function htmlAkun(u) {
-  const peran = { admin: "Admin", pelanggan: "Pelanggan", kurir: "Kurir" }[u.role];
-  return `<span class="akun"><span class="avatar" aria-hidden="true">${inisial(u.nama)}</span><span class="akun-teks"><b>${u.nama}</b><small>${peran}</small></span></span>
+  const peran = { admin: "Admin", pelanggan: "Pelanggan", kurir: "Kurir" }[u.role] || "";
+  return `<span class="akun"><span class="avatar" aria-hidden="true">${escHtml(inisial(u.nama))}</span><span class="akun-teks"><b>${escHtml(u.nama)}</b><small>${escHtml(peran)}</small></span></span>
     <button type="button" class="nav-keluar">${ikon("keluar", 18)}<span>Keluar</span></button>`;
 }
 
-function pasangSidebar(halaman) {
+function pasangSidebar(halaman, u) {
   const grup = MENU_ADMIN.map(g => `<div class="grup"><p class="grup-judul">${g.judul}</p>` + g.isi.map(([url, nama, ic]) =>
     `<a href="${url}"${url === halaman ? ' class="on" aria-current="page"' : ""}>${ikon(ic, 20)}<span>${nama}</span><span class="antre" data-antre="${url}" hidden></span></a>`).join("") + `</div>`).join("");
+  const akunMobile = u
+    ? `<div class="sisi-akun"><span class="avatar" aria-hidden="true">${escHtml(inisial(u.nama))}</span><span class="akun-teks"><b>${escHtml(u.nama)}</b><small>Admin</small></span></div>`
+    : "";
   const sisi = document.createElement("aside");
   sisi.className = "sisi"; sisi.id = "sisi"; sisi.setAttribute("aria-label", "Menu admin");
-  sisi.innerHTML = `<div class="sisi-isi">${grup}</div>
+  sisi.innerHTML = `${akunMobile}<div class="sisi-isi">${grup}</div>
     <div class="sisi-bawah"><a class="lihat-situs" href="index.html">${ikon("situs", 18)}<span>Lihat situs pelanggan</span></a>
     <button type="button" class="nav-keluar">${ikon("keluar", 18)}<span>Keluar</span></button></div>`;
-  document.querySelector("header").after(sisi);
-  return sisi;
+  const latar = document.createElement("div");
+  latar.className = "sisi-latar";
+  latar.setAttribute("aria-hidden", "true");
+  const header = document.querySelector("header");
+  header.after(sisi);
+  sisi.after(latar);
+  return { sisi, latar };
 }
 
 function tampilNavbar() {
   const u = userAktif();
-  const halaman = location.pathname.split("/").pop() || "index.html";
+  const halaman = halamanSekarang();
   const modeAdmin = !!u && u.role === "admin" && halaman.startsWith("admin-");
   const logo = document.querySelector("header .logo");
   if (logo) logo.href = u ? BERANDA_ROLE[u.role] : "index.html";
@@ -235,14 +446,17 @@ function tampilNavbar() {
   const nav = document.getElementById("nav");
   document.body.classList.toggle("nav-ringkas", !u);
   let panel = nav;
+  let latarSidebar = null;
   if (modeAdmin) {
-    // Admin memakai sidebar. Nama akun dan tombol Keluar ada di kanan header.
+    // Admin memakai sidebar. Nama akun dan tombol Keluar ada di kanan header (desktop) & dalam laci (HP).
     document.body.classList.add("admin");
     nav.hidden = true;
     const bar = document.createElement("div");
     bar.className = "akun-bar"; bar.innerHTML = htmlAkun(u);
     document.querySelector("header .wrap").appendChild(bar);
-    panel = pasangSidebar(halaman);
+    const res = pasangSidebar(halaman, u);
+    panel = res.sisi;
+    latarSidebar = res.latar;
     const tombol = document.querySelector(".menu-btn");
     if (tombol) tombol.setAttribute("aria-controls", "sisi");
   } else {
@@ -263,6 +477,7 @@ function tampilNavbar() {
   }
   tombol.addEventListener("click", () => atur(tombol.getAttribute("aria-expanded") !== "true"));
   panel.addEventListener("click", e => { if (e.target.closest("a")) atur(false); });
+  if (latarSidebar) latarSidebar.addEventListener("click", () => atur(false));
   document.addEventListener("keydown", e => { if (e.key === "Escape") atur(false); });
   window.matchMedia("(min-width: 961px)").addEventListener("change", e => { if (e.matches) atur(false); });
 }
@@ -275,7 +490,7 @@ function tandaiSelesai(p) { p.status = "Selesai"; p.tglSelesai = new Date().toIS
 function infoEstimasi(p) {
   if (p.serah === "Ambil" || !p.estimasiTiba || !["Siap Dikirim", "Dikirim"].includes(p.status)) return "";
   const tgl = p.jadwal || p.tglButuh;
-  return `<p class="sub">Posisi kurir belum tersedia. Estimasi tiba: <b>${tgl ? fmtTanggal(tgl) + ", " : ""}pukul ${p.estimasiTiba} WIB</b></p>`;
+  return `<p class="sub">Posisi kurir belum tersedia. Estimasi tiba: <b>${tgl ? fmtTanggal(tgl) + ", " : ""}pukul ${escHtml(p.estimasiTiba)} WIB</b></p>`;
 }
 
 // Popup pemberitahuan, tampil sekali per pesanan: pelanggan tahu pesanannya sudah diantar kurir,
@@ -306,8 +521,8 @@ function tampilPopup() {
   const n = antre[0], latar = document.createElement("div");
   latar.className = "popup-latar";
   latar.innerHTML = `<div class="popup" role="dialog" aria-modal="true" aria-labelledby="popup-judul">
-    <h2 id="popup-judul">${n.judul}</h2><p>${n.teks}</p>
-    <div class="row"><a class="btn" href="${n.tautan}">${n.label}</a><button type="button" class="out" id="popup-tutup">Tutup</button></div></div>`;
+    <h2 id="popup-judul">${escHtml(n.judul)}</h2><p>${escHtml(n.teks)}</p>
+    <div class="row"><a class="btn" href="${n.tautan}">${escHtml(n.label)}</a><button type="button" class="out" id="popup-tutup">Tutup</button></div></div>`;
   document.body.appendChild(latar);
   const tutup = () => {
     n.p.dilihat = n.p.dilihat || {}; n.p.dilihat[n.kunci] = true; simpan();
@@ -321,24 +536,39 @@ function tampilPopup() {
 }
 
 // Pengelompokan status untuk pewarnaan kartu pesanan.
-const TAHAP_WARNA = { "Menunggu Pembayaran": "tunggu", "Menunggu Verifikasi": "tunggu", "Diterima": "olah", "Diproses": "olah", "Siap Dikirim": "siap", "Siap Diambil": "siap", "Dikirim": "jalan", "Terkirim": "jalan", "Selesai": "selesai" };
+const TAHAP_WARNA = {
+  "Menunggu Pembayaran": "tunggu",
+  "Menunggu Verifikasi": "tunggu",
+  "Diterima": "olah",
+  "Diproses": "olah",
+  "Siap Dikirim": "siap",
+  "Siap Diambil": "siap",
+  "Dikirim": "jalan",
+  "Terkirim": "jalan",
+  "Selesai": "selesai",
+  "Dibatalkan": "batal"
+};
 
 function kartuPesanan(p, isiTambahan) {
-  const ringkas = p.detail.map(d => d.nama + " x" + d.jumlah).join(", ");
+  const ringkas = (p.detail || []).map(d => escHtml(d.nama) + " x" + d.jumlah).join(", ");
   const ambil = p.serah === "Ambil";
-  const langkah = STATUS.filter(s => ambil ? !["Siap Dikirim", "Dikirim", "Terkirim"].includes(s) : s !== "Siap Diambil");
+  const batal = p.status === "Dibatalkan";
+  const langkah = STATUS.filter(s => s !== "Dibatalkan" && (ambil ? !["Siap Dikirim", "Dikirim", "Terkirim"].includes(s) : s !== "Siap Diambil"));
   const posisi = langkah.indexOf(p.status);
-  const alur = langkah.map((s, i) => `<span class="${s === p.status ? "on" : i < posisi ? "lalu" : ""}">${s}</span>`).join("");
+  const alur = batal
+    ? `<span class="on">Dibatalkan</span>`
+    : langkah.map((s, i) => `<span class="${s === p.status ? "on" : i < posisi ? "lalu" : ""}">${s}</span>`).join("");
   const tahap = TAHAP_WARNA[p.status] || "tunggu";
   const butuh = p.tglButuh
-    ? `<p class="sub">${ambil ? "Diambil sendiri" : "Diantar"}: <b>${fmtTanggal(p.tglButuh)}, pukul ${p.jamButuh}</b>${ambil ? "" : " ke " + p.alamat}</p>` : "";
+    ? `<p class="sub">${ambil ? "Diambil sendiri" : "Diantar"}: <b>${fmtTanggal(p.tglButuh)}, pukul ${escHtml(p.jamButuh)}</b>${ambil ? "" : " ke " + escHtml(p.alamat)}</p>` : "";
   const prod = p.produksi && p.produksi.status && p.produksi.status !== "Belum dijadwalkan"
-    ? `<p class="sub">Produksi: <b>${p.produksi.status}</b>${p.produksi.jadwal ? ", jadwal " + fmtTanggal(p.produksi.jadwal) : ""}${p.produksi.catatan ? ". Catatan: " + p.produksi.catatan : ""}</p>` : "";
+    ? `<p class="sub">Produksi: <b>${escHtml(p.produksi.status)}</b>${p.produksi.jadwal ? ", jadwal " + fmtTanggal(p.produksi.jadwal) : ""}${p.produksi.catatan ? ". Catatan: " + escHtml(p.produksi.catatan) : ""}</p>` : "";
   const antar = p.status === "Terkirim" ? `<p class="sub">Kurir sudah mengantar pesanan. Menunggu verifikasi admin sebelum pesanan dinyatakan selesai.</p>` : "";
+  const infoBatal = batal && p.catatanBatal ? `<p class="sub">Alasan batal: ${escHtml(p.catatanBatal)}</p>` : "";
   return `<div class="box pesanan" data-tahap="${tahap}">
-    <div class="row sp"><b>${p.noInvoice} - ${p.namaPelanggan}</b><span class="lencana w st-${tahap}">${p.status}</span></div>
+    <div class="row sp"><b>${escHtml(p.noInvoice)} - ${escHtml(p.namaPelanggan)}</b><span class="lencana w st-${tahap}">${escHtml(p.status)}</span></div>
     <div class="alur">${alur}</div>
-    <p class="sub">${ringkas}. ${rp(p.total)}</p>${butuh}${prod}${infoEstimasi(p)}${antar}${isiTambahan}</div>`;
+    <p class="sub">${ringkas}. ${rp(p.total)}</p>${butuh}${prod}${infoEstimasi(p)}${antar}${infoBatal}${isiTambahan}</div>`;
 }
 function daftarPesanan(daftar, fungsiIsi, pesanKosong) {
   if (daftar.length === 0) return `<div class="kosong">${pesanKosong}</div>`;
@@ -352,4 +582,11 @@ function tampilStatistik() {
     kpi("pesanan", "Total pesanan", db.pesanan.length, "hijau") +
     kpi("waktu", "Menunggu verifikasi", db.pesanan.filter(p => p.status === "Menunggu Verifikasi").length, "jingga") +
     kpi("uang", "Penjualan selesai", rp(total), "merah");
+}
+
+if (typeof document !== "undefined" && typeof location !== "undefined") {
+  const params = new URLSearchParams(location.search);
+  if (halamanSekarang() === "login.html" && params.get("nonaktif") === "1") {
+    setTimeout(() => toast("Akun kamu dinonaktifkan admin. Hubungi admin lewat WhatsApp."), 50);
+  }
 }

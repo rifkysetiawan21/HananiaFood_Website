@@ -18,6 +18,7 @@ function isiKartu(p) {
   return html;
 }
 function tampil() {
+  if (!user) return;
   const milik = db.pesanan.filter(p => p.pelanggan === user.username).reverse();
   document.getElementById("daftar").innerHTML = daftarPesanan(milik, isiKartu, `Belum ada pesanan. <a href="index.html">Lihat menu</a>`);
 }

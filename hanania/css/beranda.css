@@ -1,8 +1,8 @@
 /* Khusus index.html: hero, katalog menu (.kartu-menu), langkah memesan, alasan memesan. */
 
 .seksi {
-  min-height: calc(100svh - var(--tinggi-header));
-  padding-block: 72px;
+  min-height: 0;
+  padding-block: 64px;
   display: grid
 }
 
