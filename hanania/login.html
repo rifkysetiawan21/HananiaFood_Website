@@ -8,38 +8,91 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
-  <link rel="stylesheet" href="css/base.css?v=3">
-  <link rel="stylesheet" href="css/auth.css?v=3">
-  <link rel="stylesheet" href="css/tailwind.css?v=3">
-  <link rel="stylesheet" href="css/responsive.css?v=3">
+  <link rel="stylesheet" href="css/base.css?v=5">
+  <link rel="stylesheet" href="css/auth.css?v=5">
+  <link rel="stylesheet" href="css/tailwind.css?v=5">
+  <link rel="stylesheet" href="css/responsive.css?v=5">
 </head>
 <body class="auth">
   <aside class="auth-side">
-    <div class="hero-foto"><img src="img/menu/login-catering.jpeg" alt="" width="1600" height="900"></div>
-    <a class="logo" href="index.html" aria-label="Hanania Food - beranda"><img src="img/brand/hanania-logo.png" alt="Hanania Food" width="907" height="311"></a>
-    <div>
-      <h2>Selamat datang kembali</h2>
-      <p>Masuk untuk memesan nasi box, snack, dan paket, lalu pantau pesananmu sampai tiba.</p>
+    <div class="auth-carousel" aria-hidden="true">
+      <figure class="auth-slide on" data-caption="Hidangan siap saji hangat untuk setiap acara">
+        <img src="img/menu/login-catering.jpeg" alt="" width="1600" height="900">
+      </figure>
+      <figure class="auth-slide" data-caption="Nasi box ayam bakar dengan sambal dan lalapan segar">
+        <img src="img/menu/nasi-box-ayam-bakar.jpg" alt="" width="1200" height="900">
+      </figure>
+      <figure class="auth-slide" data-caption="Paket rapat praktis dengan lauk lengkap dan minuman">
+        <img src="img/menu/paket-rapat.jpg" alt="" width="1200" height="900">
+      </figure>
+      <figure class="auth-slide" data-caption="Sajian prasmanan dan nasi kuning untuk momen spesial">
+        <img src="img/menu/hero-catering.jpeg" alt="" width="1600" height="900">
+      </figure>
     </div>
-    <small>Catering rapat, arisan, dan hajatan</small>
+
+    <div class="auth-brand">
+      <a class="logo" href="index.html" aria-label="Hanania Food - beranda">
+        <img src="img/brand/hanania-logo-terang.png" alt="Hanania Food" width="900" height="313">
+      </a>
+    </div>
+
+    <div class="auth-showcase">
+      <div class="auth-salin">
+        <h2>Selamat datang kembali</h2>
+        <p>Masuk untuk memesan nasi box, snack, dan paket acara, lalu pantau prosesnya sampai tiba di lokasi.</p>
+        <div class="auth-poin">
+          <span>Pesan H-1</span>
+          <span>Bayar aman</span>
+          <span>Lacak kurir</span>
+        </div>
+      </div>
+      <img class="auth-maskot" src="img/brand/maskot-hanania.png" alt="Maskot Hanania Food" width="427" height="600">
+    </div>
+
+    <div class="auth-kaki">
+      <small class="auth-caption" id="auth-caption">Hidangan siap saji hangat untuk setiap acara</small>
+      <div class="auth-dots" role="group" aria-label="Pilih foto hidangan">
+        <button type="button" class="auth-dot on" aria-label="Foto 1" aria-pressed="true"></button>
+        <button type="button" class="auth-dot" aria-label="Foto 2" aria-pressed="false"></button>
+        <button type="button" class="auth-dot" aria-label="Foto 3" aria-pressed="false"></button>
+        <button type="button" class="auth-dot" aria-label="Foto 4" aria-pressed="false"></button>
+      </div>
+    </div>
   </aside>
+
   <main class="auth-main">
     <div class="auth-box">
       <a class="auth-back" href="index.html">&larr; Kembali ke menu</a>
       <h1>Masuk</h1>
-      <p class="sub">Gunakan akun yang sudah kamu daftarkan.</p>
-      <form class="f">
-        <label>Username <input id="lu" autocomplete="username" required></label>
-        <label>Kata sandi <input id="lp" type="password" autocomplete="current-password" required></label>
-        <button>Masuk</button>
-        <button type="button" class="tautan">Lupa kata sandi? Hubungi admin lewat WhatsApp</button>
+      <p class="sub">Gunakan akun Hanania Food yang sudah kamu daftarkan.</p>
+      <form class="f" id="form-login" novalidate>
+        <label>Username
+          <input id="lu" autocomplete="username" placeholder="Masukkan username" required>
+        </label>
+        <label>Kata sandi
+          <span class="sandi-wrap">
+            <input id="lp" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi" required>
+            <button type="button" class="mata-btn" data-toggle-sandi="lp" aria-label="Lihat kata sandi" aria-pressed="false"></button>
+          </span>
+        </label>
+        <button type="submit">Masuk</button>
+        <button type="button" class="tautan" id="btn-lupa">Lupa kata sandi? Hubungi admin lewat WhatsApp</button>
       </form>
       <p class="auth-alt">Belum punya akun? <a href="daftar.html">Daftar sekarang</a></p>
-      <p class="demo">Akun demo: budi / 123 (pelanggan), admin / 123, kurir / 123.</p>
+      <div class="demo-box">
+        <small>Akun demo cepat (klik untuk mengisi):</small>
+        <div class="demo-chips">
+          <button type="button" class="demo-chip" data-demo-user="budi">Pelanggan (budi / 123)</button>
+          <button type="button" class="demo-chip" data-demo-user="admin">Admin (admin / 123)</button>
+          <button type="button" class="demo-chip" data-demo-user="kurir">Kurir (kurir / 123)</button>
+        </div>
+      </div>
     </div>
   </main>
-  <div id="toast" role="status"></div>
-  <script src="js/data.js?v=3"></script>
-  <script src="js/login.js?v=3"></script>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="js/data.js?v=5"></script>
+  <script src="js/api.js?v=5"></script>
+  <script src="js/login.js?v=5"></script>
 </body>
 </html>

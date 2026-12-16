@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kelola Pelanggan - Hanania Food</title>
-  <meta name="description" content="Verifikasi dan aktivasi akun pelanggan.">
+  <meta name="description" content="Verifikasi, aktivasi akun, dan reset kata sandi pelanggan.">
   <meta name="page-type" content="service">
   <meta name="site-kind" content="other">
   <meta name="robots" content="noindex">
@@ -13,11 +13,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
-  <link rel="stylesheet" href="css/base.css?v=3">
-  <link rel="stylesheet" href="css/layout.css?v=3">
-  <link rel="stylesheet" href="css/admin.css?v=3">
-  <link rel="stylesheet" href="css/tailwind.css?v=3">
-  <link rel="stylesheet" href="css/responsive.css?v=3">
+  <link rel="stylesheet" href="css/base.css?v=5">
+  <link rel="stylesheet" href="css/layout.css?v=5">
+  <link rel="stylesheet" href="css/admin.css?v=5">
+  <link rel="stylesheet" href="css/tailwind.css?v=5">
+  <link rel="stylesheet" href="css/responsive.css?v=5">
 </head>
 <body>
   <a class="skip" href="#utama">Lewati ke isi halaman</a>
@@ -28,25 +28,58 @@
       <nav id="nav" aria-label="Utama"></nav>
     </div>
   </header>
+
   <main id="utama">
     <section class="halaman">
       <div class="wrap">
         <h1>Kelola pelanggan</h1>
-        <p class="sub">Aktifkan akun pelanggan baru agar bisa masuk dan memesan.</p>
+        <p class="sub">Aktifkan akun baru, periksa kontak pelanggan, dan bantu reset kata sandi jika diperlukan.</p>
+
         <div class="box stat" id="stat-pelanggan"></div>
-        <div class="scroll">
-          <table>
-            <thead>
-              <tr><th>Nama</th><th>Username</th><th>Alamat</th><th>Status</th><th>Akun aktif</th></tr>
-            </thead>
-            <tbody id="isi"></tbody>
-          </table>
+
+        <div class="bar row toolbar">
+          <label class="cari">Cari pelanggan
+            <input id="cari-pelanggan" type="search" placeholder="Cari nama, username, atau nomor telepon...">
+          </label>
+          <div class="chip-grup" id="chip-status" role="group" aria-label="Filter status akun"></div>
         </div>
+
+        <div id="daftar-pelanggan" class="pelanggan-daftar" aria-live="polite"></div>
       </div>
     </section>
   </main>
-  <div id="toast" role="status"></div>
-  <script src="js/data.js?v=3"></script>
-  <script src="js/admin-pelanggan.js?v=3"></script>
+
+  <dialog class="dlg" id="dlg-reset" aria-labelledby="dlg-reset-judul">
+    <div class="dlg-kepala">
+      <h2 id="dlg-reset-judul">Reset kata sandi</h2>
+      <button type="button" class="out ikon-saja" id="rs-tutup" aria-label="Tutup dialog"></button>
+    </div>
+    <form class="f" id="form-reset" novalidate>
+      <div class="dlg-isi">
+        <div class="dlg-target-user" id="rs-target"></div>
+        <label>Kata sandi baru
+          <span class="sandi-wrap">
+            <input id="rs-baru" type="password" autocomplete="new-password" minlength="3" placeholder="Minimal 3 karakter" required>
+            <button type="button" class="mata-btn" data-toggle-sandi="rs-baru" aria-label="Lihat kata sandi" aria-pressed="false"></button>
+          </span>
+        </label>
+        <label>Ulangi kata sandi baru
+          <span class="sandi-wrap">
+            <input id="rs-baru2" type="password" autocomplete="new-password" minlength="3" placeholder="Ketik ulang kata sandi baru" required>
+            <button type="button" class="mata-btn" data-toggle-sandi="rs-baru2" aria-label="Lihat kata sandi" aria-pressed="false"></button>
+          </span>
+        </label>
+      </div>
+      <div class="dlg-aksi">
+        <button type="button" class="out" id="rs-batal">Batal</button>
+        <button type="submit">Simpan kata sandi</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="js/data.js?v=5"></script>
+  <script src="js/api.js?v=5"></script>
+  <script src="js/admin-pelanggan.js?v=5"></script>
 </body>
 </html>

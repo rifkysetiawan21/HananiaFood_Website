@@ -43,6 +43,7 @@ Dokumen ini menjadi acuan bersama antara **Frontend** (`hanania/js/api.js`), **B
 | `POST` | `/api/auth/register` | Publik | Daftar pelanggan `{ nama, username, password, noTelp, alamat, setujuDataPribadi }` |
 | `POST` | `/api/auth/logout` | Semua | Hapus sesi aktif |
 | `GET` | `/api/auth/me` | Semua | Ambil profil user yang sedang login |
+| `PUT` | `/api/auth/profile` | Semua | Perbarui profil akun `{ nama, noTelp, alamat? }` (`alamat` khusus pelanggan) |
 | `PUT` | `/api/auth/password` | Semua | Ubah kata sandi `{ passwordLama, passwordBaru }` |
 
 Contoh response `GET /api/auth/me`:
@@ -50,6 +51,32 @@ Contoh response `GET /api/auth/me`:
 {
   "ok": true,
   "message": "OK",
+  "data": {
+    "user": {
+      "username": "budi",
+      "nama": "Budi Santoso",
+      "role": "pelanggan",
+      "noTelp": "081298765432",
+      "alamat": "Jl. Ahmad Yani 10, Surabaya",
+      "aktif": true
+    }
+  }
+}
+```
+
+Contoh request & response `PUT /api/auth/profile`:
+```json
+// Request (alamat wajib untuk role pelanggan, diabaikan untuk admin/kurir)
+{
+  "nama": "Budi Santoso",
+  "noTelp": "081298765432",
+  "alamat": "Jl. Ahmad Yani 10, Surabaya"
+}
+
+// Response 200 OK
+{
+  "ok": true,
+  "message": "Profil diperbarui",
   "data": {
     "user": {
       "username": "budi",

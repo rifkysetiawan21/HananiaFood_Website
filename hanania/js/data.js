@@ -142,7 +142,13 @@ const IKON = {
   cek: '<polyline points="20 6 9 17 4 12"/>',
   toko: '<path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/>',
   batal: '<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>',
-  info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>'
+  info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+  mata: '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
+  mataTutup: '<path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/>',
+  kunci: '<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/>',
+  pengguna: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  telepon: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
+  panahBawah: '<path d="m6 9 6 6 6-6"/>'
 };
 function ikon(nama, ukuran) {
   const u = ukuran || 20;
@@ -287,11 +293,83 @@ function jalankanJikaLogin(role, fn) {
   return u;
 }
 
+function siapkanCarouselAuth() {
+  const panel = document.querySelector(".auth-side");
+  if (!panel) return;
+  const slideEls = [...panel.querySelectorAll(".auth-slide")];
+  if (slideEls.length === 0) {
+    const foto = panel.querySelector("img");
+    if (!foto) return;
+    const tanpaFoto = () => panel.classList.add("tanpa-foto");
+    if (foto.complete && foto.naturalWidth === 0) tanpaFoto(); else foto.addEventListener("error", tanpaFoto, { once: true });
+    return;
+  }
+
+  let aktif = 0;
+  let gagal = 0;
+  const dots = [...panel.querySelectorAll(".auth-dot")];
+  const caption = panel.querySelector("#auth-caption");
+  const atur = idx => {
+    aktif = (idx + slideEls.length) % slideEls.length;
+    slideEls.forEach((s, i) => s.classList.toggle("on", i === aktif));
+    dots.forEach((d, i) => {
+      d.classList.toggle("on", i === aktif);
+      d.setAttribute("aria-pressed", String(i === aktif));
+    });
+    if (caption) caption.textContent = slideEls[aktif].dataset.caption || "";
+  };
+
+  slideEls.forEach(s => {
+    const img = s.querySelector("img");
+    if (!img) return;
+    const tandaiGagal = () => {
+      gagal++;
+      if (gagal >= slideEls.length) panel.classList.add("tanpa-foto");
+    };
+    if (img.complete && img.naturalWidth === 0) tandaiGagal();
+    else img.addEventListener("error", tandaiGagal, { once: true });
+  });
+
+  dots.forEach((d, i) => d.addEventListener("click", () => { atur(i); resetTimer(); }));
+
+  let timer = null;
+  function mulaiTimer() {
+    if (gerakDikurangi() || slideEls.length < 2) return;
+    clearInterval(timer);
+    timer = setInterval(() => {
+      if (typeof document !== "undefined" && document.hidden) return;
+      atur(aktif + 1);
+    }, 4800);
+  }
+  function resetTimer() {
+    clearInterval(timer);
+    mulaiTimer();
+  }
+  panel.addEventListener("mouseenter", () => clearInterval(timer));
+  panel.addEventListener("mouseleave", mulaiTimer);
+  atur(0);
+  mulaiTimer();
+}
+
 function siapkanFotoAuth() {
-  const panel = document.querySelector(".auth-side"), foto = panel && panel.querySelector("img");
-  if (!panel || !foto) return;
-  const tanpaFoto = () => panel.classList.add("tanpa-foto");
-  if (foto.complete && foto.naturalWidth === 0) tanpaFoto(); else foto.addEventListener("error", tanpaFoto, { once: true });
+  siapkanCarouselAuth();
+}
+
+function pasangToggleSandi(akar) {
+  (akar || document).querySelectorAll("[data-toggle-sandi]").forEach(btn => {
+    if (btn.dataset.siap) return;
+    btn.dataset.siap = "1";
+    btn.addEventListener("click", () => {
+      const targetId = btn.dataset.toggleSandi;
+      const input = document.getElementById(targetId);
+      if (!input) return;
+      const buka = input.type === "password";
+      input.type = buka ? "text" : "password";
+      btn.setAttribute("aria-pressed", String(buka));
+      btn.setAttribute("aria-label", buka ? "Sembunyikan kata sandi" : "Lihat kata sandi");
+      btn.innerHTML = ikon(buka ? "mataTutup" : "mata", 18);
+    });
+  });
 }
 function keluar() { db.sesi = null; simpan(); location.href = "index.html"; }
 
@@ -550,17 +628,30 @@ function perbaruiAntrean() {
 }
 
 function inisial(nama) { return String(nama || "").split(/\s+/).filter(Boolean).slice(0, 2).map(k => k[0]).join("").toUpperCase(); }
+function warnaAvatar(teks) {
+  const s = String(teks || "user");
+  let hash = 0;
+  for (let i = 0; i < s.length; i++) hash = (hash * 31 + s.charCodeAt(i)) % 997;
+  return "av-" + (hash % 5);
+}
 function htmlAkun(u) {
   const peran = { admin: "Admin", pelanggan: "Pelanggan", kurir: "Kurir" }[u.role] || "";
-  return `<span class="akun"><span class="avatar" aria-hidden="true">${escHtml(inisial(u.nama))}</span><span class="akun-teks"><b>${escHtml(u.nama)}</b><small>${escHtml(peran)}</small></span></span>
-    <button type="button" class="nav-keluar">${ikon("keluar", 18)}<span>Keluar</span></button>`;
+  return `<button type="button" class="akun akun-btn" aria-label="Buka pengaturan akun saya" title="Pengaturan akun">
+    <span class="avatar ${warnaAvatar(u.username)}" aria-hidden="true">${escHtml(inisial(u.nama))}</span>
+    <span class="akun-teks"><b>${escHtml(u.nama)}</b><small>${escHtml(peran)}</small></span>
+    <span class="akun-edit" aria-hidden="true">${ikon("panahBawah", 14)}</span>
+  </button>
+  <button type="button" class="nav-keluar">${ikon("keluar", 18)}<span>Keluar</span></button>`;
 }
 
 function pasangSidebar(halaman, u) {
   const grup = MENU_ADMIN.map(g => `<div class="grup"><p class="grup-judul">${g.judul}</p>` + g.isi.map(([url, nama, ic]) =>
     `<a href="${url}"${url === halaman ? ' class="on" aria-current="page"' : ""}>${ikon(ic, 20)}<span>${nama}</span><span class="antre" data-antre="${url}" hidden></span></a>`).join("") + `</div>`).join("");
   const akunMobile = u
-    ? `<div class="sisi-akun"><span class="avatar" aria-hidden="true">${escHtml(inisial(u.nama))}</span><span class="akun-teks"><b>${escHtml(u.nama)}</b><small>Admin</small></span></div>`
+    ? `<button type="button" class="sisi-akun akun-btn" aria-label="Buka pengaturan akun saya">
+        <span class="avatar ${warnaAvatar(u.username)}" aria-hidden="true">${escHtml(inisial(u.nama))}</span>
+        <span class="akun-teks"><b>${escHtml(u.nama)}</b><small>Admin · Akun saya</small></span>
+      </button>`
     : "";
   const sisi = document.createElement("aside");
   sisi.className = "sisi"; sisi.id = "sisi"; sisi.setAttribute("aria-label", "Menu admin");
@@ -574,6 +665,188 @@ function pasangSidebar(halaman, u) {
   header.after(sisi);
   sisi.after(latar);
   return { sisi, latar };
+}
+
+function perbaruiTampilanAkun(u) {
+  if (!u || typeof document === "undefined") return;
+  const huruf = inisial(u.nama);
+  document.querySelectorAll(".akun-btn").forEach(btn => {
+    const av = btn.querySelector(".avatar");
+    const namaEl = btn.querySelector(".akun-teks b");
+    if (av) av.textContent = huruf;
+    if (namaEl) namaEl.textContent = u.nama;
+    btn.classList.remove("akun-ubah");
+    void btn.offsetWidth;
+    btn.classList.add("akun-ubah");
+  });
+}
+
+async function simpanProfilAkun(payload) {
+  if (typeof window !== "undefined" && window.API && window.API.auth && typeof window.API.auth.updateProfile === "function") {
+    return window.API.auth.updateProfile(payload);
+  }
+  const u = userAktif();
+  if (!u) return { ok: false, message: "Belum masuk." };
+  const nama = bersihkan(payload && payload.nama);
+  const noTelp = bersihkan(payload && payload.noTelp);
+  if (!teksValid(nama, 2)) return { ok: false, message: "Nama lengkap minimal 2 karakter." };
+  if (noTelp && !/^[0-9+\-\s()]{8,20}$/.test(noTelp)) return { ok: false, message: "Nomor telepon tidak valid." };
+  if (u.role === "pelanggan") {
+    const alamat = bersihkan(payload && payload.alamat);
+    if (!teksValid(alamat, 5)) return { ok: false, message: "Alamat pengiriman minimal 5 karakter." };
+    u.alamat = alamat;
+  }
+  u.nama = nama;
+  u.noTelp = noTelp;
+  simpan();
+  return { ok: true, message: "Profil diperbarui.", data: { user: u } };
+}
+
+async function ubahSandiAkun(payload) {
+  if (typeof window !== "undefined" && window.API && window.API.auth && typeof window.API.auth.ubahPassword === "function") {
+    return window.API.auth.ubahPassword(payload);
+  }
+  const u = userAktif();
+  if (!u) return { ok: false, message: "Belum masuk." };
+  const lama = String((payload && payload.passwordLama) || "");
+  const baru = String((payload && payload.passwordBaru) || "");
+  if (u.password !== lama) return { ok: false, message: "Kata sandi lama salah." };
+  if (baru.length < 3) return { ok: false, message: "Kata sandi baru minimal 3 karakter." };
+  u.password = baru;
+  simpan();
+  return { ok: true, message: "Kata sandi diperbarui." };
+}
+
+function bukaModalAkun() {
+  const u = userAktif();
+  if (!u) return;
+  const lama = document.getElementById("modal-akun-latar");
+  if (lama) lama.remove();
+
+  const labelPeran = { admin: "Admin", pelanggan: "Pelanggan", kurir: "Kurir" }[u.role] || u.role;
+  const adalahPelanggan = u.role === "pelanggan";
+  const latar = document.createElement("div");
+  latar.className = "popup-latar";
+  latar.id = "modal-akun-latar";
+  latar.innerHTML = `<div class="popup popup-akun" role="dialog" aria-modal="true" aria-labelledby="ak-judul">
+    <div class="ak-header">
+      <div class="ak-identitas">
+        <span class="avatar avatar-lg ${warnaAvatar(u.username)}" id="ak-avatar" aria-hidden="true">${escHtml(inisial(u.nama))}</span>
+        <div class="ak-meta">
+          <h2 id="ak-judul">Akun Saya</h2>
+          <p class="ak-sub" id="ak-nama-ringkas">${escHtml(u.nama)} <span class="pelanggan-user">@${escHtml(u.username)}</span></p>
+          <span class="lencana st-siap">${escHtml(labelPeran)}</span>
+        </div>
+      </div>
+      <button type="button" class="out ikon-saja popup-tutup" id="ak-tutup" aria-label="Tutup modal">${ikon("tutup", 18)}</button>
+    </div>
+    <div class="tab-bar" role="tablist" aria-label="Pengaturan akun">
+      <button type="button" class="tab-btn" role="tab" id="tab-ak-profil" data-tab="profil" aria-selected="true" aria-controls="panel-ak-profil">${ikon("pengguna", 16)}<span>Profil</span></button>
+      <button type="button" class="tab-btn" role="tab" id="tab-ak-sandi" data-tab="sandi" aria-selected="false" aria-controls="panel-ak-sandi">${ikon("kunci", 16)}<span>Ubah Password</span></button>
+    </div>
+    <form class="f tab-panel" id="panel-ak-profil" role="tabpanel" aria-labelledby="tab-ak-profil">
+      <label>Nama lengkap
+        <input id="ak-nama" value="${escHtml(u.nama)}" autocomplete="name" required minlength="2">
+      </label>
+      <label>Nomor WhatsApp / Telepon
+        <input id="ak-telp" type="tel" value="${escHtml(u.noTelp || "")}" placeholder="081234567890" autocomplete="tel"${adalahPelanggan ? " required" : ""}>
+      </label>
+      ${adalahPelanggan ? `<label>Alamat pengiriman default
+        <textarea id="ak-alamat" rows="2" placeholder="Nama jalan, nomor rumah, kecamatan, kota" required>${escHtml(u.alamat || "")}</textarea>
+        <small class="ak-catatan">Otomatis dipakai sebagai alamat bawaan saat checkout.</small>
+      </label>` : ""}
+      <div class="row">
+        <button type="submit" id="ak-simpan-profil">Simpan profil</button>
+        <button type="button" class="out" id="ak-batal-profil">Tutup</button>
+      </div>
+    </form>
+    <form class="f tab-panel" id="panel-ak-sandi" role="tabpanel" aria-labelledby="tab-ak-sandi" hidden>
+      <label>Kata sandi lama
+        <span class="sandi-wrap">
+          <input id="ak-sandi-lama" type="password" autocomplete="current-password" required>
+          <button type="button" class="mata-btn" data-toggle-sandi="ak-sandi-lama" aria-label="Lihat kata sandi" aria-pressed="false">${ikon("mata", 18)}</button>
+        </span>
+      </label>
+      <label>Kata sandi baru
+        <span class="sandi-wrap">
+          <input id="ak-sandi-baru" type="password" autocomplete="new-password" minlength="3" placeholder="Minimal 3 karakter" required>
+          <button type="button" class="mata-btn" data-toggle-sandi="ak-sandi-baru" aria-label="Lihat kata sandi" aria-pressed="false">${ikon("mata", 18)}</button>
+        </span>
+      </label>
+      <label>Ulangi kata sandi baru
+        <span class="sandi-wrap">
+          <input id="ak-sandi-ulang" type="password" autocomplete="new-password" minlength="3" required>
+          <button type="button" class="mata-btn" data-toggle-sandi="ak-sandi-ulang" aria-label="Lihat kata sandi" aria-pressed="false">${ikon("mata", 18)}</button>
+        </span>
+      </label>
+      <div class="row">
+        <button type="submit" id="ak-simpan-sandi">Simpan kata sandi</button>
+        <button type="button" class="out" id="ak-batal-sandi">Tutup</button>
+      </div>
+    </form>
+  </div>`;
+  document.body.appendChild(latar);
+  pasangToggleSandi(latar);
+
+  const tutup = () => {
+    document.removeEventListener("keydown", onEsc);
+    if (gerakDikurangi()) { latar.remove(); return; }
+    latar.classList.add("tutup");
+    setTimeout(() => latar.remove(), 180);
+  };
+  const onEsc = e => { if (e.key === "Escape") tutup(); };
+  document.addEventListener("keydown", onEsc);
+  latar.addEventListener("click", e => { if (e.target === latar) tutup(); });
+  latar.querySelector("#ak-tutup").addEventListener("click", tutup);
+  latar.querySelector("#ak-batal-profil").addEventListener("click", tutup);
+  latar.querySelector("#ak-batal-sandi").addEventListener("click", tutup);
+
+  const tabs = [...latar.querySelectorAll(".tab-btn")];
+  const panels = {
+    profil: latar.querySelector("#panel-ak-profil"),
+    sandi: latar.querySelector("#panel-ak-sandi")
+  };
+  tabs.forEach(tb => tb.addEventListener("click", () => {
+    const target = tb.dataset.tab;
+    tabs.forEach(x => x.setAttribute("aria-selected", String(x === tb)));
+    Object.entries(panels).forEach(([k, p]) => { p.hidden = k !== target; });
+    const pertama = panels[target].querySelector("input, textarea");
+    if (pertama) pertama.focus();
+  }));
+
+  panels.profil.addEventListener("submit", async e => {
+    e.preventDefault();
+    const nama = latar.querySelector("#ak-nama").value;
+    const noTelp = latar.querySelector("#ak-telp").value;
+    const alamatEl = latar.querySelector("#ak-alamat");
+    const alamat = alamatEl ? alamatEl.value : undefined;
+    const res = await simpanProfilAkun({ nama, noTelp, alamat });
+    if (!res.ok) { toast(res.message, "peringatan"); return; }
+    const terbaru = userAktif() || (res.data && res.data.user);
+    if (terbaru) {
+      perbaruiTampilanAkun(terbaru);
+      latar.querySelector("#ak-avatar").textContent = inisial(terbaru.nama);
+      latar.querySelector("#ak-nama-ringkas").innerHTML = `${escHtml(terbaru.nama)} <span class="pelanggan-user">@${escHtml(terbaru.username)}</span>`;
+      const checkoutAlamat = document.getElementById("ca");
+      if (checkoutAlamat && adalahPelanggan && !checkoutAlamat.value.trim()) checkoutAlamat.value = terbaru.alamat || "";
+    }
+    toast("Profil akun berhasil diperbarui.", "sukses");
+  });
+
+  panels.sandi.addEventListener("submit", async e => {
+    e.preventDefault();
+    const lamaVal = latar.querySelector("#ak-sandi-lama").value;
+    const baruVal = latar.querySelector("#ak-sandi-baru").value;
+    const ulangVal = latar.querySelector("#ak-sandi-ulang").value;
+    if (baruVal.length < 3) { toast("Kata sandi baru minimal 3 karakter.", "peringatan"); return; }
+    if (baruVal !== ulangVal) { toast("Ulangi kata sandi baru harus sama.", "peringatan"); return; }
+    const res = await ubahSandiAkun({ passwordLama: lamaVal, passwordBaru: baruVal });
+    if (!res.ok) { toast(res.message, res.status === 400 ? "galat" : "peringatan"); return; }
+    panels.sandi.reset();
+    toast("Kata sandi berhasil diperbarui.", "sukses");
+  });
+
+  latar.querySelector("#ak-nama").focus();
 }
 
 function tampilNavbar() {
@@ -633,12 +906,18 @@ function tampilNavbar() {
   tampilPopup();
 
   const tombol = document.querySelector(".menu-btn");
-  if (!tombol) return;
   function atur(buka) {
     document.body.classList.toggle("menu-buka", buka);
-    tombol.setAttribute("aria-expanded", String(buka));
-    tombol.textContent = buka ? "Tutup" : "Menu";
+    if (tombol) {
+      tombol.setAttribute("aria-expanded", String(buka));
+      tombol.textContent = buka ? "Tutup" : "Menu";
+    }
   }
+  document.querySelectorAll(".akun-btn").forEach(btn => btn.addEventListener("click", () => {
+    if (document.body.classList.contains("menu-buka")) atur(false);
+    bukaModalAkun();
+  }));
+  if (!tombol) return;
   tombol.addEventListener("click", () => atur(tombol.getAttribute("aria-expanded") !== "true"));
   panel.addEventListener("click", e => { if (e.target.closest("a")) atur(false); });
   if (latarSidebar) latarSidebar.addEventListener("click", () => atur(false));
