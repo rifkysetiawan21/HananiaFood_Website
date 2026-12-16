@@ -17,11 +17,12 @@ footer a:hover {
 }
 
 header {
-  background: var(--putih);
+  background: rgba(255, 253, 246, .92);
+  backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--garis);
   position: sticky;
   top: 0;
-  z-index: 5;
+  z-index: 20;
   height: var(--tinggi-header)
 }
 
@@ -38,31 +39,32 @@ header .wrap {
 
 nav {
   display: flex;
-  gap: 2px;
+  gap: 6px;
   align-items: center
 }
 
 nav a {
   color: var(--teks);
   text-decoration: none;
-  padding: 0 12px;
-  min-height: 44px;
+  padding: 0 13px;
+  min-height: 40px;
   display: inline-flex;
   align-items: center;
-  border-radius: var(--r-s);
+  border-radius: 99px;
   font-size: .92rem;
   font-weight: 600;
   background: transparent;
-  border: 0;
+  border: 1.5px solid transparent;
   position: relative;
-  transform: none
+  transform: none;
+  white-space: nowrap
 }
 
 nav a::after {
   content: "";
   position: absolute;
-  left: 12px;
-  right: 12px;
+  left: 14px;
+  right: 14px;
   bottom: 6px;
   height: 2px;
   background: currentColor;
@@ -77,12 +79,13 @@ nav a:hover::after {
 
 nav a:hover {
   background: var(--latar);
-  color: var(--teks)
+  color: var(--tinta)
 }
 
 nav a.on {
-  background: var(--tinta);
-  color: #fff
+  background: var(--hijau-muda);
+  color: var(--tinta-2);
+  font-weight: 700
 }
 
 nav a.on::after {
@@ -90,23 +93,31 @@ nav a.on::after {
 }
 
 nav a.masuk {
-  background: var(--tinta);
-  color: #fff
+  background: transparent;
+  color: var(--tinta);
+  border-color: var(--garis);
+  padding: 0 16px;
+  margin-left: 6px
 }
 
 nav a.masuk:hover {
-  background: var(--tinta-2);
-  color: #fff
+  background: var(--latar);
+  border-color: var(--tinta);
+  color: var(--tinta-2)
 }
 
 nav a.daftar {
-  background: var(--kunyit);
-  color: var(--teks-gelap)
+  background: var(--jingga);
+  color: #fff;
+  border-color: var(--jingga);
+  padding: 0 18px;
+  box-shadow: 0 6px 16px -8px rgba(139, 38, 38, .48)
 }
 
 nav a.daftar:hover {
-  background: #ff7f24;
-  color: var(--teks-gelap)
+  background: var(--jingga-gelap);
+  border-color: var(--jingga-gelap);
+  color: #fff
 }
 
 nav a.masuk::after,
@@ -197,6 +208,15 @@ footer .logo-footer {
   width: auto;
   max-width: 100%;
   margin-bottom: 10px
+}
+
+.footer-kontak {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  line-height: 1.45
 }
 
 /* Akun di header: avatar inisial, nama, peran, dan tombol Keluar. Dipakai semua peran. */

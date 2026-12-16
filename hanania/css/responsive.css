@@ -74,7 +74,18 @@
     display: none
   }
   body.nav-ringkas header nav {
-    display: flex
+    display: flex;
+    gap: 6px
+  }
+  body.nav-ringkas header nav a.nav-seksi {
+    display: none
+  }
+  body.nav-ringkas header nav a.masuk {
+    margin-left: 0;
+    padding: 0 12px
+  }
+  body.nav-ringkas header nav a.daftar {
+    padding: 0 14px
   }
 }
 
@@ -84,20 +95,28 @@
     gap: 8px
   }
   .logo img {
-    height: 38px
+    height: 36px
   }
   .auth-side .logo img {
     height: 40px
   }
   .alasan article {
-    grid-template-columns: 96px minmax(0, 1fr);
+    grid-template-columns: 84px minmax(0, 1fr);
     gap: 6px 14px
   }
   header .wrap {
-    gap: 8px
+    gap: 8px;
+    padding-inline: 14px
   }
   nav a {
-    padding: 0 10px
+    padding: 0 10px;
+    font-size: .86rem;
+    min-height: 38px
+  }
+  body.nav-ringkas header nav a.masuk,
+  body.nav-ringkas header nav a.daftar {
+    padding: 0 12px;
+    min-height: 38px
   }
   .popup {
     padding: 18px
@@ -149,26 +168,129 @@
 
 @media(max-width:600px) {
   .seksi {
-    padding-block: 48px
+    padding-block: 40px
+  }
+  .katalog-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px
+  }
+  .kat-grup {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch
+  }
+  .kat-chip {
+    flex: none;
+    min-height: 36px;
+    padding: 4px 12px;
+    font-size: .82rem
   }
   .grid-menu {
-    grid-template-columns: 1fr
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px
   }
-  .item {
-    grid-template-columns: 56px 1fr
+  .kartu-menu .foto {
+    aspect-ratio: 4/3
   }
-  .item .k {
-    width: 56px;
-    height: 56px
+  .kartu-kat {
+    top: 6px;
+    left: 6px;
+    padding: 2px 7px;
+    font-size: .68rem
   }
-  .aksi {
-    grid-column: 1 / -1;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between
+  .kartu-menu .isi {
+    padding: 10px 10px 11px;
+    gap: 4px
+  }
+  .kartu-menu h3 {
+    font-size: .92rem;
+    line-height: 1.25;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden
+  }
+  .kartu-menu .kartu-desk {
+    display: none
+  }
+  .kartu-meta {
+    font-size: .7rem;
+    padding: 2px 7px
+  }
+  .kartu-menu .bawah {
+    margin-top: 6px;
+    gap: 6px;
+    flex-direction: column;
+    align-items: stretch
+  }
+  .kartu-menu .hrg {
+    font-size: .96rem
   }
   .kartu-menu .bawah button {
-    width: 100%
+    width: 100%;
+    min-height: 38px;
+    padding: 6px 10px;
+    font-size: .82rem;
+    border-radius: 10px
+  }
+  .item {
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 12px;
+    padding: 14px
+  }
+  .item .k {
+    width: 64px;
+    height: 64px
+  }
+  .item-stepper {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    justify-content: space-between;
+    padding-top: 8px;
+    border-top: 1px dashed var(--garis)
+  }
+  .item-subtotal {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    padding: 8px 12px
+  }
+  .box.pesanan {
+    padding: 15px;
+    gap: 12px
+  }
+  .kp-stepper {
+    display: none
+  }
+  .kp-progres-hp {
+    display: block
+  }
+  .kp-meta-grid {
+    grid-template-columns: 1fr
+  }
+  .kp-item {
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 10px
+  }
+  .kp-thumb {
+    width: 40px;
+    height: 40px
+  }
+  .kp-item-sub {
+    grid-column: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    padding-top: 4px;
+    border-top: 1px dashed var(--garis)
+  }
+  .kp-total-nilai {
+    font-size: 1.12rem
   }
 }
 

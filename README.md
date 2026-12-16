@@ -1,6 +1,9 @@
 <div align="center">
 
-<img src="hanania/img/brand/hanania-logo.png" alt="Logo Hanania Food" width="260">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="hanania/img/brand/hanania-logo-terang.png">
+  <img src="hanania/img/brand/hanania-logo.png" alt="Logo Hanania Food" width="260">
+</picture>
 
 ### Pesan katering untuk rapat, arisan, dan hajatan, lalu pantau sampai tiba
 

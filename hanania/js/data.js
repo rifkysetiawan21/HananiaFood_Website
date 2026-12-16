@@ -36,7 +36,12 @@ const DATA_AWAL = {
   notifikasi: []
 };
 
-const KONTAK = { email: "halo@hanania-food.example", alamat: "Jl. Contoh, Gubeng, Surabaya", whatsappAdmin: "6281234567890" };
+const KONTAK = {
+  email: "halo@hanania-food.id",
+  alamat: "Jl. Gubeng Kertajaya VII No. 24, Kertajaya, Kec. Gubeng, Surabaya, Jawa Timur 60282",
+  whatsappAdmin: "6281234567890",
+  telepon: "0812-3456-7890"
+};
 function kirimEmail(subjek) { location.href = "mailto:" + KONTAK.email + "?subject=" + encodeURIComponent(subjek); }
 function linkWhatsApp(pesan) { return "https://wa.me/" + KONTAK.whatsappAdmin + "?text=" + encodeURIComponent(pesan); }
 
@@ -131,7 +136,13 @@ const IKON = {
   cari: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
   foto: '<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>',
   tutup: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
-  selesai: '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/>'
+  selesai: '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/>',
+  kalender: '<rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>',
+  lokasi: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+  cek: '<polyline points="20 6 9 17 4 12"/>',
+  toko: '<path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/>',
+  batal: '<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>',
+  info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>'
 };
 function ikon(nama, ukuran) {
   const u = ukuran || 20;
@@ -341,11 +352,152 @@ function mintaAlasan(judul, teks, opsi = {}) {
   });
 }
 
-function toast(teks) {
+const TOAST_IKON = {
+  sukses: '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+  peringatan: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+  info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+  galat: '<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>'
+};
+function tebakJenisToast(teks) {
+  const s = String(teks || "").toLowerCase();
+  if (/salah|gagal|tidak bisa|penuh|sudah dipakai|ditolak|dinonaktifkan|melewati/.test(s)) return "galat";
+  if (/dulu|belum|habis|kosong|minimal|maksimal|harus|peringatan|kurang/.test(s)) return "peringatan";
+  if (/menunggu|diperbarui|dikirim ke/.test(s)) return "info";
+  return "sukses";
+}
+let timerToast = null;
+function toast(teks, jenis) {
   const t = document.getElementById("toast");
   if (!t) return;
-  t.textContent = teks; t.classList.add("on");
-  setTimeout(() => t.classList.remove("on"), 2600);
+  const tipe = ["sukses", "peringatan", "info", "galat"].includes(jenis) ? jenis : tebakJenisToast(teks);
+  t.className = "toast-" + tipe;
+  t.innerHTML = `<svg class="toast-ik" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TOAST_IKON[tipe]}</svg><span>${escHtml(teks)}</span>`;
+  void t.offsetWidth;
+  t.classList.add("on");
+  clearTimeout(timerToast);
+  timerToast = setTimeout(() => t.classList.remove("on"), 3000);
+}
+
+function gerakDikurangi() {
+  return typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+// Scroll-reveal lintas halaman via IntersectionObserver untuk elemen [data-reveal].
+function pasangReveal(akar) {
+  const daftar = [...(akar || document).querySelectorAll("[data-reveal]")];
+  if (daftar.length === 0) return;
+  if (gerakDikurangi() || typeof IntersectionObserver === "undefined") {
+    daftar.forEach(el => el.classList.add("terlihat"));
+    return;
+  }
+  const obs = new IntersectionObserver((entri) => {
+    entri.forEach(item => {
+      if (!item.isIntersecting) return;
+      const delay = Number(item.target.dataset.delay) || 0;
+      if (delay > 0) item.target.style.transitionDelay = delay + "ms";
+      item.target.classList.add("terlihat");
+      obs.unobserve(item.target);
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -24px 0px" });
+  daftar.forEach(el => obs.observe(el));
+}
+
+// Rolling/counting angka halus untuk total harga, subtotal, dan KPI.
+function animasiAngka(el, target, opsi = {}) {
+  if (!el) return;
+  const format = opsi.format || rp;
+  const durasi = Number(opsi.durasi) || 320;
+  const tujuan = Number(target) || 0;
+  const awal = el.dataset.nilai !== undefined ? Number(el.dataset.nilai) : tujuan;
+  if (el._rafAngka) cancelAnimationFrame(el._rafAngka);
+  el.dataset.nilai = String(tujuan);
+  if (gerakDikurangi() || awal === tujuan || typeof requestAnimationFrame === "undefined") {
+    el.textContent = format(tujuan);
+    return;
+  }
+  const mulai = performance.now();
+  el.classList.add("angka-ubah");
+  function langkah(waktu) {
+    const t = Math.min(1, (waktu - mulai) / durasi);
+    const eased = 1 - Math.pow(1 - t, 3);
+    el.textContent = format(awal + (tujuan - awal) * eased);
+    if (t < 1) {
+      el._rafAngka = requestAnimationFrame(langkah);
+    } else {
+      el.textContent = format(tujuan);
+      el._rafAngka = null;
+      setTimeout(() => el.classList.remove("angka-ubah"), 140);
+    }
+  }
+  el._rafAngka = requestAnimationFrame(langkah);
+}
+
+// Pantul ringan pada badge & ikon keranjang.
+function pantulBadge() {
+  const b = document.getElementById("badge-keranjang");
+  const target = (b && b.closest(".ikon")) || b || document.querySelector(".menu-btn");
+  if (!target || gerakDikurangi()) return;
+  target.classList.remove("pantul");
+  void target.offsetWidth;
+  target.classList.add("pantul");
+}
+
+// Animasi thumbnail menu melayang melengkung ke ikon keranjang di navbar.
+function terbangKeKeranjang(sumberEl, onTiba) {
+  const ikonKeranjang = document.querySelector("header nav .ikon");
+  const tombolMenu = document.querySelector("header .menu-btn");
+  const tujuanEl = (ikonKeranjang && ikonKeranjang.offsetParent !== null) ? ikonKeranjang : tombolMenu;
+  if (!sumberEl || !tujuanEl || gerakDikurangi() || typeof requestAnimationFrame === "undefined") {
+    if (typeof onTiba === "function") onTiba();
+    return;
+  }
+  const r1 = sumberEl.getBoundingClientRect();
+  const r2 = tujuanEl.getBoundingClientRect();
+  if (!r1.width || !r2.width) {
+    if (typeof onTiba === "function") onTiba();
+    return;
+  }
+  const klon = document.createElement("div");
+  klon.className = "terbang-item";
+  const imgSrc = sumberEl.tagName === "IMG" ? sumberEl.currentSrc || sumberEl.src : "";
+  if (imgSrc) {
+    const img = document.createElement("img");
+    img.src = imgSrc;
+    img.alt = "";
+    klon.appendChild(img);
+  }
+  const w0 = Math.min(84, r1.width);
+  const h0 = Math.min(84, r1.height);
+  const x0 = r1.left + (r1.width - w0) / 2;
+  const y0 = r1.top + (r1.height - h0) / 2;
+  const x1 = r2.left + r2.width / 2 - 14;
+  const y1 = r2.top + r2.height / 2 - 14;
+  const cx = (x0 + x1) / 2;
+  const cy = Math.min(y0, y1) - 70;
+  klon.style.width = w0 + "px";
+  klon.style.height = h0 + "px";
+  klon.style.left = "0px";
+  klon.style.top = "0px";
+  document.body.appendChild(klon);
+
+  const durasi = 500;
+  const mulai = performance.now();
+  function gerak(now) {
+    const t = Math.min(1, (now - mulai) / durasi);
+    const e = 1 - Math.pow(1 - t, 2.4);
+    const inv = 1 - e;
+    const x = inv * inv * x0 + 2 * inv * e * cx + e * e * x1;
+    const y = inv * inv * y0 + 2 * inv * e * cy + e * e * y1;
+    const skala = 1 - 0.72 * e;
+    klon.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${skala})`;
+    klon.style.opacity = t > 0.75 ? String(Math.max(0, 1 - (t - 0.75) / 0.25)) : "0.95";
+    if (t < 1) requestAnimationFrame(gerak);
+    else {
+      klon.remove();
+      if (typeof onTiba === "function") onTiba();
+    }
+  }
+  requestAnimationFrame(gerak);
 }
 
 // Notifikasi in-app (disimpan di db.notifikasi)
@@ -433,15 +585,27 @@ function tampilNavbar() {
   if (logo && u && u.role !== "pelanggan") logo.setAttribute("aria-label", "Hanania Food - " + (u.role === "admin" ? "dashboard admin" : "tugas antar"));
 
   let menu = [];
-  if (!u) menu.push(["login.html", "Masuk"], ["daftar.html", "Daftar"]);
-  if (u && u.role === "pelanggan") menu.push(["keranjang.html", "Keranjang"], ["pesanan.html", "Pesanan saya"]);
+  if (!u) {
+    if (halaman === "index.html") {
+      menu.push(["#menu", "Menu"], ["#cara", "Cara pesan"], ["#alasan", "Keunggulan"]);
+    }
+    menu.push(["login.html", "Masuk"], ["daftar.html", "Daftar"]);
+  }
+  if (u && u.role === "pelanggan") menu.push(["index.html", "Katalog"], ["keranjang.html", "Keranjang"], ["pesanan.html", "Pesanan saya"]);
   if (u && u.role === "kurir") menu = [["kurir.html", "Tugas antar"]];
   if (u && u.role === "admin") menu = [["admin-dashboard.html", "Kembali ke dashboard"]];
   let html = menu.map(([url, nama]) => {
     const isi = url === "keranjang.html"
       ? `<span class="ikon">${IKON_KERANJANG}<span class="badge" id="badge-keranjang" hidden>0</span></span>Keranjang<span class="sr"></span>`
       : nama;
-    return `<a href="${url}" class="${url === halaman ? "on" : ""}${url === "daftar.html" ? " daftar" : ""}${url === "login.html" ? " masuk" : ""}"${url === halaman ? ' aria-current="page"' : ""}>${isi}</a>`;
+    const seksi = url.startsWith("#");
+    const kelas = [
+      !seksi && url === halaman ? "on" : "",
+      seksi ? "nav-seksi" : "",
+      url === "daftar.html" ? "daftar" : "",
+      url === "login.html" ? "masuk" : ""
+    ].filter(Boolean).join(" ");
+    return `<a href="${url}"${kelas ? ` class="${kelas}"` : ""}${!seksi && url === halaman ? ' aria-current="page"' : ""}>${isi}</a>`;
   }).join("");
   const nav = document.getElementById("nav");
   document.body.classList.toggle("nav-ringkas", !u);
@@ -490,7 +654,7 @@ function tandaiSelesai(p) { p.status = "Selesai"; p.tglSelesai = new Date().toIS
 function infoEstimasi(p) {
   if (p.serah === "Ambil" || !p.estimasiTiba || !["Siap Dikirim", "Dikirim"].includes(p.status)) return "";
   const tgl = p.jadwal || p.tglButuh;
-  return `<p class="sub">Posisi kurir belum tersedia. Estimasi tiba: <b>${tgl ? fmtTanggal(tgl) + ", " : ""}pukul ${escHtml(p.estimasiTiba)} WIB</b></p>`;
+  return `<div class="kp-meta-blok"><span class="kp-meta-ik">${ikon("waktu", 16)}</span><div><small>Estimasi tiba</small><b>${tgl ? escHtml(fmtTanggal(tgl)) : "Jadwal aktif"}</b><span class="kp-meta-sub">Pukul ${escHtml(p.estimasiTiba)} WIB (posisi langsung belum tersedia)</span></div></div>`;
 }
 
 // Popup pemberitahuan, tampil sekali per pesanan: pelanggan tahu pesanannya sudah diantar kurir,
@@ -549,26 +713,158 @@ const TAHAP_WARNA = {
   "Dibatalkan": "batal"
 };
 
+function cariMenuItemPesanan(d) {
+  if (!d) return null;
+  if (d.menuId) {
+    const m = cariMenu(Number(d.menuId));
+    if (m) return m;
+  }
+  const nama = String(d.nama || "").toLowerCase();
+  return db.menu.find(m => m.nama.toLowerCase() === nama) || null;
+}
+
+function fmtTanggalSingkat(iso) {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  return d.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
+}
+
 function kartuPesanan(p, isiTambahan) {
-  const ringkas = (p.detail || []).map(d => escHtml(d.nama) + " x" + d.jumlah).join(", ");
   const ambil = p.serah === "Ambil";
   const batal = p.status === "Dibatalkan";
-  const langkah = STATUS.filter(s => s !== "Dibatalkan" && (ambil ? !["Siap Dikirim", "Dikirim", "Terkirim"].includes(s) : s !== "Siap Diambil"));
-  const posisi = langkah.indexOf(p.status);
-  const alur = batal
-    ? `<span class="on">Dibatalkan</span>`
-    : langkah.map((s, i) => `<span class="${s === p.status ? "on" : i < posisi ? "lalu" : ""}">${s}</span>`).join("");
   const tahap = TAHAP_WARNA[p.status] || "tunggu";
-  const butuh = p.tglButuh
-    ? `<p class="sub">${ambil ? "Diambil sendiri" : "Diantar"}: <b>${fmtTanggal(p.tglButuh)}, pukul ${escHtml(p.jamButuh)}</b>${ambil ? "" : " ke " + escHtml(p.alamat)}</p>` : "";
-  const prod = p.produksi && p.produksi.status && p.produksi.status !== "Belum dijadwalkan"
-    ? `<p class="sub">Produksi: <b>${escHtml(p.produksi.status)}</b>${p.produksi.jadwal ? ", jadwal " + fmtTanggal(p.produksi.jadwal) : ""}${p.produksi.catatan ? ". Catatan: " + escHtml(p.produksi.catatan) : ""}</p>` : "";
-  const antar = p.status === "Terkirim" ? `<p class="sub">Kurir sudah mengantar pesanan. Menunggu verifikasi admin sebelum pesanan dinyatakan selesai.</p>` : "";
-  const infoBatal = batal && p.catatanBatal ? `<p class="sub">Alasan batal: ${escHtml(p.catatanBatal)}</p>` : "";
-  return `<div class="box pesanan" data-tahap="${tahap}">
-    <div class="row sp"><b>${escHtml(p.noInvoice)} - ${escHtml(p.namaPelanggan)}</b><span class="lencana w st-${tahap}">${escHtml(p.status)}</span></div>
-    <div class="alur">${alur}</div>
-    <p class="sub">${ringkas}. ${rp(p.total)}</p>${butuh}${prod}${infoEstimasi(p)}${antar}${infoBatal}${isiTambahan}</div>`;
+  const tglBuat = fmtTanggalSingkat(p.tanggal);
+
+  // 1. Progres stepper terhubung (desktop) & progres ringkas (HP)
+  let blokProgres = "";
+  if (batal) {
+    blokProgres = `<div class="kp-batal-banner">
+      ${ikon("batal", 18)}
+      <div><b>Pesanan dibatalkan</b>${p.catatanBatal ? `<span>Alasan: ${escHtml(p.catatanBatal)}</span>` : ""}</div>
+    </div>`;
+  } else {
+    const langkah = STATUS.filter(s => s !== "Dibatalkan" && (ambil ? !["Siap Dikirim", "Dikirim", "Terkirim"].includes(s) : s !== "Siap Diambil"));
+    const posisi = Math.max(0, langkah.indexOf(p.status));
+    const persen = langkah.length > 1 ? Math.round((posisi / (langkah.length - 1)) * 100) : 100;
+    const berikutnya = posisi < langkah.length - 1 ? langkah[posisi + 1] : "";
+    const langkahHtml = langkah.map((s, i) => {
+      const cls = s === p.status ? "on" : i < posisi ? "lalu" : "nanti";
+      const isiTitik = i < posisi ? ikon("cek", 12) : `<span>${i + 1}</span>`;
+      return `<li class="${cls}"><span class="kp-titik">${isiTitik}</span><span class="kp-label">${escHtml(s)}</span></li>`;
+    }).join("");
+    blokProgres = `<div class="kp-progres">
+      <div class="kp-progres-hp">
+        <div class="kp-hp-atas"><span class="kp-hp-tahap">Tahap ${posisi + 1} dari ${langkah.length}</span><b>${escHtml(p.status)}</b></div>
+        <div class="kp-bar"><span class="kp-bar-isi" style="width:${persen}%"></span></div>
+        ${berikutnya ? `<small class="kp-hp-lanjut">Berikutnya: ${escHtml(berikutnya)}</small>` : `<small class="kp-hp-lanjut">Semua tahap selesai</small>`}
+      </div>
+      <ol class="kp-stepper" aria-label="Progres pesanan">${langkahHtml}</ol>
+    </div>`;
+  }
+
+  // 2. Daftar item terstruktur (tanpa format x6)
+  const detail = Array.isArray(p.detail) ? p.detail : [];
+  let totalPorsi = 0;
+  const itemHtml = detail.map(d => {
+    const qty = Number(d.jumlah) || 0;
+    totalPorsi += qty;
+    const m = cariMenuItemPesanan(d);
+    const satuan = m ? (m.kategori === "Paket" ? "porsi" : (m.satuan || satuanBawaan(m.kategori))) : "porsi";
+    const adaHarga = typeof d.harga === "number" && Number.isFinite(d.harga);
+    const sub = adaHarga ? d.harga * qty : null;
+    const inisialItem = escHtml(String(d.nama || "?").trim().charAt(0).toUpperCase());
+    const thumbHtml = m
+      ? `<span class="kp-thumb"><span>${inisialItem}</span><img src="${fotoMenu(m)}" alt="" width="44" height="44" loading="lazy" onerror="this.remove()"></span>`
+      : `<span class="kp-thumb"><span>${inisialItem}</span></span>`;
+    return `<div class="kp-item">
+      ${thumbHtml}
+      <div class="kp-item-info">
+        <b>${escHtml(d.nama)}</b>
+        <div class="kp-item-meta">
+          <span class="kp-qty-pil">${qty} ${escHtml(satuan)}</span>
+          ${adaHarga ? `<span class="kp-harga-satuan">${rp(d.harga)} / ${escHtml(satuan)}</span>` : ""}
+        </div>
+      </div>
+      ${sub !== null ? `<div class="kp-item-sub"><small>Subtotal</small><b>${rp(sub)}</b></div>` : ""}
+    </div>`;
+  }).join("");
+
+  const totalStrip = `<div class="kp-total-strip">
+    <div class="kp-total-meta">
+      <small>Total pesanan</small>
+      <div class="kp-total-pil">
+        <span>${detail.length} menu</span>
+        <span>${totalPorsi} porsi</span>
+        ${p.metode ? `<span>${escHtml(p.metode)}</span>` : ""}
+      </div>
+    </div>
+    <b class="kp-total-nilai">${rp(p.total)}</b>
+  </div>`;
+
+  // 3. Blok meta terstruktur (Jadwal, Metode Serah & Lokasi, Produksi, Kurir/Estimasi)
+  const metaBlok = [];
+  if (p.tglButuh) {
+    metaBlok.push(`<div class="kp-meta-blok">
+      <span class="kp-meta-ik">${ikon("kalender", 16)}</span>
+      <div><small>Jadwal dibutuhkan</small><b>${escHtml(fmtTanggal(p.tglButuh))}</b>${p.jamButuh ? `<span class="kp-meta-sub">Pukul ${escHtml(p.jamButuh)} WIB</span>` : ""}</div>
+    </div>`);
+  }
+  if (ambil) {
+    metaBlok.push(`<div class="kp-meta-blok">
+      <span class="kp-meta-ik">${ikon("toko", 16)}</span>
+      <div><small>Pengambilan</small><b>Ambil sendiri di dapur</b><span class="kp-meta-sub">${escHtml(KONTAK.alamat)}</span></div>
+    </div>`);
+  } else if (p.alamat || p.serah) {
+    metaBlok.push(`<div class="kp-meta-blok">
+      <span class="kp-meta-ik">${ikon("lokasi", 16)}</span>
+      <div><small>Diantar kurir ke</small><b>${escHtml(p.alamat || "-")}</b></div>
+    </div>`);
+  }
+  if (p.produksi && p.produksi.status && p.produksi.status !== "Belum dijadwalkan") {
+    metaBlok.push(`<div class="kp-meta-blok">
+      <span class="kp-meta-ik">${ikon("produksi", 16)}</span>
+      <div><small>Produksi</small><b>${escHtml(p.produksi.status)}</b>${p.produksi.jadwal ? `<span class="kp-meta-sub">Jadwal ${escHtml(fmtTanggal(p.produksi.jadwal))}</span>` : ""}${p.produksi.catatan ? `<span class="kp-meta-sub">Catatan: ${escHtml(p.produksi.catatan)}</span>` : ""}</div>
+    </div>`);
+  }
+  if (p.status === "Terkirim") {
+    metaBlok.push(`<div class="kp-meta-blok kp-meta-info">
+      <span class="kp-meta-ik">${ikon("kirim", 16)}</span>
+      <div><small>Pengantaran</small><b>Sudah diantar${p.kurir ? " oleh " + escHtml(p.kurir) : ""}</b><span class="kp-meta-sub">Menunggu verifikasi bukti antar oleh admin</span></div>
+    </div>`);
+  } else if (p.kurir || (p.estimasiTiba && ["Siap Dikirim", "Dikirim"].includes(p.status))) {
+    const tglEst = p.jadwal || p.tglButuh;
+    const barisKurir = p.kurir ? `Kurir ${escHtml(p.kurir)}` : "Kurir ditugaskan";
+    const subEst = p.estimasiTiba && ["Siap Dikirim", "Dikirim"].includes(p.status)
+      ? `Estimasi tiba ${tglEst ? escHtml(fmtTanggal(tglEst)) + ", " : ""}pukul ${escHtml(p.estimasiTiba)} WIB`
+      : (p.jadwal ? `Jadwal antar ${escHtml(fmtTanggal(p.jadwal))}` : "");
+    metaBlok.push(`<div class="kp-meta-blok">
+      <span class="kp-meta-ik">${ikon("kirim", 16)}</span>
+      <div><small>Pengiriman</small><b>${barisKurir}</b>${subEst ? `<span class="kp-meta-sub">${subEst}</span>` : ""}</div>
+    </div>`);
+  }
+
+  const slotAksi = isiTambahan && String(isiTambahan).trim()
+    ? `<div class="kp-aksi">${isiTambahan}</div>`
+    : "";
+
+  return `<article class="box pesanan" data-tahap="${tahap}">
+    <header class="kp-kepala">
+      <div class="kp-identitas">
+        <div class="kp-invoice-baris">
+          <span class="kp-invoice">${escHtml(p.noInvoice)}</span>
+          ${tglBuat ? `<span class="kp-tanggal-pesan">${escHtml(tglBuat)}</span>` : ""}
+        </div>
+        <strong class="kp-pelanggan">${escHtml(p.namaPelanggan)}</strong>
+      </div>
+      <span class="lencana st-${tahap}">${escHtml(p.status)}</span>
+    </header>
+    ${blokProgres}
+    <div class="kp-daftar-item">${itemHtml}</div>
+    ${totalStrip}
+    ${metaBlok.length ? `<div class="kp-meta-grid">${metaBlok.join("")}</div>` : ""}
+    ${slotAksi}
+  </article>`;
 }
 function daftarPesanan(daftar, fungsiIsi, pesanKosong) {
   if (daftar.length === 0) return `<div class="kosong">${pesanKosong}</div>`;
