@@ -220,11 +220,46 @@ footer .logo-footer {
 }
 
 /* Akun di header: avatar inisial, nama, peran, dan tombol Keluar. Dipakai semua peran. */
-.akun {
+.akun,
+button.akun-btn {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 0 6px 0 12px
+  min-height: 42px;
+  padding: 4px 10px 4px 6px;
+  border-radius: 99px;
+  background: transparent;
+  color: var(--teks-gelap);
+  border: 1.5px solid transparent;
+  text-align: left;
+  font-weight: 600;
+  box-shadow: none
+}
+
+button.akun-btn:hover {
+  background: var(--latar);
+  border-color: var(--garis);
+  color: var(--teks-gelap);
+  transform: none
+}
+
+button.akun-btn:active {
+  transform: scale(.98)
+}
+
+.akun-edit {
+  display: inline-flex;
+  color: var(--abu);
+  margin-left: 2px
+}
+
+@keyframes akunPulse {
+  0% { background: var(--hijau-muda) }
+  100% { background: transparent }
+}
+
+.akun-btn.akun-ubah {
+  animation: akunPulse .7s ease-out
 }
 
 .avatar {

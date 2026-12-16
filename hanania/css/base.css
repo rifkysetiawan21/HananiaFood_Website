@@ -1073,3 +1073,195 @@ th {
   font-weight: 600;
   margin: 6px 0 0
 }
+
+/* ---------- Avatar Monogram, Toggle Sandi, & Modal Akun Saya ---------- */
+.avatar.av-0 { background: #486C2F; color: #fff }
+.avatar.av-1 { background: #8B2626; color: #fff }
+.avatar.av-2 { background: #b84a06; color: #fff }
+.avatar.av-3 { background: #25607f; color: #fff }
+.avatar.av-4 { background: #6b3a5e; color: #fff }
+
+.sandi-wrap {
+  position: relative;
+  display: block
+}
+
+.sandi-wrap input {
+  width: 100%;
+  padding-right: 46px
+}
+
+button.mata-btn {
+  position: absolute;
+  top: 50%;
+  right: 5px;
+  transform: translateY(-50%);
+  width: 36px;
+  min-width: 36px;
+  height: 36px;
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--abu);
+  display: grid;
+  place-items: center;
+  box-shadow: none
+}
+
+button.mata-btn:hover {
+  background: var(--latar);
+  color: var(--tinta);
+  transform: translateY(-50%)
+}
+
+button.mata-btn:active {
+  transform: translateY(-50%) scale(.95)
+}
+
+button.mata-btn[aria-pressed="true"] {
+  color: var(--tinta)
+}
+
+.popup-latar {
+  transition: opacity .18s ease
+}
+
+.popup-latar.tutup {
+  opacity: 0;
+  pointer-events: none
+}
+
+.popup-latar.tutup .popup {
+  transform: translateY(8px) scale(.97);
+  opacity: 0;
+  transition: transform .18s ease, opacity .18s ease
+}
+
+.popup.popup-akun {
+  max-width: 470px;
+  padding: 22px
+}
+
+.ak-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px
+}
+
+.ak-identitas {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0
+}
+
+.avatar.avatar-lg {
+  width: 52px;
+  height: 52px;
+  font-size: 1.05rem
+}
+
+.ak-meta {
+  display: grid;
+  gap: 4px;
+  justify-items: start;
+  min-width: 0
+}
+
+.ak-meta h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.2
+}
+
+.ak-sub {
+  margin: 0;
+  font-size: .88rem;
+  font-weight: 600;
+  color: var(--teks-gelap);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px
+}
+
+.ak-catatan {
+  display: block;
+  margin-top: 2px;
+  font-size: .78rem;
+  font-weight: 500;
+  color: var(--abu)
+}
+
+.pelanggan-user {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 8px;
+  background: var(--latar);
+  border: 1px solid var(--garis);
+  color: var(--abu);
+  font-size: .76rem;
+  font-weight: 700
+}
+
+button.popup-tutup {
+  width: 38px;
+  min-height: 38px;
+  padding: 0;
+  border-radius: 10px;
+  flex: none
+}
+
+.tab-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 14px;
+  background: var(--latar);
+  border: 1px solid var(--garis);
+  margin-bottom: 16px
+}
+
+button.tab-btn {
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--abu);
+  font-size: .88rem;
+  font-weight: 700;
+  box-shadow: none
+}
+
+button.tab-btn:hover {
+  background: rgba(255, 255, 255, .65);
+  color: var(--teks-gelap);
+  transform: none
+}
+
+button.tab-btn[aria-selected="true"],
+button.tab-btn[aria-selected="true"]:hover {
+  background: #fff;
+  color: var(--tinta);
+  box-shadow: 0 2px 8px rgba(45, 70, 32, .12);
+  transform: none
+}
+
+.tab-panel {
+  max-width: none;
+  animation: naik .2s ease-out
+}
+
+.tab-panel[hidden] {
+  display: none
+}
+
+.tab-panel .row {
+  margin-top: 4px
+}

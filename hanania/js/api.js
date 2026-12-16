@@ -100,10 +100,13 @@ const API = {
       const noTelp = bersihkan(payload && payload.noTelp);
       const alamat = bersihkan(payload && payload.alamat);
       const setuju = !!(payload && payload.setujuDataPribadi);
-      if (!nama || username.length < 3 || password.length < 3 || !setuju) {
-        return errRes("Data registrasi belum lengkap", 422);
-      }
-      if (db.users.some(x => x.username === username)) return errRes("Username sudah dipakai", 409);
+      if (!teksValid(nama, 2)) return errRes("Nama lengkap minimal 2 karakter", 422);
+      if (!teksValid(username, 3) || /\s/.test(username)) return errRes("Username minimal 3 karakter tanpa spasi", 422);
+      if (password.length < 3) return errRes("Kata sandi minimal 3 karakter", 422);
+      if (!teksValid(noTelp, 8) || !/^[0-9+\-\s()]{8,20}$/.test(noTelp)) return errRes("Nomor telepon tidak valid", 422);
+      if (!teksValid(alamat, 5)) return errRes("Alamat lengkap minimal 5 karakter", 422);
+      if (!setuju) return errRes("Persetujuan data pribadi wajib dicentang", 422);
+      if (db.users.some(x => x.username.toLowerCase() === username.toLowerCase())) return errRes("Username sudah dipakai", 409);
       const baru = { username, nama, password, role: "pelanggan", noTelp, alamat, setujuDataPribadi: true, aktif: false };
       db.users.push(baru);
       simpan();
@@ -124,11 +127,30 @@ const API = {
       return okRes({ user: formatUserPublic(u) });
     },
 
+    async updateProfile(payload) {
+      if (!API_CONFIG.USE_MOCK) return request("PUT", "/auth/profile", payload);
+      const u = userAktif();
+      if (!u) return errRes("Belum masuk", 401);
+      const nama = bersihkan(payload && payload.nama);
+      const noTelp = bersihkan(payload && payload.noTelp);
+      if (!teksValid(nama, 2)) return errRes("Nama lengkap minimal 2 karakter", 422);
+      if (noTelp && !/^[0-9+\-\s()]{8,20}$/.test(noTelp)) return errRes("Nomor telepon tidak valid", 422);
+      if (u.role === "pelanggan") {
+        const alamat = bersihkan(payload && payload.alamat);
+        if (!teksValid(alamat, 5)) return errRes("Alamat pengiriman minimal 5 karakter", 422);
+        u.alamat = alamat;
+      }
+      u.nama = nama;
+      u.noTelp = noTelp;
+      simpan();
+      return okRes({ user: formatUserPublic(u) }, "Profil diperbarui");
+    },
+
     async ubahPassword(payload) {
       if (!API_CONFIG.USE_MOCK) return request("PUT", "/auth/password", payload);
       const u = userAktif();
       if (!u) return errRes("Belum masuk", 401);
-      if (u.password !== payload.passwordLama) return errRes("Kata sandi lama salah", 400);
+      if (!payload || u.password !== payload.passwordLama) return errRes("Kata sandi lama salah", 400);
       if (!payload.passwordBaru || payload.passwordBaru.length < 3) return errRes("Kata sandi baru minimal 3 karakter", 422);
       u.password = payload.passwordBaru;
       simpan();
