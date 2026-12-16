@@ -1,7 +1,9 @@
 tampilNavbar();
 
 const user = wajibLogin("kurir");
-document.getElementById("info").textContent = "Kendaraan: " + user.kendaraan;
+if (user) {
+  document.getElementById("info").textContent = "Kendaraan: " + user.kendaraan;
+}
 function isiKartu(p) {
   let html = `<p>Alamat: ${p.alamat}. Jadwal ${p.jadwal}.</p>`;
   if (p.status === "Siap Dikirim" || p.status === "Dikirim") {
@@ -29,9 +31,9 @@ function simpanEstimasi(id) {
 }
 function mulaiKirim(id) {
   const p = simpanEstimasi(id); if (!p) return;
-  p.status = "Dikirim"; simpan(); toast("Pengantaran dimulai"); tampil();
+  p.status = "Dikirim"; simpan(); toast("Pengantaran dimulai"); if (user) tampil();
 }
-function ubahEstimasi(id) { if (simpanEstimasi(id)) { simpan(); toast("Estimasi tiba diperbarui"); tampil(); } }
+function ubahEstimasi(id) { if (simpanEstimasi(id)) { simpan(); toast("Estimasi tiba diperbarui"); if (user) tampil(); } }
 function kirimBukti(e, id) {
   e.preventDefault();
   const file = document.getElementById("b" + id).files[0];
@@ -40,6 +42,6 @@ function kirimBukti(e, id) {
   const p = cariPesanan(id);
   p.buktiAntar = file.name; p.tglAntar = new Date().toISOString(); p.catatanAntar = ""; p.dilihat = {};
   p.status = "Terkirim";
-  simpan(); toast("Bukti terkirim, menunggu verifikasi admin"); tampil();
+  simpan(); toast("Bukti terkirim, menunggu verifikasi admin"); if (user) tampil();
 }
-tampil();
+if (user) tampil();

@@ -156,7 +156,11 @@ body.admin .halaman>.wrap>.sub {
   color: #fff
 }
 
-.sisi-bawah .nav-keluar {
+.sisi-akun {
+  display: none
+}
+
+.sisi-latar {
   display: none
 }
 
@@ -271,8 +275,12 @@ body.admin table tr:last-child th {
   border-bottom: 0
 }
 
-body.admin tbody tr:hover td {
+body.admin tbody tr:not(.terpilih):hover td {
   background: #fffef5
+}
+
+body.admin .tabel-menu tr.terpilih:hover td {
+  background: #fff3c4
 }
 
 body.admin td[colspan] {
@@ -332,6 +340,10 @@ body.admin .box[data-tahap="jalan"] {
 
 body.admin .box[data-tahap="selesai"] {
   border-left-color: var(--tinta)
+}
+
+body.admin .box[data-tahap="batal"] {
+  border-left-color: var(--merah)
 }
 
 body.admin .lencana.st-tunggu {
@@ -460,12 +472,34 @@ body.admin .row:has(label) {
     box-shadow: 8px 0 30px rgba(0, 0, 0, .25)
   }
 
-  body.admin.menu-buka::before {
-    content: "";
+  body.admin.menu-buka .sisi-latar {
+    display: block;
     position: fixed;
     inset: var(--tinggi-header) 0 0 0;
     background: rgba(18, 28, 13, .5);
-    z-index: 5
+    z-index: 5;
+    cursor: pointer
+  }
+
+  .sisi-akun {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, .12)
+  }
+
+  .sisi-akun .avatar {
+    background: var(--jingga-muda);
+    color: var(--sisi)
+  }
+
+  .sisi-akun .akun-teks b {
+    color: #fff
+  }
+
+  .sisi-akun .akun-teks small {
+    color: var(--sisi-redup)
   }
 
   .sisi-bawah .nav-keluar {
@@ -837,6 +871,14 @@ button.ikon-saja {
 }
 
 @media(max-width:600px) {
+  body.admin .halaman {
+    padding-block: 20px 56px
+  }
+
+  body.admin main .wrap {
+    padding-inline: 14px
+  }
+
   body.admin .box.stat {
     gap: 10px;
     margin-bottom: 20px
@@ -855,5 +897,71 @@ button.ikon-saja {
 
   body.admin .kpi b {
     font-size: 1.2rem
+  }
+
+  body.admin .bar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px
+  }
+
+  body.admin .bar label,
+  body.admin .bar label.cari,
+  body.admin .bar input,
+  body.admin .bar select,
+  body.admin .bar > button {
+    min-width: 0;
+    width: 100%
+  }
+
+  body.admin .scroll {
+    -webkit-overflow-scrolling: touch
+  }
+
+  body.admin th,
+  body.admin td {
+    padding: 10px;
+    font-size: .88rem
+  }
+
+  /* Utilitas tabel menjadi tumpukan kartu di layar HP (pakai td[data-label]) */
+  .tabel-kartu table,
+  .tabel-kartu thead,
+  .tabel-kartu tbody,
+  .tabel-kartu tr,
+  .tabel-kartu th,
+  .tabel-kartu td {
+    display: block;
+    width: 100%
+  }
+
+  .tabel-kartu thead {
+    display: none
+  }
+
+  .tabel-kartu tr {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--garis)
+  }
+
+  .tabel-kartu tr:last-child {
+    border-bottom: 0
+  }
+
+  .tabel-kartu td {
+    border-bottom: 0;
+    padding: 4px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    text-align: right
+  }
+
+  .tabel-kartu td::before {
+    content: attr(data-label);
+    font-weight: 700;
+    color: var(--abu);
+    text-align: left
   }
 }
