@@ -3,66 +3,136 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Checkout - Hanania Food</title>
-  <meta name="description" content="Isi alamat dan pilih metode pembayaran.">
+  <title>Checkout — Hanania Food</title>
+  <meta name="description" content="Atur penerimaan, jadwal acara, dan metode pembayaran pesanan catering.">
   <meta name="page-type" content="service">
   <meta name="site-kind" content="other">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#ffffff">
-  <link rel="icon" type="image/png" href="img/brand/hanania-icon.png">
+  <link rel="icon" type="image/png" href="img/brand/hanania-logo-kompak.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
-  <link rel="stylesheet" href="css/base.css?v=3">
-  <link rel="stylesheet" href="css/layout.css?v=3">
-  <link rel="stylesheet" href="css/keranjang.css?v=3">
-  <link rel="stylesheet" href="css/tailwind.css?v=3">
-  <link rel="stylesheet" href="css/responsive.css?v=3">
+  <link rel="stylesheet" href="css/base.css?v=11">
+  <link rel="stylesheet" href="css/layout.css?v=11">
+  <link rel="stylesheet" href="css/keranjang.css?v=11">
+  <link rel="stylesheet" href="css/tailwind.css?v=11">
+  <link rel="stylesheet" href="css/responsive.css?v=11">
 </head>
 <body>
   <a class="skip" href="#utama">Lewati ke isi halaman</a>
   <header>
     <div class="wrap">
-      <a class="logo" href="index.html" aria-label="Hanania Food - beranda"><img src="img/brand/hanania-logo.png" alt="Hanania Food" width="907" height="311"></a>
-      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+      <a class="logo" href="index.html" aria-label="Hanania Food - beranda"><img src="img/brand/hanania-logo.png" alt="Hanania Food" width="900" height="315"></a>
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Buka navigasi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
       <nav id="nav" aria-label="Utama"></nav>
     </div>
   </header>
+
   <main id="utama">
     <section class="halaman">
       <div class="wrap">
-        <h1>Checkout</h1>
-        <p class="sub">Pilih cara terima dan jadwal, lalu buat pesanan. Pembayaran dilakukan di langkah berikutnya.</p>
-        <div class="dua">
-          <div>
-            <h2>Ringkasan pesanan</h2>
-            <div class="box" id="ringkasan"></div>
-            <p><a href="keranjang.html">&larr; Ubah isi keranjang</a></p>
-          </div>
-          <div class="box" id="checkout">
-            <div class="row sp"><b>Total</b><span class="hrg" id="total"></span></div>
-            <h2>Penerimaan dan pembayaran</h2>
-            <form class="f">
-              <label>Cara terima pesanan
-                <select id="serah"><option value="Antar">Diantar kurir</option><option value="Ambil">Ambil sendiri di dapur</option></select>
+        <a class="tautan-balik" href="keranjang.html">&larr; Kembali ke keranjang</a>
+        <h1>Checkout pesanan</h1>
+        <p class="sub">Lengkapi jadwal acara, penerimaan, dan metode pembayaran sebelum melanjutkan ke unggah bukti bayar.</p>
+
+        <form class="dua checkout-grid" id="form-checkout" novalidate>
+          <div class="box checkout-form-box" data-reveal>
+            <div class="co-seksi">
+              <h2>1. Metode penerimaan</h2>
+              <div class="opsi-kartu-grup" role="radiogroup" aria-label="Cara terima pesanan">
+                <label class="opsi-kartu">
+                  <input type="radio" name="serah" value="Antar" checked>
+                  <span>
+                    <b>Diantar kurir</b>
+                    <small>Pesanan dikirim ke alamat acara sesuai jadwal.</small>
+                  </span>
+                </label>
+                <label class="opsi-kartu">
+                  <input type="radio" name="serah" value="Ambil">
+                  <span>
+                    <b>Ambil sendiri di dapur</b>
+                    <small>Ambil langsung di dapur Hanania setelah status siap.</small>
+                  </span>
+                </label>
+              </div>
+
+              <div class="co-info-box" id="info-ambil" hidden></div>
+
+              <div class="co-field-grid">
+                <label>Nomor WhatsApp / Telepon penerima
+                  <input id="no-telp" type="tel" autocomplete="tel" placeholder="081234567890" minlength="8" required>
+                </label>
+                <label id="wrap-alamat" class="co-span-full">Alamat pengiriman lengkap
+                  <textarea id="alamat" rows="2" autocomplete="street-address" placeholder="Nama jalan, nomor rumah/gedung, patokan, kecamatan, kota" required></textarea>
+                </label>
+              </div>
+            </div>
+
+            <div class="co-seksi">
+              <h2>2. Jadwal dibutuhkan</h2>
+              <div class="co-field-grid">
+                <label>Tanggal acara / kirim
+                  <input type="date" id="tgl" required>
+                </label>
+                <label>Jam dibutuhkan (WIB)
+                  <input type="time" id="jam" required>
+                </label>
+              </div>
+              <p class="co-catatan-kecil" id="info-waktu"></p>
+            </div>
+
+            <div class="co-seksi">
+              <h2>3. Metode pembayaran</h2>
+              <div class="opsi-kartu-grup" role="radiogroup" aria-label="Metode pembayaran">
+                <label class="opsi-kartu">
+                  <input type="radio" name="metode" value="Transfer BCA" checked>
+                  <span>
+                    <b>Transfer BCA</b>
+                    <small>Rekening BCA 1234567890 a.n. Hanania Food</small>
+                  </span>
+                </label>
+                <label class="opsi-kartu">
+                  <input type="radio" name="metode" value="QRIS">
+                  <span>
+                    <b>QRIS</b>
+                    <small>Pindai kode QRIS resmi Hanania Food</small>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="co-seksi">
+              <label>Catatan pesanan (opsional)
+                <textarea id="catatan-pesanan" rows="2" maxlength="180" placeholder="Contoh: pisahkan sambal, kirim lewat gerbang selatan, dll."></textarea>
               </label>
-              <label>Tanggal dibutuhkan <input type="date" id="tgl" required></label>
-              <label>Jam dibutuhkan <input type="time" id="jam" required></label>
-              <p class="sub" id="info-waktu"></p>
-              <label id="wrap-alamat">Alamat kirim <textarea id="alamat" autocomplete="street-address" required></textarea></label>
-              <p class="sub" id="info-ambil" hidden></p>
-              <label>Metode pembayaran
-                <select id="metode"><option>Transfer Bank</option><option>QRIS</option></select>
-              </label>
-              <button>Buat pesanan</button>
-            </form>
+            </div>
           </div>
-        </div>
+
+          <aside class="box ringkas-box" id="checkout" data-reveal data-delay="70">
+            <div class="co-ringkas-kepala">
+              <h2 class="ringkas-judul">Ringkasan pesanan</h2>
+              <a class="co-ubah-link" href="keranjang.html">Ubah isi</a>
+            </div>
+            <div class="co-daftar" id="ringkasan"></div>
+            <div class="info-validasi" id="info-validasi" role="status"></div>
+            <div class="co-total-box">
+              <div>
+                <small>Total tagihan</small>
+                <span class="co-total-porsi" id="total-meta"></span>
+              </div>
+              <span class="hrg" id="total">Rp0</span>
+            </div>
+            <button type="submit" class="btn-lanjut" id="btn-buat-pesanan">Buat Pesanan &amp; Lanjut Bayar</button>
+          </aside>
+        </form>
       </div>
     </section>
   </main>
-  <div id="toast" role="status"></div>
-  <script src="js/data.js?v=3"></script>
-  <script src="js/checkout.js?v=3"></script>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="js/data.js?v=11"></script>
+  <script src="js/api.js?v=11"></script>
+  <script src="js/checkout.js?v=11"></script>
 </body>
 </html>

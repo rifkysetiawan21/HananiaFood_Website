@@ -7,28 +7,46 @@
   .alasan article {
     min-height: 0;
     display: grid;
-    grid-template-columns: clamp(84px, 18vw, 130px) minmax(0, 1fr);
+    grid-template-columns: clamp(80px, 20vw, 112px) minmax(0, 1fr);
     grid-template-areas: "ikon judul" "ikon teks";
     align-content: center;
     align-items: center;
-    gap: 8px 20px
+    gap: 8px 18px
   }
   .alasan article h3 {
     grid-area: judul;
-    align-self: end
+    align-self: end;
+    min-width: 0;
+    overflow-wrap: break-word
   }
   .alasan article p {
     grid-area: teks;
-    align-self: start
+    align-self: start;
+    min-width: 0;
+    overflow-wrap: break-word
   }
   .alasan .ikon {
     grid-area: ikon
   }
+  .alasan .ikon-panggung {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    place-items: center;
+    overflow: hidden;
+    flex-shrink: 0
+  }
   .alasan .ikon img {
     width: 100%;
-    height: auto
+    height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    display: block
   }
-  .dua {
+  .dua,
+  .checkout-grid,
+  .bayar-grid {
     grid-template-columns: 1fr
   }
   .dua #checkout {
@@ -37,35 +55,92 @@
 }
 
 @media(max-width:960px) {
+  body:not(.auth) {
+    padding-top: var(--tinggi-header)
+  }
+  body > header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0
+  }
+  .akun-bar {
+    display: none
+  }
+  .notif-wrap {
+    margin-left: auto
+  }
   .menu-btn {
-    display: inline-flex
+    display: inline-grid;
+    place-items: center
   }
   header nav {
     display: none
   }
-  body.menu-buka header nav {
+  body.menu-buka header nav,
+  body.nav-buka header nav {
     display: flex;
     position: fixed;
     top: var(--tinggi-header);
     left: 0;
     right: 0;
     bottom: 0;
+    height: auto;
     flex-direction: column;
     align-items: stretch;
     gap: 6px;
     background: #fff;
     padding: 20px var(--pad);
-    overflow: auto;
-    z-index: 4
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    z-index: 45
+  }
+  body.menu-buka header nav .nav-akun-mobile,
+  body.nav-buka header nav .nav-akun-mobile {
+    display: grid;
+    gap: 10px;
+    margin-top: 8px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--garis)
   }
   body.menu-buka header nav a,
-  body.menu-buka header nav button.nav-keluar {
+  body.nav-buka header nav a,
+  body.menu-buka header nav button.nav-keluar,
+  body.nav-buka header nav button.nav-keluar {
     min-height: 56px;
     font-size: 1.15rem;
     padding: 0 16px
   }
-  body.menu-buka header nav a::after {
+  body.menu-buka header nav button.akun-btn,
+  body.nav-buka header nav button.akun-btn {
+    min-height: 60px;
+    padding: 8px 16px;
+    border-radius: 14px;
+    border: 1px solid var(--garis);
+    background: var(--latar);
+    justify-content: flex-start;
+    margin-top: 0
+  }
+  body.menu-buka header nav a::after,
+  body.nav-buka header nav a::after {
     display: none
+  }
+}
+
+@media(max-width:640px) {
+  .notif-panel {
+    position: fixed;
+    top: calc(var(--tinggi-header) + 8px);
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-width: none;
+    max-height: calc(100svh - var(--tinggi-header) - 24px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    z-index: 60
   }
 }
 
@@ -74,7 +149,18 @@
     display: none
   }
   body.nav-ringkas header nav {
-    display: flex
+    display: flex;
+    gap: 6px
+  }
+  body.nav-ringkas header nav a.nav-seksi {
+    display: none
+  }
+  body.nav-ringkas header nav a.masuk {
+    margin-left: 0;
+    padding: 0 12px
+  }
+  body.nav-ringkas header nav a.daftar {
+    padding: 0 14px
   }
 }
 
@@ -84,20 +170,55 @@
     gap: 8px
   }
   .logo img {
-    height: 38px
+    height: 36px
   }
   .auth-side .logo img {
     height: 40px
   }
   .alasan article {
-    grid-template-columns: 96px minmax(0, 1fr);
-    gap: 6px 14px
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 6px 16px
+  }
+  .co-item {
+    grid-template-columns: 48px minmax(0, 1fr)
+  }
+  .co-thumb {
+    width: 48px;
+    height: 48px
+  }
+  .co-sub {
+    grid-column: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    padding-top: 4px;
+    border-top: 1px dashed var(--garis)
   }
   header .wrap {
-    gap: 8px
+    gap: 8px;
+    padding-inline: 14px
   }
   nav a {
-    padding: 0 10px
+    padding: 0 10px;
+    font-size: .86rem;
+    min-height: 38px
+  }
+  body.nav-ringkas header nav a.masuk,
+  body.nav-ringkas header nav a.daftar {
+    padding: 0 12px;
+    min-height: 38px
+  }
+  .popup {
+    padding: 18px
+  }
+  .popup .row {
+    flex-direction: column-reverse;
+    align-items: stretch
+  }
+  .popup .row button,
+  .popup .row .btn {
+    width: 100%
   }
 }
 
@@ -110,23 +231,63 @@
   }
 }
 
-@media(max-width:760px) {
+@media(max-width:860px) {
   body.auth {
     grid-template-columns: 1fr
   }
   .auth-side {
-    padding: 28px 24px
+    min-height: 280px;
+    padding: 24px 20px 54px;
+    gap: 18px
   }
-  .auth-side h2 {
-    font-size: 1.5rem
+  .auth-side::after {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    width: auto;
+    height: 76px;
+    background: linear-gradient(180deg, rgba(255, 253, 247, 0) 0%, rgba(255, 253, 247, .65) 55%, #fffdf7 100%)
   }
-  .auth-side small {
-    display: none
+  .auth-side .logo img {
+    height: 44px
   }
+  .auth-showcase {
+    grid-template-columns: minmax(0, 1fr) 92px;
+    gap: 12px
+  }
+  .auth-maskot {
+    width: 92px
+  }
+  .auth-salin h2 {
+    font-size: 1.48rem;
+    max-width: none
+  }
+  .auth-kaki {
+    padding-top: 10px
+  }
+  .auth-main {
+    margin-top: -28px;
+    z-index: 3;
+    padding: 12px 16px 36px;
+    background: transparent
+  }
+  .auth-box {
+    max-width: 520px;
+    padding: 22px
+  }
+}
+
+@media(max-width:760px) {
   .langkah li {
-    grid-template-columns: 64px 1fr;
+    grid-template-columns: 56px minmax(0, 1fr);
     gap: 4px 16px;
     padding-block: 18px
+  }
+  .langkah h3,
+  .langkah p {
+    min-width: 0;
+    overflow-wrap: break-word
   }
   .langkah p {
     grid-column: 2
@@ -138,26 +299,188 @@
 
 @media(max-width:600px) {
   .seksi {
-    padding-block: 48px
+    padding-block: 40px
+  }
+  .katalog-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px
+  }
+  .kat-grup {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch
+  }
+  .kat-chip {
+    flex: none;
+    min-height: 36px;
+    padding: 4px 12px;
+    font-size: .82rem
   }
   .grid-menu {
-    grid-template-columns: 1fr
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px
   }
-  .item {
-    grid-template-columns: 56px 1fr
+  .kartu-menu .foto {
+    aspect-ratio: 4/3
   }
-  .item .k {
-    width: 56px;
-    height: 56px
+  .kartu-kat {
+    top: 6px;
+    left: 6px;
+    padding: 2px 7px;
+    font-size: .68rem
   }
-  .aksi {
-    grid-column: 1 / -1;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between
+  .kartu-menu .isi {
+    padding: 10px 10px 11px;
+    gap: 4px
+  }
+  .kartu-menu h3 {
+    font-size: .92rem;
+    line-height: 1.25;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden
+  }
+  .kartu-menu .kartu-desk {
+    display: none
+  }
+  .kartu-meta {
+    font-size: .7rem;
+    padding: 2px 7px
+  }
+  .kartu-menu .bawah {
+    margin-top: 6px;
+    gap: 6px;
+    flex-direction: column;
+    align-items: stretch
+  }
+  .kartu-menu .hrg {
+    font-size: .96rem
   }
   .kartu-menu .bawah button {
+    width: 100%;
+    min-height: 38px;
+    padding: 6px 10px;
+    font-size: .82rem;
+    border-radius: 10px
+  }
+  .item {
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 12px;
+    padding: 14px
+  }
+  .item .k {
+    width: 64px;
+    height: 64px
+  }
+  .item-stepper {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    justify-content: space-between;
+    padding-top: 8px;
+    border-top: 1px dashed var(--garis)
+  }
+  .item-subtotal {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    padding: 8px 12px
+  }
+  .box.pesanan {
+    padding: 15px;
+    gap: 12px
+  }
+  .kp-stepper {
+    display: none
+  }
+  .kp-progres-hp {
+    display: block
+  }
+  .kp-meta-grid {
+    grid-template-columns: 1fr
+  }
+  .kp-item {
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 10px
+  }
+  .kp-thumb {
+    width: 40px;
+    height: 40px
+  }
+  .kp-item-sub {
+    grid-column: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    padding-top: 4px;
+    border-top: 1px dashed var(--garis)
+  }
+  .kp-total-nilai {
+    font-size: 1.12rem
+  }
+  .opsi-kartu-grup,
+  .co-field-grid,
+  .inv-meta-grid {
+    grid-template-columns: 1fr
+  }
+  .checkout-form-box,
+  .bayar-card {
+    padding: 16px
+  }
+  .qris-kartu,
+  .dropzone-pratinjau {
+    grid-template-columns: 1fr
+  }
+  .qris-svg-box {
+    margin-inline: auto
+  }
+  .dropzone-pratinjau img {
+    width: 100%;
+    height: 180px
+  }
+  .inv-kop,
+  .inv-bawah {
+    flex-direction: column;
+    align-items: stretch
+  }
+  .inv-kode-blok {
+    text-align: left;
+    justify-items: start
+  }
+  .invoice-lembar {
+    padding: 16px
+  }
+  .auth-grid-2 {
+    grid-template-columns: 1fr
+  }
+  .auth-side .logo img {
+    height: 38px
+  }
+  .auth-showcase {
+    grid-template-columns: 1fr
+  }
+  .auth-maskot {
+    display: none
+  }
+  .auth-poin {
+    display: none
+  }
+  .popup.popup-akun {
+    padding: 18px
+  }
+  .kurir-kpi-grid {
+    grid-template-columns: 1fr
+  }
+  .kurir-aksi-cepat {
     width: 100%
+  }
+  .kurir-aksi-cepat .btn {
+    flex: 1
   }
 }
 
@@ -177,15 +500,82 @@
   .btn:hover {
     transform: none
   }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important
+  }
 }
 
 @media print {
-  header,
+  body:not(.auth) {
+    padding-top: 0 !important
+  }
+  body > header,
   footer,
+  .sisi,
+  .sisi-latar,
   .bar,
   button,
+  .no-print,
+  .notif-wrap,
   #toast,
   .skip {
     display: none !important
+  }
+  body:has(.popup-invoice-latar) main {
+    display: none !important
+  }
+  .popup-invoice-latar {
+    position: static !important;
+    padding: 0 !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    display: block !important
+  }
+  .popup.popup-invoice {
+    max-width: none !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    padding: 0 !important
+  }
+  .invoice-lembar {
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 0 !important
+  }
+  body.admin {
+    display: block !important
+  }
+  body.admin main .wrap {
+    max-width: none !important;
+    padding: 0 !important
+  }
+  .lap-kop-cetak {
+    display: flex !important
+  }
+  body.admin .box.stat {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 10px !important
+  }
+  .chart-card,
+  .kpi {
+    box-shadow: none !important;
+    break-inside: avoid
+  }
+  .tabel-kartu td::before {
+    display: none !important
+  }
+  .tabel-kartu table { display: table !important; }
+  .tabel-kartu thead { display: table-header-group !important; }
+  .tabel-kartu tbody { display: table-row-group !important; }
+  .tabel-kartu tfoot { display: table-footer-group !important; }
+  .tabel-kartu tr { display: table-row !important; }
+  .tabel-kartu th,
+  .tabel-kartu td {
+    display: table-cell !important;
+    width: auto !important;
+    text-align: left !important;
+    padding: 8px 10px !important;
+    border-bottom: 1px solid var(--garis) !important
   }
 }

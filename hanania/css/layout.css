@@ -1,6 +1,9 @@
 /* Kerangka halaman: header, navbar, tombol menu, footer. Tidak dipakai login dan daftar. */
 
-body.menu-buka {
+html:has(body.menu-buka),
+html:has(body.nav-buka),
+body.menu-buka,
+body.nav-buka {
   overflow: hidden
 }
 
@@ -16,16 +19,30 @@ footer a:hover {
   background-size: 100% 2px
 }
 
-header {
-  background: var(--putih);
+/* Gunakan ::before untuk backdrop-filter agar tidak menjebak panel/drawer position:fixed di Safari iOS. */
+body > header {
+  background: transparent;
   border-bottom: 1px solid var(--garis);
   position: sticky;
   top: 0;
-  z-index: 5;
+  z-index: 50;
   height: var(--tinggi-header)
 }
 
-header .wrap {
+body > header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: rgba(255, 253, 246, .92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px)
+}
+
+body > header .wrap {
+  position: relative;
+  z-index: 1;
   width: 100%;
   margin-inline: 0;
   padding-inline: var(--pad);
@@ -33,36 +50,47 @@ header .wrap {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px
+  gap: 10px
+}
+
+header .logo {
+  order: 1
 }
 
 nav {
+  order: 2;
   display: flex;
-  gap: 2px;
-  align-items: center
+  gap: 6px;
+  align-items: center;
+  margin-left: auto
+}
+
+.nav-akun-mobile {
+  display: none
 }
 
 nav a {
   color: var(--teks);
   text-decoration: none;
-  padding: 0 12px;
-  min-height: 44px;
+  padding: 0 13px;
+  min-height: 40px;
   display: inline-flex;
   align-items: center;
-  border-radius: var(--r-s);
+  border-radius: 99px;
   font-size: .92rem;
   font-weight: 600;
   background: transparent;
-  border: 0;
+  border: 1.5px solid transparent;
   position: relative;
-  transform: none
+  transform: none;
+  white-space: nowrap
 }
 
 nav a::after {
   content: "";
   position: absolute;
-  left: 12px;
-  right: 12px;
+  left: 14px;
+  right: 14px;
   bottom: 6px;
   height: 2px;
   background: currentColor;
@@ -77,12 +105,13 @@ nav a:hover::after {
 
 nav a:hover {
   background: var(--latar);
-  color: var(--teks)
+  color: var(--tinta)
 }
 
 nav a.on {
-  background: var(--tinta);
-  color: #fff
+  background: var(--hijau-muda);
+  color: var(--tinta-2);
+  font-weight: 700
 }
 
 nav a.on::after {
@@ -90,23 +119,31 @@ nav a.on::after {
 }
 
 nav a.masuk {
-  background: var(--tinta);
-  color: #fff
+  background: transparent;
+  color: var(--tinta);
+  border-color: var(--garis);
+  padding: 0 16px;
+  margin-left: 6px
 }
 
 nav a.masuk:hover {
-  background: var(--tinta-2);
-  color: #fff
+  background: var(--latar);
+  border-color: var(--tinta);
+  color: var(--tinta-2)
 }
 
 nav a.daftar {
-  background: var(--kunyit);
-  color: var(--teks-gelap)
+  background: var(--jingga);
+  color: #fff;
+  border-color: var(--jingga);
+  padding: 0 18px;
+  box-shadow: 0 6px 16px -8px rgba(139, 38, 38, .48)
 }
 
 nav a.daftar:hover {
-  background: #ff7f24;
-  color: var(--teks-gelap)
+  background: var(--jingga-gelap);
+  border-color: var(--jingga-gelap);
+  color: #fff
 }
 
 nav a.masuk::after,
@@ -143,14 +180,27 @@ nav a .ikon {
 }
 
 .menu-btn {
+  order: 5;
   display: none;
-  background: var(--putih);
+  width: 42px;
+  min-width: 42px;
+  height: 42px;
+  min-height: 42px;
+  padding: 0;
+  border-radius: 99px;
+  background: var(--latar);
   color: var(--tinta);
-  border: 1.5px solid var(--garis)
+  border: 1.5px solid var(--garis);
+  box-shadow: none;
+  flex: none
 }
 
-.menu-btn:hover {
-  background: var(--latar)
+.menu-btn:hover,
+.menu-btn[aria-expanded="true"] {
+  background: var(--hijau-muda);
+  border-color: var(--tinta);
+  color: var(--tinta-2);
+  transform: none
 }
 
 footer {
@@ -199,12 +249,56 @@ footer .logo-footer {
   margin-bottom: 10px
 }
 
+.footer-kontak {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  line-height: 1.45
+}
+
 /* Akun di header: avatar inisial, nama, peran, dan tombol Keluar. Dipakai semua peran. */
-.akun {
+.akun,
+button.akun-btn {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 0 6px 0 12px
+  min-height: 42px;
+  padding: 4px 10px 4px 6px;
+  border-radius: 99px;
+  background: transparent;
+  color: var(--teks-gelap);
+  border: 1.5px solid transparent;
+  text-align: left;
+  font-weight: 600;
+  box-shadow: none
+}
+
+button.akun-btn:hover {
+  background: var(--latar);
+  border-color: var(--garis);
+  color: var(--teks-gelap);
+  transform: none
+}
+
+button.akun-btn:active {
+  transform: scale(.98)
+}
+
+.akun-edit {
+  display: inline-flex;
+  color: var(--abu);
+  margin-left: 2px
+}
+
+@keyframes akunPulse {
+  0% { background: var(--hijau-muda) }
+  100% { background: transparent }
+}
+
+.akun-btn.akun-ubah {
+  animation: akunPulse .7s ease-out
 }
 
 .avatar {
@@ -253,8 +347,236 @@ footer .logo-footer {
 }
 
 .akun-bar {
+  order: 4;
   display: flex;
   align-items: center;
   gap: 8px;
+  margin-left: 0;
+  flex: none
+}
+
+/* ---------- Lonceng Notifikasi In-App ---------- */
+.notif-wrap {
+  order: 3;
+  position: relative;
+  flex: none
+}
+
+body.admin .notif-wrap {
   margin-left: auto
+}
+
+button.notif-btn {
+  position: relative;
+  width: 42px;
+  min-width: 42px;
+  height: 42px;
+  min-height: 42px;
+  padding: 0;
+  border-radius: 99px;
+  background: var(--latar);
+  color: var(--tinta);
+  border: 1.5px solid var(--garis);
+  display: grid;
+  place-items: center;
+  box-shadow: none
+}
+
+button.notif-btn:hover,
+button.notif-btn[aria-expanded="true"] {
+  background: var(--hijau-muda);
+  border-color: var(--tinta);
+  color: var(--tinta-2);
+  transform: none
+}
+
+.badge.notif-badge {
+  top: -5px;
+  left: auto;
+  right: -5px;
+  min-width: 19px;
+  height: 19px;
+  background: var(--jingga);
+  color: #fff;
+  font-size: .7rem
+}
+
+.notif-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  left: auto;
+  width: min(360px, calc(100vw - 24px));
+  max-width: min(360px, calc(100vw - 24px));
+  max-height: min(460px, calc(100svh - var(--tinggi-header) - 24px));
+  background: #fff;
+  border: 1px solid var(--garis);
+  border-radius: 18px;
+  box-shadow: 0 18px 46px rgba(32, 48, 22, .22);
+  overflow-x: hidden;
+  overflow-y: auto;
+  z-index: 60;
+  animation: dialogMuncul .18s ease-out
+}
+
+.notif-panel[hidden] {
+  display: none
+}
+
+.notif-kepala {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 16px;
+  background: var(--latar);
+  border-bottom: 1px solid var(--garis)
+}
+
+.notif-kepala b {
+  display: block;
+  font-size: .95rem;
+  color: var(--teks-gelap)
+}
+
+.notif-kepala small {
+  display: block;
+  font-size: .75rem;
+  color: var(--abu)
+}
+
+button.notif-baca-semua {
+  min-height: 30px;
+  padding: 4px 10px;
+  border: 1px solid var(--garis);
+  border-radius: 99px;
+  background: #fff;
+  color: var(--tinta);
+  font-size: .74rem;
+  font-weight: 700;
+  gap: 5px;
+  box-shadow: none
+}
+
+button.notif-baca-semua:hover {
+  background: var(--hijau-muda);
+  border-color: var(--tinta);
+  transform: none
+}
+
+.notif-daftar {
+  max-height: 360px;
+  overflow-y: auto;
+  display: grid
+}
+
+button.notif-item {
+  width: 100%;
+  min-height: 0;
+  padding: 12px 15px;
+  border: 0;
+  border-bottom: 1px solid var(--garis);
+  border-radius: 0;
+  background: #fff;
+  color: var(--teks-gelap);
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  text-align: left;
+  font-weight: 500;
+  box-shadow: none
+}
+
+button.notif-item:last-child {
+  border-bottom: 0
+}
+
+button.notif-item.belum {
+  background: #fcfaf0
+}
+
+button.notif-item:hover {
+  background: var(--latar);
+  transform: none
+}
+
+.notif-ik {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  margin-top: 2px;
+  background: var(--latar);
+  color: var(--tinta)
+}
+
+.notif-ik.kat-bayar { background: #ffe3cc; color: #b04800 }
+.notif-ik.kat-sukses { background: var(--hijau-muda); color: var(--tinta-2) }
+.notif-ik.kat-peringatan { background: #f6dedb; color: var(--merah) }
+.notif-ik.kat-pesanan { background: #dcebf5; color: #25607f }
+
+.notif-isi {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 2px
+}
+
+.notif-isi b {
+  font-size: .85rem;
+  color: var(--teks-gelap);
+  line-height: 1.25
+}
+
+.notif-isi span {
+  font-size: .8rem;
+  color: var(--abu);
+  line-height: 1.38
+}
+
+.notif-isi small {
+  font-size: .72rem;
+  font-weight: 600;
+  color: #828579;
+  margin-top: 2px
+}
+
+.notif-titik {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--jingga);
+  flex: none;
+  margin-top: 6px
+}
+
+.notif-kosong {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 6px;
+  padding: 28px 18px;
+  color: var(--abu)
+}
+
+.notif-kosong-ik {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--latar);
+  color: var(--tinta);
+  display: grid;
+  place-items: center
+}
+
+.notif-kosong b {
+  font-size: .92rem;
+  color: var(--teks-gelap)
+}
+
+.notif-kosong small {
+  font-size: .8rem;
+  max-width: 28ch
 }

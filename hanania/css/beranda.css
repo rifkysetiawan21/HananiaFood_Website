@@ -1,8 +1,8 @@
-/* Khusus index.html: hero, katalog menu (.kartu-menu), langkah memesan, alasan memesan. */
+/* Khusus index.html: hero carousel + parallax, katalog menu (.kartu-menu), langkah memesan, alasan memesan. */
 
 .seksi {
-  min-height: calc(100svh - var(--tinggi-header));
-  padding-block: 72px;
+  min-height: 0;
+  padding-block: 64px;
   display: grid
 }
 
@@ -12,11 +12,11 @@
 }
 
 .seksi h2 {
-  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
   font-weight: 800;
   letter-spacing: -.02em;
   line-height: 1.15;
-  margin: 0 0 28px
+  margin: 0 0 24px
 }
 
 #menu {
@@ -27,13 +27,15 @@
   background: var(--latar)
 }
 
+/* ---------- Hero Carousel & Parallax ---------- */
 .hero {
   position: relative;
   isolation: isolate;
+  overflow: hidden;
   background: var(--tinta);
   color: #fff;
   min-height: calc(100svh - var(--tinggi-header));
-  padding-block: 64px;
+  padding-block: 56px 40px;
   display: grid;
   align-items: center
 }
@@ -43,11 +45,46 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: rgba(18, 30, 13, .6)
+  background: linear-gradient(100deg, rgba(16, 28, 12, .84) 0%, rgba(18, 30, 13, .60) 54%, rgba(18, 30, 13, .36) 100%)
+}
+
+.hero-carousel {
+  position: absolute;
+  inset: -12% 0;
+  z-index: -2;
+  overflow: hidden;
+  will-change: transform
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1s ease;
+  pointer-events: none
+}
+
+.hero-slide.aktif {
+  opacity: 1;
+  z-index: 1
+}
+
+.hero-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.02);
+  transition: transform 6.5s ease-out
+}
+
+.hero-slide.aktif img {
+  transform: scale(1.08)
 }
 
 .hero .wrap {
-  position: relative
+  position: relative;
+  z-index: 2
 }
 
 .hero-teks {
@@ -56,17 +93,17 @@
 
 .hero h1 {
   color: #fff;
-  font-size: clamp(2.2rem, 4.6vw, 3.7rem);
+  font-size: clamp(2.1rem, 4.5vw, 3.6rem);
   letter-spacing: -.03em;
   max-width: 16ch;
-  margin: 0 0 20px;
+  margin: 0 0 18px;
   text-shadow: 0 2px 16px rgba(0, 0, 0, .35)
 }
 
 .hero p {
-  margin: 0 0 20px;
+  margin: 0 0 18px;
   max-width: 46ch;
-  font-size: 1.1rem;
+  font-size: 1.08rem;
   color: #fff;
   text-shadow: 0 1px 10px rgba(0, 0, 0, .35)
 }
@@ -76,7 +113,7 @@
   flex-wrap: wrap;
   gap: 6px 24px;
   font-size: 1rem;
-  margin: 0 0 32px;
+  margin: 0 0 28px;
   color: #fff
 }
 
@@ -90,13 +127,62 @@
   gap: 12px
 }
 
+.hero-kontrol {
+  margin-top: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap
+}
+
+.hero-caption {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 99px;
+  background: rgba(18, 28, 13, .52);
+  border: 1px solid rgba(255, 255, 255, .2);
+  backdrop-filter: blur(8px);
+  color: var(--jingga-muda);
+  font-size: .84rem;
+  font-weight: 600
+}
+
+.hero-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px
+}
+
+.hero-dot {
+  width: 10px;
+  min-width: 10px;
+  min-height: 10px;
+  height: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, .4);
+  box-shadow: none;
+  cursor: pointer;
+  transition: width .25s ease, background .25s ease
+}
+
+.hero-dot.aktif {
+  width: 28px;
+  background: var(--jingga-muda)
+}
+
 .hero.tanpa-foto {
   background: var(--jingga-muda);
   color: var(--teks)
 }
 
 .hero.tanpa-foto::before,
-.hero.tanpa-foto .hero-foto {
+.hero.tanpa-foto .hero-carousel,
+.hero.tanpa-foto .hero-kontrol {
   display: none
 }
 
@@ -152,10 +238,183 @@
   }
 }
 
-[data-enter] .hero-foto {
+[data-enter] .hero-carousel {
   animation: muncul .8s ease both
 }
 
+/* ---------- Katalog Filter & Kartu Menu ---------- */
+.katalog-bar {
+  align-items: end;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 24px
+}
+
+.kat-grup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center
+}
+
+.kat-chip {
+  min-height: 40px;
+  padding: 6px 14px;
+  border-radius: 99px;
+  background: var(--latar);
+  color: var(--abu);
+  border: 1.5px solid var(--garis);
+  font-size: .88rem;
+  font-weight: 700;
+  box-shadow: none
+}
+
+.kat-chip:hover {
+  background: var(--jingga-muda);
+  color: var(--teks-gelap);
+  border-color: var(--jingga-muda)
+}
+
+.kat-chip[aria-pressed="true"] {
+  background: var(--tinta);
+  color: #fff;
+  border-color: var(--tinta)
+}
+
+.grid-menu {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px
+}
+
+.kartu-menu {
+  background: #fff;
+  border: 1px solid var(--garis);
+  border-radius: var(--r);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform .2s, box-shadow .2s
+}
+
+.kartu-menu:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(27, 35, 64, .08)
+}
+
+.kartu-menu .foto {
+  position: relative;
+  aspect-ratio: 4/3;
+  background: var(--jingga-muda);
+  overflow: hidden
+}
+
+.kartu-menu .foto.Snack {
+  background: #ffe0c4
+}
+
+.kartu-menu .foto.Minuman {
+  background: #f3d9d6
+}
+
+.kartu-menu .foto.Paket {
+  background: var(--hijau-muda)
+}
+
+.kartu-menu .foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .3s
+}
+
+.kartu-menu:hover .foto img {
+  transform: scale(1.03)
+}
+
+.kartu-kat {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: rgba(255, 253, 246, .92);
+  color: var(--tinta-2);
+  font-size: .74rem;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .12)
+}
+
+.kartu-menu .isi {
+  padding: 15px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1
+}
+
+.kartu-menu h3 {
+  font-size: 1.04rem;
+  line-height: 1.3;
+  color: var(--teks-gelap)
+}
+
+.kartu-menu .kartu-desk {
+  margin: 0;
+  color: var(--abu);
+  font-size: .92rem;
+  line-height: 1.45;
+  flex: 1
+}
+
+.kartu-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px
+}
+
+.kartu-meta {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 2px 9px;
+  border-radius: 99px;
+  background: var(--latar);
+  color: var(--abu);
+  font-size: .78rem;
+  font-weight: 700
+}
+
+.kartu-meta.paket {
+  background: var(--hijau-muda);
+  color: var(--tinta-2)
+}
+
+.kartu-meta.hemat {
+  background: #ffe3cc;
+  color: #a24200
+}
+
+.kartu-meta.terbatas {
+  background: #fef3c7;
+  color: #9a3412
+}
+
+.kartu-meta.habis {
+  background: #fee2e2;
+  color: var(--merah)
+}
+
+.kartu-menu .bawah {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+  flex-wrap: wrap
+}
+
+/* ---------- Empat Langkah ---------- */
 .langkah {
   list-style: none;
   margin: 0;
@@ -196,6 +455,7 @@
   max-width: 46ch
 }
 
+/* ---------- Alasan Memesan + Hover-Only Animation ---------- */
 #alasan {
   background: var(--tinta);
   color: var(--jingga-muda);
@@ -223,105 +483,230 @@
   justify-content: flex-start;
   gap: 12px;
   border-top: 3px solid var(--jingga-muda);
-  padding-top: 20px
+  padding-top: 20px;
+  border-radius: 4px;
+  cursor: default;
+  min-width: 0
 }
 
 .alasan h3 {
   color: #fff;
-  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
   letter-spacing: -.01em;
-  line-height: 1.2
-}
-
-.alasan .ikon {
-  display: grid;
-  place-items: center start
-}
-
-.alasan .ikon img {
-  display: block;
-  width: auto;
-  height: clamp(84px, 9vw, 112px);
-  max-width: 100%
+  line-height: 1.2;
+  min-width: 0;
+  overflow-wrap: break-word
 }
 
 .alasan p {
   margin: 0;
-  font-size: 1.05rem;
-  max-width: 36ch
+  font-size: 1.02rem;
+  max-width: 36ch;
+  min-width: 0;
+  overflow-wrap: break-word
 }
 
-.grid-menu {
+.ikon-panggung {
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px
+  place-items: center start;
+  width: 128px;
+  height: 112px;
+  overflow: visible;
+  flex-shrink: 0
 }
 
-.kartu-menu {
-  background: #fff;
-  border: 1px solid var(--garis);
-  border-radius: var(--r);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  transition: transform .2s, box-shadow .2s
-}
-
-.kartu-menu:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 28px rgba(27, 35, 64, .08)
-}
-
-.kartu-menu .foto {
-  aspect-ratio: 4/3;
-  background: var(--jingga-muda);
-  overflow: hidden
-}
-
-.kartu-menu .foto.Snack {
-  background: #ffe0c4
-}
-
-.kartu-menu .foto.Minuman {
-  background: #f3d9d6
-}
-
-.kartu-menu .foto.Paket {
-  background: var(--hijau-muda)
-}
-
-.kartu-menu .foto img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.alasan .ikon img {
+  position: relative;
+  z-index: 2;
   display: block;
-  transition: transform .3s
+  width: auto;
+  height: clamp(82px, 8.5vw, 104px);
+  max-width: 100%;
+  transition: transform .3s ease
 }
 
-.kartu-menu:hover .foto img {
-  transform: scale(1.03)
+/* 1. Motor melaju (aktif hanya saat hover/focus) */
+.jalan-garis {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 4px;
+  height: 3px;
+  border-radius: 99px;
+  background: repeating-linear-gradient(90deg, var(--jingga-muda) 0 12px, transparent 12px 22px);
+  background-size: 22px 100%;
+  opacity: 0;
+  transition: opacity .25s ease
 }
 
-.kartu-menu .isi {
-  padding: 16px 18px 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  flex: 1
+.angin {
+  position: absolute;
+  left: -6px;
+  top: 22px;
+  display: grid;
+  gap: 8px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s ease
 }
 
-.kartu-menu p {
-  margin: 0;
-  color: var(--abu);
-  font-size: .95rem;
-  flex: 1
+.angin span {
+  display: block;
+  width: 24px;
+  height: 2.5px;
+  border-radius: 99px;
+  background: var(--jingga-muda)
 }
 
-.kartu-menu .bawah {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-top: 14px;
-  flex-wrap: wrap
+.angin span:nth-child(2) { width: 32px }
+.angin span:nth-child(3) { width: 18px }
+
+@keyframes motorLaju {
+  0%, 100% { transform: translate(0, 0) rotate(-2deg) }
+  50% { transform: translate(6px, -3px) rotate(1.5deg) }
 }
+@keyframes jalanLari {
+  from { background-position: 0 0 }
+  to { background-position: -22px 0 }
+}
+@keyframes anginLewat {
+  0% { opacity: 0; transform: translateX(10px) }
+  35% { opacity: .9 }
+  100% { opacity: 0; transform: translateX(-20px) }
+}
+
+.alasan-antar:hover .ikon img,
+.alasan-antar:focus-within .ikon img {
+  animation: motorLaju .55s ease-in-out infinite
+}
+.alasan-antar:hover .jalan-garis,
+.alasan-antar:focus-within .jalan-garis {
+  opacity: .85;
+  animation: jalanLari .45s linear infinite
+}
+.alasan-antar:hover .angin,
+.alasan-antar:focus-within .angin {
+  opacity: 1
+}
+.alasan-antar:hover .angin span,
+.alasan-antar:focus-within .angin span {
+  animation: anginLewat .65s linear infinite
+}
+.alasan-antar:hover .angin span:nth-child(2) { animation-delay: .15s }
+.alasan-antar:hover .angin span:nth-child(3) { animation-delay: .3s }
+
+/* 2. Panci memasak & mengepul (aktif hanya saat hover/focus) */
+.uap-wadah {
+  position: absolute;
+  top: -12px;
+  left: 22px;
+  width: 64px;
+  height: 46px;
+  pointer-events: none;
+  z-index: 3
+}
+
+.uap {
+  position: absolute;
+  bottom: 0;
+  width: 12px;
+  height: 28px;
+  border-radius: 99px;
+  border: 2.5px solid var(--jingga-muda);
+  border-color: transparent transparent transparent var(--jingga-muda);
+  opacity: 0
+}
+.uap.u1 { left: 6px }
+.uap.u2 { left: 26px }
+.uap.u3 { left: 46px }
+
+.panci-bara {
+  position: absolute;
+  left: 16px;
+  bottom: 2px;
+  width: 72px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(239, 105, 5, .9), transparent 70%);
+  opacity: 0;
+  transition: opacity .25s ease
+}
+
+@keyframes panciMasak {
+  0%, 100% { transform: translateY(0) rotate(0deg) }
+  25% { transform: translateY(-2px) rotate(-2deg) }
+  75% { transform: translateY(-1px) rotate(2deg) }
+}
+@keyframes uapNaik {
+  0% { opacity: 0; transform: translateY(6px) scale(.8) }
+  30% { opacity: .95 }
+  100% { opacity: 0; transform: translateY(-26px) scale(1.15) rotate(8deg) }
+}
+
+.alasan-segar:hover .ikon img,
+.alasan-segar:focus-within .ikon img {
+  animation: panciMasak .7s ease-in-out infinite
+}
+.alasan-segar:hover .panci-bara,
+.alasan-segar:focus-within .panci-bara {
+  opacity: 1
+}
+.alasan-segar:hover .uap,
+.alasan-segar:focus-within .uap {
+  animation: uapNaik 1.2s ease-out infinite
+}
+.alasan-segar:hover .uap.u2 { animation-delay: .3s }
+.alasan-segar:hover .uap.u3 { animation-delay: .6s }
+
+/* 3. Acara & pita/konfeti jatuh (aktif hanya saat hover/focus) */
+.konfeti-wadah {
+  position: absolute;
+  inset: -14px -10px 0 -10px;
+  pointer-events: none;
+  z-index: 3
+}
+
+.konfeti {
+  position: absolute;
+  top: 6px;
+  width: 8px;
+  height: 12px;
+  border-radius: 2px;
+  opacity: 0
+}
+.konfeti.k1 { left: 8%; background: #EF6905 }
+.konfeti.k2 { left: 22%; background: #F1E5A1; width: 7px; height: 7px; border-radius: 50% }
+.konfeti.k3 { left: 36%; background: #ff9f43 }
+.konfeti.k4 { left: 50%; background: #ffffff; width: 6px; height: 10px }
+.konfeti.k5 { left: 64%; background: #EF6905 }
+.konfeti.k6 { left: 78%; background: #F1E5A1; width: 7px; height: 7px; border-radius: 50% }
+.konfeti.k7 { left: 16%; background: #ffd166 }
+.konfeti.k8 { left: 72%; background: #ff7f50 }
+
+@keyframes acaraMeriah {
+  0%, 100% { transform: scale(1) rotate(0deg) }
+  35% { transform: scale(1.07) rotate(-3deg) }
+  70% { transform: scale(1.05) rotate(3deg) }
+}
+@keyframes konfetiJatuh {
+  0% { opacity: 0; transform: translateY(-10px) rotate(0deg) scale(.6) }
+  20% { opacity: 1 }
+  100% { opacity: 0; transform: translateY(88px) rotate(240deg) scale(1) }
+}
+
+.alasan-acara:hover .ikon img,
+.alasan-acara:focus-within .ikon img {
+  animation: acaraMeriah .8s ease-in-out infinite
+}
+.alasan-acara:hover .konfeti,
+.alasan-acara:focus-within .konfeti {
+  animation: konfetiJatuh 1.25s ease-in infinite
+}
+.alasan-acara:hover .konfeti.k2 { animation-delay: .15s }
+.alasan-acara:hover .konfeti.k3 { animation-delay: .3s }
+.alasan-acara:hover .konfeti.k4 { animation-delay: .1s }
+.alasan-acara:hover .konfeti.k5 { animation-delay: .42s }
+.alasan-acara:hover .konfeti.k6 { animation-delay: .25s }
+.alasan-acara:hover .konfeti.k7 { animation-delay: .55s }
+.alasan-acara:hover .konfeti.k8 { animation-delay: .38s }
