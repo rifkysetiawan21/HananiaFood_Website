@@ -127,8 +127,9 @@ Contoh response `GET /api/keranjang`:
 |---|---|---|---|
 | `GET` | `/api/pesanan` | Semua | List pesanan sesuai role (query `?status=...&q=...`) |
 | `GET` | `/api/pesanan/{id}` | Pelanggan/Admin/Kurir | Detail satu pesanan beserta histori pembayaran, produksi, pengiriman |
-| `POST` | `/api/pesanan/checkout` | Pelanggan | Buat pesanan `{ serah, tglButuh, jamButuh, alamat, metode }` |
-| `POST` | `/api/pesanan/{id}/batal` | Pelanggan/Admin | Batalkan pesanan `{ alasan }` |
+| `POST` | `/api/pesanan/checkout` | Pelanggan | Buat pesanan `{ serah, tglButuh, jamButuh, noTelp, alamat, metode, catatanPesanan }` dan kurangi stok menu satuan |
+| `POST` | `/api/pesanan/{id}/batal` | Pelanggan/Admin | Batalkan pesanan `{ alasan }` dan kembalikan stok menu satuan |
+| `POST` | `/api/pesanan/{id}/selesai` | Pelanggan/Admin | Konfirmasi pesanan selesai (pelanggan saat `Terkirim`, admin saat `Terkirim` / `Siap Diambil`) |
 | `POST` | `/api/pesanan/{id}/pembayaran/bukti` | Pelanggan | Unggah bukti bayar (`multipart/form-data`, field `bukti`) |
 | `POST` | `/api/admin/pesanan/{id}/pembayaran/verifikasi` | Admin | Verifikasi `{ diterima: boolean, catatan: string }` |
 
@@ -152,7 +153,30 @@ Contoh response `GET /api/keranjang`:
 | `GET` | `/api/admin/pelanggan` | Admin | Daftar semua pelanggan |
 | `PATCH` | `/api/admin/pelanggan/{username}/status` | Admin | Aktifkan/nonaktifkan `{ aktif: boolean }` |
 | `POST` | `/api/admin/pelanggan/{username}/reset-password` | Admin | Reset kata sandi `{ passwordBaru }` |
-| `GET` | `/api/admin/dashboard` | Admin | Ringkasan KPI selesai, produk terlaris, penjualan mingguan & 30 hari |
+| `GET` | `/api/admin/dashboard` | Admin | Ringkasan KPI, antrean prioritas, tren pendapatan (`?hari=7\|14\|30`), menu terlaris, proporsi status, dan pesanan terbaru |
 | `GET` | `/api/admin/laporan/penjualan` | Admin | Rekap pesanan `Selesai` (`?dari=YYYY-MM-DD&sampai=YYYY-MM-DD`) |
 | `GET` | `/api/notifikasi` | Semua | Daftar notifikasi in-app untuk pengguna aktif |
 | `PATCH` | `/api/notifikasi/{id}/baca` | Semua | Tandai notifikasi sudah dibaca |
+
+Contoh response `GET /api/admin/dashboard?hari=7`:
+```json
+{
+  "ok": true,
+  "message": "OK",
+  "data": {
+    "kpi": {
+      "totalPesanan": 12,
+      "menungguTindakan": 4,
+      "pendapatanTerverifikasi": 2450000,
+      "pendapatanSelesai": 1800000,
+      "pelangganAktif": 8,
+      "pelangganMenunggu": 1
+    },
+    "antrean": { "verifikasiBayar": 1, "produksi": 2, "pengiriman": 1, "aktivasiPelanggan": 1 },
+    "trenPendapatan": [{ "tanggal": "2026-12-16", "label": "16 Des", "total": 625000, "jumlahPesanan": 2 }],
+    "menuTerlaris": [{ "nama": "Nasi Box Ayam Bakar", "satuan": "box", "terjual": 60, "pendapatan": 1500000, "persen": 48 }],
+    "distribusiStatus": [{ "kunci": "selesai", "label": "Selesai", "warna": "#486C2F", "jumlah": 6, "persen": 50 }],
+    "pesananTerbaru": []
+  }
+}
+```

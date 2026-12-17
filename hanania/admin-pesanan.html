@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Semua Pesanan - Hanania Food</title>
-  <meta name="description" content="Daftar semua pesanan dengan filter status.">
+  <meta name="description" content="Pantau seluruh pesanan, cari invoice atau menu, cetak nota, dan kelola tindakan tahap pesanan.">
   <meta name="page-type" content="service">
   <meta name="site-kind" content="other">
   <meta name="robots" content="noindex">
@@ -13,11 +13,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
-  <link rel="stylesheet" href="css/base.css?v=3">
-  <link rel="stylesheet" href="css/layout.css?v=3">
-  <link rel="stylesheet" href="css/admin.css?v=3">
-  <link rel="stylesheet" href="css/tailwind.css?v=3">
-  <link rel="stylesheet" href="css/responsive.css?v=3">
+  <link rel="stylesheet" href="css/base.css?v=6">
+  <link rel="stylesheet" href="css/layout.css?v=6">
+  <link rel="stylesheet" href="css/admin.css?v=6">
+  <link rel="stylesheet" href="css/tailwind.css?v=6">
+  <link rel="stylesheet" href="css/responsive.css?v=6">
 </head>
 <body>
   <a class="skip" href="#utama">Lewati ke isi halaman</a>
@@ -28,22 +28,35 @@
       <nav id="nav" aria-label="Utama"></nav>
     </div>
   </header>
+
   <main id="utama">
     <section class="halaman">
       <div class="wrap">
-    <h1>Semua pesanan</h1>
-    <p class="sub">Pantau semua pesanan. Perubahan status dilakukan di halaman tiap tahap.</p>
-    <div class="box stat" id="stat"></div>
-    <div class="bar">
-      <label>Status <select id="filter"></select></label>
-      <label class="cari">Cari invoice atau pelanggan <input type="search" id="cari" placeholder="Misalnya INV-0001 atau Budi"></label>
-    </div>
-    <div id="daftar"></div>
+        <div class="kepala">
+          <div>
+            <h1>Semua pesanan</h1>
+            <p class="sub">Pantau progres semua pesanan, cetak invoice, selesaikan serah terima, atau buka halaman tiap tahap.</p>
+          </div>
+          <a class="btn out kecil" href="admin-dashboard.html">Ringkasan dashboard</a>
+        </div>
+
+        <div class="box stat" id="stat"></div>
+
+        <div class="bar toolbar-kolom">
+          <label class="cari">Cari invoice, nama pelanggan, atau nama menu
+            <input type="search" id="cari" placeholder="Misalnya INV-0001, Budi, atau Nasi Box">
+          </label>
+          <div class="chip-grup chip-bar-scroll" id="chip-status" role="group" aria-label="Filter status pesanan"></div>
+        </div>
+
+        <div id="daftar" aria-live="polite"></div>
       </div>
     </section>
   </main>
-  <div id="toast" role="status"></div>
-  <script src="js/data.js?v=3"></script>
-  <script src="js/admin-pesanan.js?v=3"></script>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="js/data.js?v=6"></script>
+  <script src="js/api.js?v=6"></script>
+  <script src="js/admin-pesanan.js?v=6"></script>
 </body>
 </html>

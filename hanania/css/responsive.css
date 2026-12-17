@@ -336,6 +336,26 @@
   .kp-total-nilai {
     font-size: 1.12rem
   }
+  .opsi-kartu-grup,
+  .co-field-grid,
+  .inv-meta-grid {
+    grid-template-columns: 1fr
+  }
+  .checkout-form-box {
+    padding: 16px
+  }
+  .inv-kop,
+  .inv-bawah {
+    flex-direction: column;
+    align-items: stretch
+  }
+  .inv-kode-blok {
+    text-align: left;
+    justify-items: start
+  }
+  .invoice-lembar {
+    padding: 16px
+  }
   .auth-grid-2 {
     grid-template-columns: 1fr
   }
@@ -377,10 +397,34 @@
 @media print {
   header,
   footer,
+  .sisi,
+  .sisi-latar,
   .bar,
   button,
+  .no-print,
   #toast,
   .skip {
     display: none !important
+  }
+  body:has(.popup-invoice-latar) main {
+    display: none !important
+  }
+  .popup-invoice-latar {
+    position: static !important;
+    padding: 0 !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    display: block !important
+  }
+  .popup.popup-invoice {
+    max-width: none !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    padding: 0 !important
+  }
+  .invoice-lembar {
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 0 !important
   }
 }
