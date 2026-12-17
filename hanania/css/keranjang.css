@@ -351,3 +351,274 @@
   margin: 0;
   color: var(--abu)
 }
+
+/* ---------- Halaman Checkout (checkout.html) ---------- */
+.tautan-balik {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  font-size: .9rem;
+  font-weight: 600;
+  color: var(--abu);
+  text-decoration: none
+}
+
+.tautan-balik:hover {
+  color: var(--tinta)
+}
+
+.checkout-grid {
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px, .85fr);
+  align-items: start
+}
+
+.checkout-form-box {
+  display: grid;
+  gap: 22px;
+  padding: 24px
+}
+
+.co-seksi {
+  display: grid;
+  gap: 12px
+}
+
+.co-seksi + .co-seksi {
+  padding-top: 18px;
+  border-top: 1px dashed var(--garis)
+}
+
+.co-seksi h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--teks-gelap)
+}
+
+.opsi-kartu-grup {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px
+}
+
+.opsi-kartu {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1.5px solid var(--garis);
+  background: #fff;
+  cursor: pointer;
+  transition: border-color .18s ease, background .18s ease, box-shadow .18s ease
+}
+
+.opsi-kartu:hover {
+  border-color: var(--tinta);
+  background: #fcfaf0
+}
+
+.opsi-kartu:has(input:checked) {
+  border-color: var(--tinta);
+  background: var(--hijau-muda);
+  box-shadow: 0 0 0 3px rgba(72, 108, 47, .12)
+}
+
+.opsi-kartu input[type="radio"] {
+  width: 18px;
+  min-height: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--tinta);
+  flex: none
+}
+
+.opsi-kartu b {
+  display: block;
+  font-size: .94rem;
+  color: var(--teks-gelap)
+}
+
+.opsi-kartu small {
+  display: block;
+  margin-top: 2px;
+  font-size: .78rem;
+  color: var(--abu);
+  line-height: 1.35
+}
+
+.co-field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px
+}
+
+.co-field-grid label,
+.co-seksi > label {
+  display: grid;
+  gap: 6px;
+  font-size: .9rem;
+  font-weight: 600
+}
+
+.co-span-full {
+  grid-column: 1 / -1
+}
+
+.co-info-box {
+  display: grid;
+  gap: 3px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fcfaf0;
+  border: 1px solid var(--garis);
+  font-size: .86rem;
+  color: var(--teks-gelap)
+}
+
+.co-info-box small {
+  color: var(--abu);
+  font-size: .78rem
+}
+
+.co-catatan-kecil {
+  margin: 0;
+  font-size: .82rem;
+  color: var(--abu)
+}
+
+.co-ringkas-kepala {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px
+}
+
+.co-ringkas-kepala .ringkas-judul {
+  margin: 0
+}
+
+.co-ubah-link {
+  font-size: .84rem;
+  font-weight: 700;
+  color: var(--tinta)
+}
+
+.co-daftar {
+  display: grid;
+  gap: 10px
+}
+
+.co-item {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 14px;
+  background: #fcfaf0;
+  border: 1px solid var(--garis)
+}
+
+.co-item.galat {
+  border-color: #f5c2c0;
+  background: #fef2f2
+}
+
+.co-thumb {
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--jingga-muda);
+  border: 1px solid var(--garis);
+  display: grid;
+  place-items: center
+}
+
+.co-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block
+}
+
+.co-info {
+  min-width: 0;
+  display: grid;
+  gap: 4px
+}
+
+.co-info b {
+  font-size: .9rem;
+  color: var(--teks-gelap);
+  line-height: 1.25
+}
+
+.co-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px
+}
+
+.co-harga-unit {
+  font-size: .76rem;
+  color: var(--abu);
+  font-weight: 600
+}
+
+.co-galat-teks {
+  font-size: .76rem;
+  font-weight: 700;
+  color: var(--merah)
+}
+
+.co-sub {
+  text-align: right
+}
+
+.co-sub small {
+  display: block;
+  font-size: .68rem;
+  font-weight: 700;
+  color: var(--abu)
+}
+
+.co-sub b {
+  font-size: .92rem;
+  color: var(--tinta);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap
+}
+
+.co-total-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--latar);
+  border: 1px solid var(--garis);
+  margin-bottom: 14px
+}
+
+.co-total-box small {
+  display: block;
+  font-size: .75rem;
+  font-weight: 700;
+  color: var(--abu)
+}
+
+.co-total-porsi {
+  font-size: .82rem;
+  font-weight: 600;
+  color: var(--teks-gelap)
+}
+
+.co-total-box .hrg {
+  font-size: 1.32rem;
+  font-variant-numeric: tabular-nums
+}

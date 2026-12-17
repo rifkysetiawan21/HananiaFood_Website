@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dashboard Admin - Hanania Food</title>
-  <meta name="description" content="Ringkasan penjualan dan kelola pesanan.">
+  <meta name="description" content="Ringkasan penjualan, antrean tugas, tren pendapatan, menu terlaris, dan status pesanan.">
   <meta name="page-type" content="service">
   <meta name="site-kind" content="other">
   <meta name="robots" content="noindex">
@@ -13,11 +13,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
-  <link rel="stylesheet" href="css/base.css?v=3">
-  <link rel="stylesheet" href="css/layout.css?v=3">
-  <link rel="stylesheet" href="css/admin.css?v=3">
-  <link rel="stylesheet" href="css/tailwind.css?v=3">
-  <link rel="stylesheet" href="css/responsive.css?v=3">
+  <link rel="stylesheet" href="css/base.css?v=6">
+  <link rel="stylesheet" href="css/layout.css?v=6">
+  <link rel="stylesheet" href="css/admin.css?v=6">
+  <link rel="stylesheet" href="css/tailwind.css?v=6">
+  <link rel="stylesheet" href="css/responsive.css?v=6">
 </head>
 <body>
   <a class="skip" href="#utama">Lewati ke isi halaman</a>
@@ -28,27 +28,86 @@
       <nav id="nav" aria-label="Utama"></nav>
     </div>
   </header>
+
   <main id="utama">
     <section class="halaman">
       <div class="wrap">
-        <h1>Dashboard admin</h1>
-        <p class="sub">Ringkasan dari pesanan yang sudah selesai. Pesanan yang masih berjalan ada di halaman Pesanan.</p>
-        <div class="box stat" id="stat"></div>
-        <h2>Produk paling laris</h2>
-        <div class="scroll"><table>
-          <thead><tr><th>Peringkat</th><th>Produk</th><th>Terjual</th><th>Pendapatan</th></tr></thead>
-          <tbody id="laris"></tbody>
-        </table></div>
-        <h2>Transaksi selesai 30 hari terakhir</h2>
-        <div class="scroll"><table>
-          <thead><tr><th>Invoice</th><th>Pelanggan</th><th>Tanggal selesai</th><th>Total</th></tr></thead>
-          <tbody id="bulanan"></tbody>
-        </table></div>
+        <div class="kepala">
+          <div>
+            <h1>Dashboard admin</h1>
+            <p class="sub">Pantau performa pendapatan, antrean operasional harian, menu terlaris, dan distribusi status pesanan.</p>
+          </div>
+          <a class="btn kecil" href="admin-pesanan.html">Kelola semua pesanan</a>
+        </div>
+
+        <div class="box stat" id="stat" data-reveal></div>
+
+        <section class="dash-seksi" aria-labelledby="judul-antrean" data-reveal data-delay="50">
+          <div class="dash-seksi-kepala">
+            <h2 id="judul-antrean">Antrean prioritas hari ini</h2>
+            <span class="dash-ket">Klik kartu untuk langsung memproses tahap terkait</span>
+          </div>
+          <div class="antrean-grid" id="antrean-grid"></div>
+        </section>
+
+        <section class="box chart-card" aria-labelledby="judul-tren" data-reveal data-delay="90">
+          <div class="chart-kepala">
+            <div>
+              <h2 id="judul-tren">Tren pendapatan terverifikasi</h2>
+              <p class="chart-sub" id="tren-ringkas">Akumulasi pesanan yang pembayarannya sudah diverifikasi</p>
+            </div>
+            <div class="dash-tab-grup" id="tren-periode" role="group" aria-label="Rentang grafik tren">
+              <button type="button" class="dash-tab-btn" data-hari="7" aria-pressed="true">7 hari</button>
+              <button type="button" class="dash-tab-btn" data-hari="14" aria-pressed="false">14 hari</button>
+              <button type="button" class="dash-tab-btn" data-hari="30" aria-pressed="false">30 hari</button>
+            </div>
+          </div>
+          <div class="tren-wrap" id="grafik-tren">
+            <div class="tren-tooltip" id="tren-tooltip" hidden></div>
+          </div>
+        </section>
+
+        <div class="dash-grid-2">
+          <section class="box chart-card" aria-labelledby="judul-laris" data-reveal data-delay="120">
+            <div class="chart-kepala">
+              <div>
+                <h2 id="judul-laris">Menu terlaris</h2>
+                <p class="chart-sub">Berdasarkan total porsi &amp; kontribusi pesanan terverifikasi</p>
+              </div>
+              <a class="dash-tautan" href="admin-menu.html">Kelola menu</a>
+            </div>
+            <div id="grafik-laris"></div>
+          </section>
+
+          <section class="box chart-card" aria-labelledby="judul-status" data-reveal data-delay="150">
+            <div class="chart-kepala">
+              <div>
+                <h2 id="judul-status">Proporsi status pesanan</h2>
+                <p class="chart-sub">Sebaran seluruh pesanan masuk saat ini</p>
+              </div>
+              <a class="dash-tautan" href="admin-pesanan.html">Lihat detail</a>
+            </div>
+            <div id="grafik-status"></div>
+          </section>
+        </div>
+
+        <section class="box chart-card dash-terbaru-card" aria-labelledby="judul-terbaru" data-reveal data-delay="180">
+          <div class="chart-kepala">
+            <div>
+              <h2 id="judul-terbaru">Pesanan terbaru</h2>
+              <p class="chart-sub">6 pesanan terakhir yang masuk ke sistem</p>
+            </div>
+            <a class="dash-tautan" href="admin-pesanan.html">Semua pesanan &rarr;</a>
+          </div>
+          <div id="terbaru"></div>
+        </section>
       </div>
     </section>
   </main>
-  <div id="toast" role="status"></div>
-  <script src="js/data.js?v=3"></script>
-  <script src="js/admin-dashboard.js?v=3"></script>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="js/data.js?v=6"></script>
+  <script src="js/api.js?v=6"></script>
+  <script src="js/admin-dashboard.js?v=6"></script>
 </body>
 </html>

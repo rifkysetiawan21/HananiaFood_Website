@@ -148,7 +148,12 @@ const IKON = {
   kunci: '<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/>',
   pengguna: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
   telepon: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
-  panahBawah: '<path d="m6 9 6 6 6-6"/>'
+  panahBawah: '<path d="m6 9 6 6 6-6"/>',
+  cetak: '<polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/>',
+  dokumen: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/>',
+  pesan: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  catatan: '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+  paket: '<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>'
 };
 function ikon(nama, ukuran) {
   const u = ukuran || 20;
@@ -827,8 +832,10 @@ function bukaModalAkun() {
       perbaruiTampilanAkun(terbaru);
       latar.querySelector("#ak-avatar").textContent = inisial(terbaru.nama);
       latar.querySelector("#ak-nama-ringkas").innerHTML = `${escHtml(terbaru.nama)} <span class="pelanggan-user">@${escHtml(terbaru.username)}</span>`;
-      const checkoutAlamat = document.getElementById("ca");
+      const checkoutAlamat = document.getElementById("ca") || document.getElementById("alamat");
       if (checkoutAlamat && adalahPelanggan && !checkoutAlamat.value.trim()) checkoutAlamat.value = terbaru.alamat || "";
+      const checkoutTelp = document.getElementById("no-telp");
+      if (checkoutTelp && !checkoutTelp.value.trim()) checkoutTelp.value = terbaru.noTelp || "";
     }
     toast("Profil akun berhasil diperbarui.", "sukses");
   });
@@ -1049,7 +1056,7 @@ function kartuPesanan(p, isiTambahan) {
     const qty = Number(d.jumlah) || 0;
     totalPorsi += qty;
     const m = cariMenuItemPesanan(d);
-    const satuan = m ? (m.kategori === "Paket" ? "porsi" : (m.satuan || satuanBawaan(m.kategori))) : "porsi";
+    const satuan = d.satuan || (m ? (m.kategori === "Paket" ? "porsi" : (m.satuan || satuanBawaan(m.kategori))) : "porsi");
     const adaHarga = typeof d.harga === "number" && Number.isFinite(d.harga);
     const sub = adaHarga ? d.harga * qty : null;
     const inisialItem = escHtml(String(d.nama || "?").trim().charAt(0).toUpperCase());
@@ -1081,7 +1088,7 @@ function kartuPesanan(p, isiTambahan) {
     <b class="kp-total-nilai">${rp(p.total)}</b>
   </div>`;
 
-  // 3. Blok meta terstruktur (Jadwal, Metode Serah & Lokasi, Produksi, Kurir/Estimasi)
+  // 3. Blok meta terstruktur (Jadwal, Metode Serah & Lokasi, Catatan, Produksi, Kurir/Estimasi)
   const metaBlok = [];
   if (p.tglButuh) {
     metaBlok.push(`<div class="kp-meta-blok">
@@ -1092,12 +1099,18 @@ function kartuPesanan(p, isiTambahan) {
   if (ambil) {
     metaBlok.push(`<div class="kp-meta-blok">
       <span class="kp-meta-ik">${ikon("toko", 16)}</span>
-      <div><small>Pengambilan</small><b>Ambil sendiri di dapur</b><span class="kp-meta-sub">${escHtml(KONTAK.alamat)}</span></div>
+      <div><small>Pengambilan</small><b>Ambil sendiri di dapur</b><span class="kp-meta-sub">${escHtml(KONTAK.alamat)}</span>${p.noTelp ? `<span class="kp-meta-sub">Kontak penerima: ${escHtml(p.noTelp)}</span>` : ""}</div>
     </div>`);
   } else if (p.alamat || p.serah) {
     metaBlok.push(`<div class="kp-meta-blok">
       <span class="kp-meta-ik">${ikon("lokasi", 16)}</span>
-      <div><small>Diantar kurir ke</small><b>${escHtml(p.alamat || "-")}</b></div>
+      <div><small>Diantar kurir ke</small><b>${escHtml(p.alamat || "-")}</b>${p.noTelp ? `<span class="kp-meta-sub">Telp: ${escHtml(p.noTelp)}</span>` : ""}</div>
+    </div>`);
+  }
+  if (p.catatanPesanan) {
+    metaBlok.push(`<div class="kp-meta-blok">
+      <span class="kp-meta-ik">${ikon("catatan", 16)}</span>
+      <div><small>Catatan pesanan</small><b>${escHtml(p.catatanPesanan)}</b></div>
     </div>`);
   }
   if (p.produksi && p.produksi.status && p.produksi.status !== "Belum dijadwalkan") {
@@ -1148,6 +1161,194 @@ function kartuPesanan(p, isiTambahan) {
 function daftarPesanan(daftar, fungsiIsi, pesanKosong) {
   if (daftar.length === 0) return `<div class="kosong">${pesanKosong}</div>`;
   return daftar.map(p => kartuPesanan(p, fungsiIsi(p))).join("");
+}
+
+// Modal pratinjau & cetak invoice pesanan (dipakai pelanggan di Pesanan Saya dan admin di Semua Pesanan).
+function bukaModalInvoice(p) {
+  if (!p || typeof document === "undefined") return;
+  const lama = document.getElementById("modal-invoice-latar");
+  if (lama) lama.remove();
+
+  const ambil = p.serah === "Ambil";
+  const tglPesan = fmtTanggalSingkat(p.tanggal) || "-";
+  const tglAcara = p.tglButuh ? `${fmtTanggal(p.tglButuh)}${p.jamButuh ? `, pukul ${p.jamButuh} WIB` : ""}` : "-";
+  const detail = Array.isArray(p.detail) ? p.detail : [];
+  let totalPorsi = 0;
+
+  const barisHtml = detail.map((d, idx) => {
+    const qty = Number(d.jumlah) || 0;
+    totalPorsi += qty;
+    const m = cariMenuItemPesanan(d);
+    const satuan = d.satuan || (m ? (m.kategori === "Paket" ? "porsi" : (m.satuan || satuanBawaan(m.kategori))) : "porsi");
+    const harga = Number(d.harga) || 0;
+    return `<tr>
+      <td>${idx + 1}</td>
+      <td><b>${escHtml(d.nama)}</b></td>
+      <td>${qty} ${escHtml(satuan)}</td>
+      <td class="rata-kanan">${rp(harga)}</td>
+      <td class="rata-kanan"><b>${rp(harga * qty)}</b></td>
+    </tr>`;
+  }).join("");
+
+  const pelangganUser = db.users.find(x => x.username === p.pelanggan);
+  const telp = p.noTelp || (pelangganUser && pelangganUser.noTelp) || "-";
+  const lunas = !["Menunggu Pembayaran", "Menunggu Verifikasi", "Dibatalkan"].includes(p.status);
+  const tahap = TAHAP_WARNA[p.status] || "tunggu";
+
+  const latar = document.createElement("div");
+  latar.className = "popup-latar popup-invoice-latar";
+  latar.id = "modal-invoice-latar";
+  latar.innerHTML = `<div class="popup popup-invoice" role="dialog" aria-modal="true" aria-labelledby="inv-judul">
+    <div class="inv-toolbar no-print">
+      <span class="lencana st-${tahap}">${escHtml(p.status)}</span>
+      <div class="inv-toolbar-aksi">
+        <button type="button" class="btn-kecil" id="inv-cetak">${ikon("cetak", 16)}<span>Cetak Invoice</span></button>
+        <button type="button" class="out ikon-saja popup-tutup" id="inv-tutup" aria-label="Tutup invoice">${ikon("tutup", 18)}</button>
+      </div>
+    </div>
+
+    <article class="invoice-lembar" id="lembar-invoice">
+      <header class="inv-kop">
+        <div class="inv-brand">
+          <img class="inv-logo" src="img/brand/hanania-logo.png" alt="Hanania Food" width="900" height="315">
+          <p class="inv-kontak">${escHtml(KONTAK.alamat)}<br>WhatsApp ${escHtml(KONTAK.telepon)} · ${escHtml(KONTAK.email)}</p>
+        </div>
+        <div class="inv-kode-blok">
+          <small>INVOICE PESANAN</small>
+          <h2 id="inv-judul">${escHtml(p.noInvoice)}</h2>
+          <span>Tanggal pesan: ${escHtml(tglPesan)}</span>
+          <span class="inv-stempel ${lunas ? "lunas" : (p.status === "Dibatalkan" ? "batal" : "")}">${escHtml(lunas ? "PEMBAYARAN TERVERIFIKASI" : p.status.toUpperCase())}</span>
+        </div>
+      </header>
+
+      <div class="inv-meta-grid">
+        <div class="inv-meta-kotak">
+          <small>Ditagihkan kepada</small>
+          <b>${escHtml(p.namaPelanggan)}</b>
+          <span>Username: @${escHtml(p.pelanggan || "-")}</span>
+          <span>WhatsApp / Telp: ${escHtml(telp)}</span>
+        </div>
+        <div class="inv-meta-kotak">
+          <small>Jadwal &amp; penerimaan</small>
+          <b>${escHtml(ambil ? "Ambil sendiri di dapur" : "Diantar kurir Hanania")}</b>
+          <span>${escHtml(tglAcara)}</span>
+          <span>${escHtml(ambil ? KONTAK.alamat : (p.alamat || "-"))}</span>
+        </div>
+      </div>
+
+      ${p.catatanPesanan ? `<p class="inv-catatan"><strong>Catatan pesanan:</strong> ${escHtml(p.catatanPesanan)}</p>` : ""}
+
+      <div class="inv-tabel-wrap">
+        <table class="inv-tabel">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Hidangan</th>
+              <th>Jumlah</th>
+              <th class="rata-kanan">Harga Satuan</th>
+              <th class="rata-kanan">Subtotal</th>
+            </tr>
+          </thead>
+          <tbody>${barisHtml}</tbody>
+        </table>
+      </div>
+
+      <footer class="inv-bawah">
+        <div class="inv-bayar-info">
+          <small>Metode pembayaran</small>
+          <b>${escHtml(p.metode || "Transfer BCA")}</b>
+          <span>${p.metode === "QRIS" ? "QRIS Merchant Hanania Food" : "BCA 1234567890 a.n. Hanania Food"}</span>
+          <span>Ringkasan: ${detail.length} menu, ${totalPorsi} porsi</span>
+        </div>
+        <div class="inv-total-box">
+          <small>Total tagihan</small>
+          <b>${rp(p.total)}</b>
+        </div>
+      </footer>
+    </article>
+  </div>`;
+
+  document.body.appendChild(latar);
+  const tutup = () => {
+    document.removeEventListener("keydown", onEsc);
+    if (gerakDikurangi()) { latar.remove(); return; }
+    latar.classList.add("tutup");
+    setTimeout(() => latar.remove(), 180);
+  };
+  const onEsc = e => { if (e.key === "Escape") tutup(); };
+  document.addEventListener("keydown", onEsc);
+  latar.addEventListener("click", e => { if (e.target === latar) tutup(); });
+  latar.querySelector("#inv-tutup").addEventListener("click", tutup);
+  latar.querySelector("#inv-cetak").addEventListener("click", () => window.print());
+  latar.querySelector("#inv-cetak").focus();
+}
+
+// Modal alasan pembatalan pesanan custom dengan pilihan chip cepat + input teks.
+function mintaBatalPesanan(p, role = "pelanggan") {
+  const opsiAlasan = role === "admin"
+    ? ["Stok bahan tidak mencukupi", "Jadwal produksi penuh", "Permintaan konfirmasi pelanggan", "Bukti pembayaran tidak valid"]
+    : ["Jadwal acara berubah", "Ingin ubah jumlah atau menu", "Salah pilih metode pembayaran", "Acara dibatalkan"];
+
+  return new Promise(selesai => {
+    const latar = document.createElement("div");
+    latar.className = "popup-latar";
+    latar.innerHTML = `<div class="popup popup-batal" role="dialog" aria-modal="true" aria-labelledby="bt-judul">
+      <div class="ak-header">
+        <div>
+          <h2 id="bt-judul">Batalkan pesanan ${escHtml((p && p.noInvoice) || "")}</h2>
+          <p class="sub">Pilih alasan cepat atau tulis alasan pembatalan di bawah ini.</p>
+        </div>
+        <button type="button" class="out ikon-saja popup-tutup" id="bt-silang" aria-label="Tutup dialog">${ikon("tutup", 18)}</button>
+      </div>
+      <div class="batal-chips" role="group" aria-label="Pilihan alasan cepat">
+        ${opsiAlasan.map(a => `<button type="button" class="batal-chip" data-alasan="${escHtml(a)}">${escHtml(a)}</button>`).join("")}
+      </div>
+      <label class="bt-label">Alasan pembatalan
+        <textarea id="bt-isi" rows="3" maxlength="180" placeholder="Tulis alasan pembatalan minimal 3 karakter..."></textarea>
+      </label>
+      <p class="galat" id="bt-galat" hidden></p>
+      <div class="row">
+        <button type="button" class="bahaya" id="bt-ya">Ya, batalkan pesanan</button>
+        <button type="button" class="out" id="bt-tidak">Kembali</button>
+      </div>
+    </div>`;
+
+    document.body.appendChild(latar);
+    const input = latar.querySelector("#bt-isi");
+    const galat = latar.querySelector("#bt-galat");
+    const tutup = hasil => {
+      document.removeEventListener("keydown", onEsc);
+      if (gerakDikurangi()) { latar.remove(); selesai(hasil); return; }
+      latar.classList.add("tutup");
+      setTimeout(() => { latar.remove(); selesai(hasil); }, 180);
+    };
+    const onEsc = e => { if (e.key === "Escape") tutup(null); };
+    document.addEventListener("keydown", onEsc);
+    latar.addEventListener("click", e => { if (e.target === latar) tutup(null); });
+    latar.querySelector("#bt-silang").addEventListener("click", () => tutup(null));
+    latar.querySelector("#bt-tidak").addEventListener("click", () => tutup(null));
+
+    latar.querySelectorAll(".batal-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        latar.querySelectorAll(".batal-chip").forEach(x => x.classList.remove("on"));
+        chip.classList.add("on");
+        input.value = chip.dataset.alasan;
+        galat.hidden = true;
+      });
+    });
+
+    latar.querySelector("#bt-ya").addEventListener("click", () => {
+      const nilai = bersihkan(input.value);
+      if (!teksValid(nilai, 3)) {
+        galat.textContent = "Alasan pembatalan minimal 3 karakter.";
+        galat.hidden = false;
+        input.focus();
+        return;
+      }
+      tutup(nilai);
+    });
+    input.focus();
+  });
 }
 
 function tampilStatistik() {

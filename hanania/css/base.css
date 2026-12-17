@@ -1265,3 +1265,365 @@ button.tab-btn[aria-selected="true"]:hover {
 .tab-panel .row {
   margin-top: 4px
 }
+
+/* ---------- Pesanan Saya: Filter, Empty State, Info Bayar, & Modal Invoice / Batal ---------- */
+.pesanan-kepala {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 14px
+}
+
+.pesanan-kepala .sub {
+  margin-bottom: 0
+}
+
+.chip-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px
+}
+
+.kosong-pesanan {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 44px 20px
+}
+
+.kosong-pesanan img {
+  width: 108px;
+  height: auto;
+  display: block
+}
+
+.kosong-pesanan h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--teks-gelap)
+}
+
+.kosong-pesanan p {
+  margin: 0;
+  max-width: 42ch
+}
+
+.kp-info-bayar,
+.kp-info-konfirmasi {
+  padding: 10px 13px;
+  border-radius: 12px;
+  background: #fffbeb;
+  border: 1px solid #f5d87e;
+  color: #6b5300;
+  font-size: .88rem;
+  line-height: 1.45
+}
+
+.kp-info-konfirmasi {
+  background: var(--hijau-muda);
+  border-color: #b7d39c;
+  color: var(--tinta-2);
+  font-weight: 600
+}
+
+.kp-info-tolak {
+  padding: 10px 13px;
+  border-radius: 12px;
+  background: #fef2f2;
+  border: 1px solid #f5c2c0;
+  color: var(--merah);
+  font-size: .86rem;
+  line-height: 1.45
+}
+
+.popup.popup-batal {
+  max-width: 470px
+}
+
+.popup-batal .ak-header {
+  margin-bottom: 12px
+}
+
+.popup-batal .sub {
+  margin: 4px 0 0;
+  font-size: .88rem
+}
+
+.batal-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px
+}
+
+button.batal-chip {
+  min-height: 34px;
+  padding: 5px 12px;
+  border-radius: 99px;
+  background: var(--latar);
+  border: 1px solid var(--garis);
+  color: var(--teks);
+  font-size: .8rem;
+  font-weight: 600;
+  box-shadow: none
+}
+
+button.batal-chip:hover {
+  background: var(--jingga-muda);
+  border-color: var(--kunyit);
+  transform: none
+}
+
+button.batal-chip.on {
+  background: var(--tinta);
+  border-color: var(--tinta);
+  color: #fff
+}
+
+.bt-label {
+  display: grid;
+  gap: 6px;
+  font-size: .88rem;
+  font-weight: 700
+}
+
+.popup-batal .row {
+  margin-top: 14px
+}
+
+/* Modal Invoice & Lembar Cetak */
+.popup.popup-invoice {
+  max-width: 720px;
+  padding: 0;
+  overflow: hidden
+}
+
+.inv-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  background: var(--latar);
+  border-bottom: 1px solid var(--garis)
+}
+
+.inv-toolbar-aksi {
+  display: flex;
+  align-items: center;
+  gap: 8px
+}
+
+.invoice-lembar {
+  padding: 24px 26px;
+  background: #fff;
+  display: grid;
+  gap: 18px;
+  max-height: calc(100svh - 115px);
+  overflow-y: auto
+}
+
+.inv-kop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--garis);
+  background: transparent;
+  position: static;
+  height: auto;
+  backdrop-filter: none;
+  box-shadow: none !important
+}
+
+.inv-logo {
+  height: 48px;
+  width: auto;
+  display: block;
+  margin-bottom: 8px
+}
+
+.inv-kontak {
+  margin: 0;
+  font-size: .8rem;
+  line-height: 1.5;
+  color: var(--abu);
+  max-width: 38ch
+}
+
+.inv-kode-blok {
+  text-align: right;
+  display: grid;
+  justify-items: end;
+  gap: 4px
+}
+
+.inv-kode-blok small {
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  color: var(--abu)
+}
+
+.inv-kode-blok h2 {
+  margin: 0;
+  font-size: 1.4rem;
+  color: var(--tinta-2);
+  font-variant-numeric: tabular-nums
+}
+
+.inv-kode-blok > span {
+  font-size: .8rem;
+  color: var(--abu)
+}
+
+.inv-stempel {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 3px 10px;
+  border-radius: 6px;
+  border: 1.5px solid var(--kunyit);
+  color: #a24200;
+  background: #fff8e6;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .04em
+}
+
+.inv-stempel.lunas {
+  border-color: var(--tinta);
+  color: var(--tinta-2);
+  background: var(--hijau-muda)
+}
+
+.inv-stempel.batal {
+  border-color: var(--merah);
+  color: var(--merah);
+  background: #fef2f2
+}
+
+.inv-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px
+}
+
+.inv-meta-kotak {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fcfaf0;
+  border: 1px solid var(--garis);
+  display: grid;
+  gap: 3px
+}
+
+.inv-meta-kotak small {
+  font-size: .72rem;
+  font-weight: 700;
+  color: var(--abu)
+}
+
+.inv-meta-kotak b {
+  font-size: .95rem;
+  color: var(--teks-gelap)
+}
+
+.inv-meta-kotak span {
+  font-size: .82rem;
+  color: var(--abu);
+  line-height: 1.4
+}
+
+.inv-catatan {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--latar);
+  border: 1px solid var(--garis);
+  font-size: .86rem;
+  color: var(--teks)
+}
+
+.inv-tabel-wrap {
+  overflow-x: auto
+}
+
+.inv-tabel th {
+  font-size: .8rem;
+  padding: 10px 12px
+}
+
+.inv-tabel td {
+  font-size: .88rem;
+  padding: 10px 12px
+}
+
+.inv-tabel .rata-kanan {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap
+}
+
+.inv-bawah {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  padding: 16px 0 0;
+  border-top: 2px solid var(--garis);
+  background: transparent;
+  color: var(--teks)
+}
+
+.inv-bayar-info {
+  display: grid;
+  gap: 2px
+}
+
+.inv-bayar-info small {
+  font-size: .72rem;
+  font-weight: 700;
+  color: var(--abu)
+}
+
+.inv-bayar-info b {
+  display: block;
+  margin: 0;
+  font-size: .95rem;
+  color: var(--teks-gelap)
+}
+
+.inv-bayar-info span {
+  font-size: .8rem;
+  color: var(--abu)
+}
+
+.inv-total-box {
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: var(--latar);
+  border: 1.5px solid var(--garis);
+  text-align: right
+}
+
+.inv-total-box small {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: .74rem;
+  font-weight: 700;
+  color: var(--abu)
+}
+
+.inv-total-box b {
+  display: block;
+  margin: 0;
+  font-size: 1.38rem;
+  color: var(--tinta);
+  font-variant-numeric: tabular-nums
+}

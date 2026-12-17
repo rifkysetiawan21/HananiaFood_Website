@@ -306,7 +306,11 @@ const API = {
       if (filter.status) hasil = hasil.filter(p => p.status === filter.status);
       if (filter.q) {
         const kata = String(filter.q).toLowerCase().trim();
-        hasil = hasil.filter(p => p.noInvoice.toLowerCase().includes(kata) || p.namaPelanggan.toLowerCase().includes(kata));
+        hasil = hasil.filter(p =>
+          p.noInvoice.toLowerCase().includes(kata) ||
+          p.namaPelanggan.toLowerCase().includes(kata) ||
+          (Array.isArray(p.detail) && p.detail.some(d => String(d.nama || "").toLowerCase().includes(kata)))
+        );
       }
       return okRes(hasil.reverse());
     },
@@ -317,8 +321,63 @@ const API = {
       if (!u || u.role !== "pelanggan") return errRes("Hanya pelanggan yang dapat checkout", 403);
       const items = (db.keranjang[u.username] || []).filter(i => cariMenu(i.id));
       if (!items.length) return errRes("Keranjang kosong", 422);
-      if (items.some(i => !menuTersedia(cariMenu(i.id)))) return errRes("Ada menu yang tidak tersedia", 422);
-      const detail = items.map(i => ({ menuId: i.id, nama: cariMenu(i.id).nama, jumlah: i.jumlah, harga: hargaMenu(cariMenu(i.id)) }));
+
+      for (const i of items) {
+        const m = cariMenu(i.id);
+        if (!menuTersedia(m)) return errRes(`${m.nama} sedang tidak tersedia`, 422);
+        if (m.kategori === "Paket") {
+          const minPorsi = Number(m.minimalPorsi) || 1;
+          if (i.jumlah < minPorsi) {
+            return errRes(`${m.nama} minimal pemesanan ${minPorsi} porsi`, 422);
+          }
+        } else if (typeof m.stok === "number" && i.jumlah > m.stok) {
+          return errRes(`Stok ${m.nama} tersisa ${m.stok} ${m.satuan || satuanBawaan(m.kategori)}`, 422);
+        }
+      }
+
+      const serah = payload && payload.serah === "Ambil" ? "Ambil" : "Antar";
+      const tglButuh = bersihkan(payload && payload.tglButuh);
+      const jamButuh = bersihkan(payload && payload.jamButuh);
+      const noTelp = bersihkan(payload && payload.noTelp);
+      const alamat = serah === "Antar" ? bersihkan(payload && payload.alamat) : "";
+      const catatanPesanan = bersihkan(payload && payload.catatanPesanan);
+      const metode = bersihkan((payload && payload.metode) || "Transfer BCA");
+
+      if (!tglButuh || tglButuh < tglMinimal()) {
+        return errRes("Tanggal minimal H-" + LAYANAN.hariMinimal + " (" + fmtTanggal(tglMinimal()) + ")", 422);
+      }
+      if (LAYANAN.hariLibur.includes(new Date(tglButuh + "T00:00").getDay())) {
+        return errRes("Hari Minggu libur. Pilih tanggal Senin sampai Sabtu.", 422);
+      }
+      if (!jamButuh || jamButuh < LAYANAN.jamBuka || jamButuh > LAYANAN.jamTutup) {
+        return errRes("Jam dibutuhkan harus antara " + LAYANAN.jamBuka + " dan " + LAYANAN.jamTutup + " WIB", 422);
+      }
+      if (!teksValid(noTelp, 8) || !/^[0-9+\-\s()]{8,20}$/.test(noTelp)) {
+        return errRes("Nomor WhatsApp/telepon penerima tidak valid", 422);
+      }
+      if (serah === "Antar" && !teksValid(alamat, 5)) {
+        return errRes("Alamat pengiriman minimal 5 karakter", 422);
+      }
+
+      // Hanya isi profil jika sebelumnya kosong; pengeditan khusus pesanan tidak menimpa profil tersimpan.
+      if (!u.noTelp) u.noTelp = noTelp;
+      if (serah === "Antar" && !u.alamat) u.alamat = alamat;
+
+      const detail = items.map(i => {
+        const m = cariMenu(i.id);
+        const satuan = m.kategori === "Paket" ? "porsi" : (m.satuan || satuanBawaan(m.kategori));
+        if (m.kategori !== "Paket" && typeof m.stok === "number") {
+          m.stok = Math.max(0, m.stok - i.jumlah);
+        }
+        return {
+          menuId: m.id,
+          nama: m.nama,
+          kategori: m.kategori,
+          satuan,
+          jumlah: i.jumlah,
+          harga: hargaMenu(m)
+        };
+      });
       const total = detail.reduce((t, d) => t + d.harga * d.jumlah, 0);
       const id = db.nextPesanan++;
       const baru = {
@@ -326,14 +385,18 @@ const API = {
         noInvoice: "INV-" + String(id).padStart(4, "0"),
         pelanggan: u.username,
         namaPelanggan: u.nama,
+        noTelp,
         detail,
-        alamat: payload.serah === "Antar" ? bersihkan(payload.alamat) : "",
-        serah: payload.serah || "Antar",
-        tglButuh: payload.tglButuh,
-        jamButuh: payload.jamButuh,
+        alamat,
+        serah,
+        tglButuh,
+        jamButuh,
         tanggal: new Date().toISOString(),
         total,
-        metode: payload.metode || "Transfer Bank",
+        metode,
+        catatanPesanan,
+        stokDikurangi: true,
+        stokDikembalikan: false,
         status: "Menunggu Pembayaran",
         bukti: "",
         catatan: "",
@@ -346,19 +409,64 @@ const API = {
       return okRes(baru, "Pesanan dibuat", 201);
     },
 
-    async batalkan(id, alasan) {
+    async batal(id, alasan) {
       if (!API_CONFIG.USE_MOCK) return request("POST", `/pesanan/${id}/batal`, { alasan });
       const u = userAktif();
       const p = cariPesanan(Number(id));
       if (!u || !p) return errRes("Pesanan tidak ditemukan", 404);
       if (u.role === "pelanggan" && p.pelanggan !== u.username) return errRes("Akses ditolak", 403);
-      if (!["Menunggu Pembayaran", "Menunggu Verifikasi"].includes(p.status) && u.role !== "admin") {
+      if (p.status === "Dibatalkan" || p.status === "Selesai") {
+        return errRes("Pesanan sudah berstatus " + p.status, 409);
+      }
+      if (u.role === "pelanggan" && !["Menunggu Pembayaran", "Menunggu Verifikasi"].includes(p.status)) {
         return errRes("Pesanan yang sudah diproses tidak bisa dibatalkan pelanggan", 409);
       }
+      if (u.role !== "admin" && u.role !== "pelanggan") return errRes("Akses ditolak", 403);
+
+      const alasanBersih = bersihkan(alasan);
+      if (!teksValid(alasanBersih, 3)) return errRes("Alasan pembatalan minimal 3 karakter", 422);
+
+      if (p.stokDikurangi !== false && !p.stokDikembalikan && Array.isArray(p.detail)) {
+        p.detail.forEach(d => {
+          const m = d.menuId ? cariMenu(Number(d.menuId)) : db.menu.find(x => x.nama === d.nama);
+          if (m && m.kategori !== "Paket" && typeof m.stok === "number") {
+            m.stok += Number(d.jumlah) || 0;
+          }
+        });
+        p.stokDikembalikan = true;
+      }
+
       p.status = "Dibatalkan";
-      p.catatanBatal = bersihkan(alasan) || "Dibatalkan";
+      p.catatanBatal = alasanBersih;
+      p.tglBatal = new Date().toISOString();
+      p.dibatalkanOleh = u.role;
       simpan();
       return okRes(p, "Pesanan dibatalkan");
+    },
+
+    async batalkan(id, alasan) {
+      return API.pesanan.batal(id, alasan);
+    },
+
+    async selesai(id) {
+      if (!API_CONFIG.USE_MOCK) return request("POST", `/pesanan/${id}/selesai`);
+      const u = userAktif();
+      const p = cariPesanan(Number(id));
+      if (!u || !p) return errRes("Pesanan tidak ditemukan", 404);
+      if (u.role === "pelanggan") {
+        if (p.pelanggan !== u.username) return errRes("Akses ditolak", 403);
+        if (p.status !== "Terkirim") return errRes("Pesanan hanya bisa dikonfirmasi saat sudah berstatus Terkirim", 409);
+      } else if (u.role === "admin") {
+        if (!["Terkirim", "Siap Diambil"].includes(p.status)) {
+          return errRes("Pesanan hanya bisa diselesaikan dari status Terkirim atau Siap Diambil", 409);
+        }
+      } else {
+        return errRes("Akses ditolak", 403);
+      }
+      tandaiSelesai(p);
+      p.dikonfirmasiOleh = u.role;
+      simpan();
+      return okRes(p, "Pesanan selesai");
     }
   },
 
@@ -460,6 +568,112 @@ const API = {
       u.password = passwordBaru;
       simpan();
       return okRes(null, "Kata sandi pelanggan direset");
+    }
+  },
+
+  dashboard: {
+    async ringkasan(opsi = {}) {
+      const hari = [7, 14, 30].includes(Number(opsi.hari)) ? Number(opsi.hari) : 7;
+      if (!API_CONFIG.USE_MOCK) return request("GET", "/admin/dashboard" + qs({ hari }));
+      const u = userAktif();
+      if (!u || u.role !== "admin") return errRes("Hanya admin yang bisa mengakses ringkasan", 403);
+
+      const statusTerverifikasi = ["Diterima", "Diproses", "Siap Dikirim", "Siap Diambil", "Dikirim", "Terkirim", "Selesai"];
+      const statusTindakan = ["Menunggu Verifikasi", "Diterima", "Diproses", "Siap Dikirim", "Siap Diambil", "Terkirim"];
+      const pesananTerverifikasi = db.pesanan.filter(p => statusTerverifikasi.includes(p.status));
+      const pesananSelesai = db.pesanan.filter(p => p.status === "Selesai");
+      const semuaPelanggan = db.users.filter(x => x.role === "pelanggan");
+      const pelangganAktif = semuaPelanggan.filter(x => x.aktif !== false).length;
+      const antreanMap = hitungAntrean();
+
+      // Tren pendapatan harian selama rentang hari terakhir (dari pesanan yang sudah terverifikasi bayar).
+      const petaTanggal = {};
+      const daftarHari = [];
+      const sekarang = new Date();
+      for (let i = hari - 1; i >= 0; i--) {
+        const d = new Date(sekarang.getFullYear(), sekarang.getMonth(), sekarang.getDate() - i);
+        const key = tglLokal(d);
+        const item = {
+          tanggal: key,
+          label: d.toLocaleDateString("id-ID", { day: "numeric", month: "short" }),
+          total: 0,
+          jumlahPesanan: 0
+        };
+        petaTanggal[key] = item;
+        daftarHari.push(item);
+      }
+      pesananTerverifikasi.forEach(p => {
+        const sumberTgl = p.tglSelesai || p.tanggal;
+        const d = sumberTgl ? new Date(sumberTgl) : null;
+        if (!d || Number.isNaN(d.getTime())) return;
+        const key = tglLokal(d);
+        if (petaTanggal[key]) {
+          petaTanggal[key].total += Number(p.total) || 0;
+          petaTanggal[key].jumlahPesanan += 1;
+        }
+      });
+
+      // Menu terlaris dari pesanan terverifikasi.
+      const hitungMenu = {};
+      let totalPorsiTerjual = 0;
+      pesananTerverifikasi.forEach(p => {
+        (Array.isArray(p.detail) ? p.detail : []).forEach(d => {
+          const qty = Number(d.jumlah) || 0;
+          const m = d.menuId ? cariMenu(Number(d.menuId)) : db.menu.find(x => x.nama === d.nama);
+          const satuan = d.satuan || (m ? (m.kategori === "Paket" ? "porsi" : (m.satuan || satuanBawaan(m.kategori))) : "porsi");
+          hitungMenu[d.nama] = hitungMenu[d.nama] || { nama: d.nama, satuan, terjual: 0, pendapatan: 0 };
+          hitungMenu[d.nama].terjual += qty;
+          hitungMenu[d.nama].pendapatan += qty * (Number(d.harga) || 0);
+          totalPorsiTerjual += qty;
+        });
+      });
+      const menuTerlaris = Object.values(hitungMenu)
+        .sort((a, b) => b.terjual - a.terjual || b.pendapatan - a.pendapatan)
+        .slice(0, 6)
+        .map(x => Object.assign({}, x, {
+          persen: totalPorsiTerjual ? Math.round((x.terjual / totalPorsiTerjual) * 100) : 0
+        }));
+
+      // Proporsi status seluruh pesanan dalam 5 kelompok utama.
+      const totalSemua = db.pesanan.length;
+      const grupStatus = [
+        { kunci: "tunggu", label: "Menunggu Bayar / Verifikasi", warna: "#e0b72e", daftar: ["Menunggu Pembayaran", "Menunggu Verifikasi"] },
+        { kunci: "olah", label: "Diproses Dapur", warna: "#e07a1f", daftar: ["Diterima", "Diproses"] },
+        { kunci: "jalan", label: "Siap & Pengiriman", warna: "#3f7fa6", daftar: ["Siap Dikirim", "Siap Diambil", "Dikirim", "Terkirim"] },
+        { kunci: "selesai", label: "Selesai", warna: "#486C2F", daftar: ["Selesai"] },
+        { kunci: "batal", label: "Dibatalkan", warna: "#b42318", daftar: ["Dibatalkan"] }
+      ];
+      const distribusiStatus = grupStatus.map(g => {
+        const jumlah = db.pesanan.filter(p => g.daftar.includes(p.status)).length;
+        return {
+          kunci: g.kunci,
+          label: g.label,
+          warna: g.warna,
+          jumlah,
+          persen: totalSemua ? Math.round((jumlah / totalSemua) * 100) : 0
+        };
+      });
+
+      return okRes({
+        kpi: {
+          totalPesanan: totalSemua,
+          menungguTindakan: db.pesanan.filter(p => statusTindakan.includes(p.status)).length,
+          pendapatanTerverifikasi: pesananTerverifikasi.reduce((t, p) => t + (Number(p.total) || 0), 0),
+          pendapatanSelesai: pesananSelesai.reduce((t, p) => t + (Number(p.total) || 0), 0),
+          pelangganAktif,
+          pelangganMenunggu: semuaPelanggan.length - pelangganAktif
+        },
+        antrean: {
+          verifikasiBayar: antreanMap["admin-bayar.html"] || 0,
+          produksi: antreanMap["admin-produksi.html"] || 0,
+          pengiriman: antreanMap["admin-kirim.html"] || 0,
+          aktivasiPelanggan: antreanMap["admin-pelanggan.html"] || 0
+        },
+        trenPendapatan: daftarHari,
+        menuTerlaris,
+        distribusiStatus,
+        pesananTerbaru: db.pesanan.slice().reverse().slice(0, 6)
+      });
     }
   },
 
