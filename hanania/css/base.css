@@ -1627,3 +1627,118 @@ button.batal-chip.on {
   color: var(--tinta);
   font-variant-numeric: tabular-nums
 }
+
+/* ---------- Utilitas Salin, Chip Tolak, & Lightbox Bukti ---------- */
+button.salin-btn,
+button.salin-btn-full {
+  background: #fff;
+  color: var(--tinta);
+  border: 1.5px solid var(--garis);
+  box-shadow: none
+}
+
+button.salin-btn-full {
+  width: 100%
+}
+
+button.salin-btn:hover,
+button.salin-btn-full:hover {
+  background: var(--hijau-muda);
+  border-color: var(--tinta);
+  color: var(--tinta-2);
+  transform: none
+}
+
+button.tolak-chip {
+  min-height: 34px;
+  padding: 5px 12px;
+  border-radius: 99px;
+  background: var(--latar);
+  border: 1px solid var(--garis);
+  color: var(--teks);
+  font-size: .8rem;
+  font-weight: 600;
+  box-shadow: none
+}
+
+button.tolak-chip:hover {
+  background: #fbeceb;
+  border-color: var(--merah);
+  transform: none
+}
+
+button.tolak-chip.on {
+  background: var(--merah);
+  border-color: var(--merah);
+  color: #fff
+}
+
+.popup.popup-lightbox {
+  max-width: 680px;
+  padding: 18px 20px;
+  display: grid;
+  gap: 14px
+}
+
+.lightbox-bar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px
+}
+
+.lightbox-bar h2 {
+  margin: 0;
+  font-size: 1.15rem
+}
+
+.lightbox-bar .sub {
+  margin: 3px 0 0;
+  font-size: .84rem
+}
+
+.lightbox-aksi {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none
+}
+
+.lightbox-img-wrap {
+  max-height: 68svh;
+  overflow: auto;
+  border-radius: 14px;
+  background: #f5f2e4;
+  border: 1px solid var(--garis);
+  display: grid;
+  place-items: center;
+  padding: 10px
+}
+
+.lightbox-img-wrap img {
+  max-width: 100%;
+  max-height: 62svh;
+  border-radius: 10px;
+  object-fit: contain;
+  transition: transform .22s ease;
+  transform-origin: top center
+}
+
+.lightbox-img-wrap img.zoom {
+  transform: scale(1.6);
+  margin-bottom: 180px
+}
+
+.lightbox-kosong {
+  padding: 36px 20px;
+  text-align: center;
+  display: grid;
+  gap: 6px;
+  color: var(--abu)
+}
+
+.lightbox-file {
+  margin: 0;
+  font-size: .82rem;
+  color: var(--abu)
+}

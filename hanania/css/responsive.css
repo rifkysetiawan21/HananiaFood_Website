@@ -37,6 +37,16 @@
 }
 
 @media(max-width:960px) {
+  .notif-wrap {
+    margin-left: auto
+  }
+  .notif-panel {
+    position: fixed;
+    top: calc(var(--tinggi-header) + 8px);
+    left: 12px;
+    right: 12px;
+    width: auto
+  }
   .menu-btn {
     display: inline-flex
   }
@@ -341,8 +351,20 @@
   .inv-meta-grid {
     grid-template-columns: 1fr
   }
-  .checkout-form-box {
+  .checkout-form-box,
+  .bayar-card {
     padding: 16px
+  }
+  .qris-kartu,
+  .dropzone-pratinjau {
+    grid-template-columns: 1fr
+  }
+  .qris-svg-box {
+    margin-inline: auto
+  }
+  .dropzone-pratinjau img {
+    width: 100%;
+    height: 180px
   }
   .inv-kop,
   .inv-bawah {
@@ -402,6 +424,7 @@
   .bar,
   button,
   .no-print,
+  .notif-wrap,
   #toast,
   .skip {
     display: none !important

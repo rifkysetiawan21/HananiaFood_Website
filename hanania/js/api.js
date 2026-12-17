@@ -405,6 +405,13 @@ const API = {
       };
       db.pesanan.push(baru);
       db.keranjang[u.username] = [];
+      tambahNotifikasi({
+        tujuan: "role:admin",
+        judul: "Pesanan baru masuk",
+        pesan: `${baru.noInvoice} dari ${u.nama} senilai ${rp(total)}.`,
+        tautan: "admin-pesanan.html",
+        kategori: "pesanan"
+      });
       simpan();
       return okRes(baru, "Pesanan dibuat", 201);
     },
@@ -440,6 +447,23 @@ const API = {
       p.catatanBatal = alasanBersih;
       p.tglBatal = new Date().toISOString();
       p.dibatalkanOleh = u.role;
+      if (u.role === "pelanggan") {
+        tambahNotifikasi({
+          tujuan: "role:admin",
+          judul: "Pesanan dibatalkan pelanggan",
+          pesan: `${p.noInvoice} dibatalkan oleh ${p.namaPelanggan}: ${alasanBersih}.`,
+          tautan: "admin-pesanan.html",
+          kategori: "peringatan"
+        });
+      } else {
+        tambahNotifikasi({
+          tujuan: p.pelanggan,
+          judul: "Pesanan dibatalkan admin",
+          pesan: `${p.noInvoice} dibatalkan. Alasan: ${alasanBersih}.`,
+          tautan: "pesanan.html",
+          kategori: "peringatan"
+        });
+      }
       simpan();
       return okRes(p, "Pesanan dibatalkan");
     },
@@ -465,35 +489,122 @@ const API = {
       }
       tandaiSelesai(p);
       p.dikonfirmasiOleh = u.role;
+      if (u.role === "pelanggan") {
+        tambahNotifikasi({
+          tujuan: "role:admin",
+          judul: "Pesanan dikonfirmasi diterima",
+          pesan: `${p.noInvoice} sudah dikonfirmasi diterima oleh ${p.namaPelanggan}.`,
+          tautan: "admin-pesanan.html",
+          kategori: "sukses"
+        });
+      } else {
+        tambahNotifikasi({
+          tujuan: p.pelanggan,
+          judul: "Pesanan selesai",
+          pesan: `${p.noInvoice} telah ditandai selesai. Terima kasih sudah memesan di Hanania Food.`,
+          tautan: "pesanan.html",
+          kategori: "sukses"
+        });
+      }
       simpan();
       return okRes(p, "Pesanan selesai");
     }
   },
 
   pembayaran: {
-    async unggahBukti(pesananId, formData) {
-      if (!API_CONFIG.USE_MOCK) return request("POST", `/pesanan/${pesananId}/pembayaran/bukti`, formData);
+    async ubahMetode(pesananId, metode) {
+      if (!API_CONFIG.USE_MOCK) return request("PATCH", `/pesanan/${pesananId}/pembayaran/metode`, { metode });
+      const u = userAktif();
+      const p = cariPesanan(Number(pesananId));
+      if (!u || !p) return errRes("Pesanan tidak ditemukan", 404);
+      if (u.role === "pelanggan" && p.pelanggan !== u.username) return errRes("Akses ditolak", 403);
+      if (p.status !== "Menunggu Pembayaran") return errRes("Metode pembayaran hanya dapat diubah sebelum verifikasi", 409);
+      const metodeBersih = bersihkan(metode);
+      if (!["Transfer BCA", "Transfer Bank", "QRIS"].includes(metodeBersih)) {
+        return errRes("Metode pembayaran tidak dikenali", 422);
+      }
+      p.metode = metodeBersih;
+      simpan();
+      return okRes(p, "Metode pembayaran diperbarui");
+    },
+
+    async unggahBukti(pesananId, payload) {
+      if (!API_CONFIG.USE_MOCK) return request("POST", `/pesanan/${pesananId}/pembayaran/bukti`, payload);
+      const u = userAktif();
       const p = cariPesanan(Number(pesananId));
       if (!p) return errRes("Pesanan tidak ditemukan", 404);
-      const namaFile = formData && formData.get ? (formData.get("bukti")?.name || formData.get("namaFile")) : formData.namaFile;
+      if (u && u.role === "pelanggan" && p.pelanggan !== u.username) return errRes("Akses ditolak", 403);
+      if (p.status !== "Menunggu Pembayaran") {
+        return errRes("Unggah bukti hanya tersedia untuk pesanan berstatus Menunggu Pembayaran", 409);
+      }
+      const isForm = typeof FormData !== "undefined" && payload instanceof FormData;
+      const fileObj = isForm ? payload.get("bukti") : null;
+      const namaFile = bersihkan(isForm ? ((fileObj && fileObj.name) || payload.get("namaFile")) : (payload && payload.namaFile));
+      const dataUrlRaw = String(isForm ? (payload.get("dataUrl") || "") : ((payload && payload.dataUrl) || ""));
+      const namaPengirim = bersihkan(isForm ? (payload.get("namaPengirim") || "") : ((payload && payload.namaPengirim) || ""));
+      const catatanBayar = bersihkan(isForm ? (payload.get("catatanPengirim") || "") : ((payload && payload.catatanPengirim) || ""));
+      const metodeBaru = bersihkan(isForm ? (payload.get("metode") || "") : ((payload && payload.metode) || ""));
+
       if (!namaFile) return errRes("File bukti wajib diunggah", 422);
-      p.bukti = String(namaFile);
+      if (metodeBaru && ["Transfer BCA", "Transfer Bank", "QRIS"].includes(metodeBaru)) p.metode = metodeBaru;
+      p.bukti = namaFile;
+      if (dataUrlRaw && dataUrlRaw.startsWith("data:image/")) p.buktiData = dataUrlRaw;
+      p.namaPengirim = namaPengirim;
+      p.catatanBayar = catatanBayar;
+      p.tglUnggahBukti = new Date().toISOString();
       p.catatan = "";
+      p.alasanTolakBayar = "";
       p.status = "Menunggu Verifikasi";
+
+      tambahNotifikasi({
+        tujuan: "role:admin",
+        judul: "Bukti pembayaran masuk",
+        pesan: `${p.noInvoice} (${p.namaPelanggan}) mengunggah bukti ${p.metode || "pembayaran"} sebesar ${rp(p.total)}.`,
+        tautan: "admin-bayar.html",
+        kategori: "bayar"
+      });
       simpan();
       return okRes(p, "Bukti pembayaran dikirim");
     },
 
     async verifikasi(pesananId, diterima, catatan = "") {
       if (!API_CONFIG.USE_MOCK) return request("POST", `/admin/pesanan/${pesananId}/pembayaran/verifikasi`, { diterima, catatan });
+      const u = userAktif();
+      if (u && u.role !== "admin") return errRes("Hanya admin yang bisa memverifikasi pembayaran", 403);
       const p = cariPesanan(Number(pesananId));
       if (!p) return errRes("Pesanan tidak ditemukan", 404);
+      if (p.status !== "Menunggu Verifikasi") {
+        return errRes("Pesanan tidak dalam status Menunggu Verifikasi", 409);
+      }
+
       if (diterima) {
         p.status = "Diterima";
         p.catatan = "";
+        p.alasanTolakBayar = "";
+        p.tglVerifikasiBayar = new Date().toISOString();
+        tambahNotifikasi({
+          tujuan: p.pelanggan,
+          judul: "Pembayaran diverifikasi",
+          pesan: `Pembayaran ${p.noInvoice} sebesar ${rp(p.total)} diterima dan segera diproses dapur.`,
+          tautan: "pesanan.html",
+          kategori: "sukses"
+        });
       } else {
+        const alasan = bersihkan(catatan);
+        if (!teksValid(alasan, 3)) return errRes("Alasan penolakan minimal 3 karakter", 422);
         p.status = "Menunggu Pembayaran";
-        p.catatan = bersihkan(catatan) || "tidak sesuai";
+        p.catatan = alasan;
+        p.alasanTolakBayar = alasan;
+        p.tglTolakBayar = new Date().toISOString();
+        p.riwayatTolakBayar = Array.isArray(p.riwayatTolakBayar) ? p.riwayatTolakBayar : [];
+        p.riwayatTolakBayar.push({ alasan, tanggal: p.tglTolakBayar });
+        tambahNotifikasi({
+          tujuan: p.pelanggan,
+          judul: "Pembayaran perlu diperbaiki",
+          pesan: `Bukti ${p.noInvoice} ditolak: ${alasan}. Silakan unggah ulang bukti yang sesuai.`,
+          tautan: "bayar.html?id=" + p.id,
+          kategori: "peringatan"
+        });
       }
       simpan();
       return okRes(p, diterima ? "Pembayaran diterima" : "Pembayaran ditolak");
@@ -697,13 +808,32 @@ const API = {
       if (!API_CONFIG.USE_MOCK) return request("GET", "/notifikasi");
       const u = userAktif();
       if (!u) return errRes("Belum masuk", 401);
-      return okRes(db.notifikasi.filter(n => n.tujuan === u.username || n.tujuan === "semua").slice().reverse());
+      return okRes(daftarNotifikasiUser(u));
     },
 
-    async tandaiDibaca(id) {
+    async tambah(payload) {
+      if (!API_CONFIG.USE_MOCK) return request("POST", "/notifikasi", payload);
+      const item = tambahNotifikasi(payload || {});
+      if (!item) return errRes("Pesan notifikasi wajib diisi", 422);
+      return okRes(item, "Notifikasi ditambahkan", 201);
+    },
+
+    async baca(id) {
       if (!API_CONFIG.USE_MOCK) return request("PATCH", `/notifikasi/${id}/baca`);
       tandaiNotifikasiDibaca(Number(id));
       return okRes(null, "Ditandai dibaca");
+    },
+
+    async bacaSemua() {
+      if (!API_CONFIG.USE_MOCK) return request("PATCH", "/notifikasi/baca-semua");
+      const u = userAktif();
+      if (!u) return errRes("Belum masuk", 401);
+      tandaiSemuaNotifikasiDibaca(u);
+      return okRes(null, "Semua notifikasi ditandai dibaca");
+    },
+
+    async tandaiDibaca(id) {
+      return API.notifikasi.baca(id);
     }
   }
 };
