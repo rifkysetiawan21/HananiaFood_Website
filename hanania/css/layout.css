@@ -1,6 +1,9 @@
 /* Kerangka halaman: header, navbar, tombol menu, footer. Tidak dipakai login dan daftar. */
 
-body.menu-buka {
+html:has(body.menu-buka),
+html:has(body.nav-buka),
+body.menu-buka,
+body.nav-buka {
   overflow: hidden
 }
 
@@ -16,17 +19,30 @@ footer a:hover {
   background-size: 100% 2px
 }
 
-header {
-  background: rgba(255, 253, 246, .92);
-  backdrop-filter: blur(12px);
+/* Gunakan ::before untuk backdrop-filter agar tidak menjebak panel/drawer position:fixed di Safari iOS. */
+body > header {
+  background: transparent;
   border-bottom: 1px solid var(--garis);
   position: sticky;
   top: 0;
-  z-index: 20;
+  z-index: 50;
   height: var(--tinggi-header)
 }
 
-header .wrap {
+body > header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: rgba(255, 253, 246, .92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px)
+}
+
+body > header .wrap {
+  position: relative;
+  z-index: 1;
   width: 100%;
   margin-inline: 0;
   padding-inline: var(--pad);
@@ -34,14 +50,23 @@ header .wrap {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px
+  gap: 10px
+}
+
+header .logo {
+  order: 1
 }
 
 nav {
+  order: 2;
   display: flex;
   gap: 6px;
   align-items: center;
   margin-left: auto
+}
+
+.nav-akun-mobile {
+  display: none
 }
 
 nav a {
@@ -155,14 +180,27 @@ nav a .ikon {
 }
 
 .menu-btn {
+  order: 5;
   display: none;
-  background: var(--putih);
+  width: 42px;
+  min-width: 42px;
+  height: 42px;
+  min-height: 42px;
+  padding: 0;
+  border-radius: 99px;
+  background: var(--latar);
   color: var(--tinta);
-  border: 1.5px solid var(--garis)
+  border: 1.5px solid var(--garis);
+  box-shadow: none;
+  flex: none
 }
 
-.menu-btn:hover {
-  background: var(--latar)
+.menu-btn:hover,
+.menu-btn[aria-expanded="true"] {
+  background: var(--hijau-muda);
+  border-color: var(--tinta);
+  color: var(--tinta-2);
+  transform: none
 }
 
 footer {
@@ -309,14 +347,17 @@ button.akun-btn:active {
 }
 
 .akun-bar {
+  order: 4;
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-left: 0
+  margin-left: 0;
+  flex: none
 }
 
 /* ---------- Lonceng Notifikasi In-App ---------- */
 .notif-wrap {
+  order: 3;
   position: relative;
   flex: none
 }
@@ -364,12 +405,16 @@ button.notif-btn[aria-expanded="true"] {
   position: absolute;
   top: calc(100% + 10px);
   right: 0;
-  width: min(370px, calc(100vw - 24px));
+  left: auto;
+  width: min(360px, calc(100vw - 24px));
+  max-width: min(360px, calc(100vw - 24px));
+  max-height: min(460px, calc(100svh - var(--tinggi-header) - 24px));
   background: #fff;
   border: 1px solid var(--garis);
   border-radius: 18px;
   box-shadow: 0 18px 46px rgba(32, 48, 22, .22);
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   z-index: 60;
   animation: dialogMuncul .18s ease-out
 }

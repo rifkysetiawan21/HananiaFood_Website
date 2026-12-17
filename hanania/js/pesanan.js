@@ -45,7 +45,7 @@
       ? "Yuk pilih nasi box, snack, atau paket catering favorit untuk acaramu."
       : "Coba pilih filter status lain atau buat pesanan baru di katalog menu.";
     return `<div class="kosong kosong-pesanan" data-reveal>
-      <img src="${stiker}" alt="" width="120" height="120">
+      <img src="${stiker}" alt="Ilustrasi pesanan Hanania Food" width="120" height="120">
       <h2>${judul}</h2>
       <p>${teks}</p>
       <a class="btn" href="index.html">Lihat katalog menu</a>

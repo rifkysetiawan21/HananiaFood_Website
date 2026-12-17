@@ -194,7 +194,7 @@
     const p = cariPesanan(idPesanan);
     if (!p || p.pelanggan !== user.username) {
       kotak.innerHTML = `<div class="kosong kosong-pesanan">
-        <img src="img/brand/stiker-nasi-box.png" alt="" width="110" height="110">
+        <img src="img/brand/stiker-nasi-box.png" alt="Ilustrasi nasi box Hanania Food" width="110" height="110">
         <h2>Pesanan tidak ditemukan</h2>
         <p>Pastikan tautan pembayaran sesuai dengan pesanan pada akunmu.</p>
         <a class="btn" href="pesanan.html">Lihat pesanan saya</a>

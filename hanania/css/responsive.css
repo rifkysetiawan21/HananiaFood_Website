@@ -7,28 +7,46 @@
   .alasan article {
     min-height: 0;
     display: grid;
-    grid-template-columns: clamp(84px, 18vw, 130px) minmax(0, 1fr);
+    grid-template-columns: clamp(80px, 20vw, 112px) minmax(0, 1fr);
     grid-template-areas: "ikon judul" "ikon teks";
     align-content: center;
     align-items: center;
-    gap: 8px 20px
+    gap: 8px 18px
   }
   .alasan article h3 {
     grid-area: judul;
-    align-self: end
+    align-self: end;
+    min-width: 0;
+    overflow-wrap: break-word
   }
   .alasan article p {
     grid-area: teks;
-    align-self: start
+    align-self: start;
+    min-width: 0;
+    overflow-wrap: break-word
   }
   .alasan .ikon {
     grid-area: ikon
   }
+  .alasan .ikon-panggung {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    place-items: center;
+    overflow: hidden;
+    flex-shrink: 0
+  }
   .alasan .ikon img {
     width: 100%;
-    height: auto
+    height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    display: block
   }
-  .dua {
+  .dua,
+  .checkout-grid,
+  .bayar-grid {
     grid-template-columns: 1fr
   }
   .dua #checkout {
@@ -37,54 +55,92 @@
 }
 
 @media(max-width:960px) {
+  body:not(.auth) {
+    padding-top: var(--tinggi-header)
+  }
+  body > header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0
+  }
+  .akun-bar {
+    display: none
+  }
   .notif-wrap {
     margin-left: auto
   }
-  .notif-panel {
-    position: fixed;
-    top: calc(var(--tinggi-header) + 8px);
-    left: 12px;
-    right: 12px;
-    width: auto
-  }
   .menu-btn {
-    display: inline-flex
+    display: inline-grid;
+    place-items: center
   }
   header nav {
     display: none
   }
-  body.menu-buka header nav {
+  body.menu-buka header nav,
+  body.nav-buka header nav {
     display: flex;
     position: fixed;
     top: var(--tinggi-header);
     left: 0;
     right: 0;
     bottom: 0;
+    height: auto;
     flex-direction: column;
     align-items: stretch;
     gap: 6px;
     background: #fff;
     padding: 20px var(--pad);
-    overflow: auto;
-    z-index: 4
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    z-index: 45
+  }
+  body.menu-buka header nav .nav-akun-mobile,
+  body.nav-buka header nav .nav-akun-mobile {
+    display: grid;
+    gap: 10px;
+    margin-top: 8px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--garis)
   }
   body.menu-buka header nav a,
-  body.menu-buka header nav button.nav-keluar {
+  body.nav-buka header nav a,
+  body.menu-buka header nav button.nav-keluar,
+  body.nav-buka header nav button.nav-keluar {
     min-height: 56px;
     font-size: 1.15rem;
     padding: 0 16px
   }
-  body.menu-buka header nav button.akun-btn {
+  body.menu-buka header nav button.akun-btn,
+  body.nav-buka header nav button.akun-btn {
     min-height: 60px;
     padding: 8px 16px;
     border-radius: 14px;
     border: 1px solid var(--garis);
     background: var(--latar);
     justify-content: flex-start;
-    margin-top: 6px
+    margin-top: 0
   }
-  body.menu-buka header nav a::after {
+  body.menu-buka header nav a::after,
+  body.nav-buka header nav a::after {
     display: none
+  }
+}
+
+@media(max-width:640px) {
+  .notif-panel {
+    position: fixed;
+    top: calc(var(--tinggi-header) + 8px);
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-width: none;
+    max-height: calc(100svh - var(--tinggi-header) - 24px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    z-index: 60
   }
 }
 
@@ -120,8 +176,24 @@
     height: 40px
   }
   .alasan article {
-    grid-template-columns: 84px minmax(0, 1fr);
-    gap: 6px 14px
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 6px 16px
+  }
+  .co-item {
+    grid-template-columns: 48px minmax(0, 1fr)
+  }
+  .co-thumb {
+    width: 48px;
+    height: 48px
+  }
+  .co-sub {
+    grid-column: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    padding-top: 4px;
+    border-top: 1px dashed var(--garis)
   }
   header .wrap {
     gap: 8px;
@@ -208,9 +280,14 @@
 
 @media(max-width:760px) {
   .langkah li {
-    grid-template-columns: 64px 1fr;
+    grid-template-columns: 56px minmax(0, 1fr);
     gap: 4px 16px;
     padding-block: 18px
+  }
+  .langkah h3,
+  .langkah p {
+    min-width: 0;
+    overflow-wrap: break-word
   }
   .langkah p {
     grid-column: 2
@@ -423,10 +500,17 @@
   .btn:hover {
     transform: none
   }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important
+  }
 }
 
 @media print {
-  header,
+  body:not(.auth) {
+    padding-top: 0 !important
+  }
+  body > header,
   footer,
   .sisi,
   .sisi-latar,

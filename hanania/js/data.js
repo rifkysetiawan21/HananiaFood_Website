@@ -141,6 +141,7 @@ const IKON = {
   cari: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
   foto: '<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>',
   tutup: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  hamburger: '<line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/>',
   selesai: '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/>',
   kalender: '<rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>',
   lokasi: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
@@ -999,6 +1000,19 @@ function bukaModalAkun() {
   latar.querySelector("#ak-nama").focus();
 }
 
+function aturNavMobile(buka) {
+  const aktif = Boolean(buka);
+  document.body.classList.toggle("menu-buka", aktif);
+  document.body.classList.toggle("nav-buka", aktif);
+  const tombol = document.querySelector(".menu-btn");
+  if (tombol) {
+    tombol.setAttribute("aria-expanded", String(aktif));
+    tombol.setAttribute("aria-label", aktif ? "Tutup navigasi" : "Buka navigasi");
+    tombol.innerHTML = ikon(aktif ? "tutup" : "hamburger", 20);
+  }
+  if (aktif) tutupPanelNotif();
+}
+
 function tampilNavbar() {
   const u = userAktif();
   const halaman = halamanSekarang();
@@ -1035,6 +1049,9 @@ function tampilNavbar() {
   let panel = nav;
   let latarSidebar = null;
   const headerWrap = document.querySelector("header .wrap");
+  if (headerWrap) {
+    headerWrap.querySelectorAll(".notif-wrap, .akun-bar").forEach(el => el.remove());
+  }
   if (modeAdmin) {
     // Admin memakai sidebar. Lonceng notifikasi, nama akun, dan tombol Keluar di kanan header (desktop) & dalam laci (HP).
     document.body.classList.add("admin");
@@ -1049,13 +1066,14 @@ function tampilNavbar() {
     const tombol = document.querySelector(".menu-btn");
     if (tombol) tombol.setAttribute("aria-controls", "sisi");
   } else {
-    if (u) html += htmlAkun(u);
+    if (u) html += `<div class="nav-akun-mobile">${htmlAkun(u)}</div>`;
     nav.innerHTML = html;
     if (u && headerWrap) {
-      const btnMenu = headerWrap.querySelector(".menu-btn");
-      const widgetNotif = buatWidgetNotif();
-      if (btnMenu) headerWrap.insertBefore(widgetNotif, btnMenu);
-      else headerWrap.appendChild(widgetNotif);
+      headerWrap.appendChild(buatWidgetNotif());
+      const bar = document.createElement("div");
+      bar.className = "akun-bar";
+      bar.innerHTML = htmlAkun(u);
+      headerWrap.appendChild(bar);
     }
   }
   document.querySelectorAll(".nav-keluar").forEach(b => b.addEventListener("click", keluar));
@@ -1066,25 +1084,18 @@ function tampilNavbar() {
   tampilPopup();
 
   const tombol = document.querySelector(".menu-btn");
-  function atur(buka) {
-    document.body.classList.toggle("menu-buka", buka);
-    if (tombol) {
-      tombol.setAttribute("aria-expanded", String(buka));
-      tombol.textContent = buka ? "Tutup" : "Menu";
-    }
-    if (buka) tutupPanelNotif();
-  }
+  aturNavMobile(false);
   document.querySelectorAll(".akun-btn").forEach(btn => btn.addEventListener("click", () => {
-    if (document.body.classList.contains("menu-buka")) atur(false);
+    if (document.body.classList.contains("menu-buka") || document.body.classList.contains("nav-buka")) aturNavMobile(false);
     tutupPanelNotif();
     bukaModalAkun();
   }));
   if (!tombol) return;
-  tombol.addEventListener("click", () => atur(tombol.getAttribute("aria-expanded") !== "true"));
-  panel.addEventListener("click", e => { if (e.target.closest("a")) atur(false); });
-  if (latarSidebar) latarSidebar.addEventListener("click", () => atur(false));
-  document.addEventListener("keydown", e => { if (e.key === "Escape") atur(false); });
-  window.matchMedia("(min-width: 961px)").addEventListener("change", e => { if (e.matches) atur(false); });
+  tombol.addEventListener("click", () => aturNavMobile(tombol.getAttribute("aria-expanded") !== "true"));
+  panel.addEventListener("click", e => { if (e.target.closest("a")) aturNavMobile(false); });
+  if (latarSidebar) latarSidebar.addEventListener("click", () => aturNavMobile(false));
+  document.addEventListener("keydown", e => { if (e.key === "Escape") aturNavMobile(false); });
+  window.matchMedia("(min-width: 961px)").addEventListener("change", e => { if (e.matches) aturNavMobile(false); });
 }
 
 function buatWidgetNotif() {
@@ -1158,10 +1169,8 @@ function pasangInteraksiNotif() {
   btn.addEventListener("click", async e => {
     e.stopPropagation();
     const akanBuka = panel.hidden;
-    if (document.body.classList.contains("menu-buka")) {
-      document.body.classList.remove("menu-buka");
-      const mBtn = document.querySelector(".menu-btn");
-      if (mBtn) { mBtn.setAttribute("aria-expanded", "false"); mBtn.textContent = "Menu"; }
+    if (document.body.classList.contains("menu-buka") || document.body.classList.contains("nav-buka")) {
+      aturNavMobile(false);
     }
     if (akanBuka) {
       await renderPanelNotif();
@@ -1213,21 +1222,20 @@ function infoEstimasi(p) {
   return `<div class="kp-meta-blok"><span class="kp-meta-ik">${ikon("waktu", 16)}</span><div><small>Estimasi tiba</small><b>${tgl ? escHtml(fmtTanggal(tgl)) : "Jadwal aktif"}</b><span class="kp-meta-sub">Pukul ${escHtml(p.estimasiTiba)} WIB (posisi langsung belum tersedia)</span></div></div>`;
 }
 
-// Popup pemberitahuan, tampil sekali per pesanan: pelanggan tahu pesanannya sudah diantar kurir,
-// admin tahu ada bukti antar yang perlu diverifikasi.
+// Popup pemberitahuan, tampil sekali per pesanan: pelanggan tahu pesanannya sudah tiba,
+// admin tahu ada bukti antar baru yang perlu diverifikasi.
 function popupTertunda(u) {
-  const belum = (p, kunci) => p.status === "Terkirim" && !(p.dilihat && p.dilihat[kunci]);
   if (u.role === "pelanggan") {
-    return db.pesanan.filter(p => p.pelanggan === u.username && belum(p, "pelanggan")).map(p => ({
-      p: p, kunci: "pelanggan", judul: "Pesanan sudah diantar",
-      teks: `Pesanan ${p.noInvoice} sudah diantar oleh kurir ${p.kurir}. Admin sedang memverifikasi bukti serah terima sebelum pesanan dinyatakan selesai.`,
-      tautan: "pesanan.html", label: "Lihat pesanan"
+    return db.pesanan.filter(p => p.pelanggan === u.username && p.status === "Terkirim" && !(p.dilihat && p.dilihat.pelanggan)).map(p => ({
+      p: p, kunci: "pelanggan", judul: "Pesanan sudah tiba",
+      teks: `Pesanan ${p.noInvoice} sudah tiba dan diverifikasi. Silakan konfirmasi pesanan diterima di halaman Pesanan Saya.`,
+      tautan: "pesanan.html", label: "Konfirmasi di Pesanan"
     }));
   }
   if (u.role === "admin") {
-    return db.pesanan.filter(p => belum(p, "admin")).map(p => ({
-      p: p, kunci: "admin", judul: "Kurir sudah mengantar",
-      teks: `Kurir ${p.kurir} mengunggah bukti antar untuk ${p.noInvoice} (${p.namaPelanggan}). Mohon diverifikasi.`,
+    return db.pesanan.filter(p => p.status === "Dikirim" && Boolean(p.buktiAntar) && !(p.dilihat && p.dilihat.admin)).map(p => ({
+      p: p, kunci: "admin", judul: "Bukti antar menunggu verifikasi",
+      teks: `Kurir ${p.kurir || ""} mengunggah bukti antar untuk ${p.noInvoice} (${p.namaPelanggan}). Mohon diverifikasi.`,
       tautan: "admin-kirim.html", label: "Verifikasi sekarang"
     }));
   }
@@ -1749,11 +1757,4 @@ function bukaLightboxBukti(p, opsi = {}) {
     });
   }
   latar.querySelector("#lb-tutup").focus();
-}
-
-if (typeof document !== "undefined" && typeof location !== "undefined") {
-  const params = new URLSearchParams(location.search);
-  if (halamanSekarang() === "login.html" && params.get("nonaktif") === "1") {
-    setTimeout(() => toast("Akun kamu dinonaktifkan admin. Hubungi admin lewat WhatsApp."), 50);
-  }
 }

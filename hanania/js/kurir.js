@@ -221,7 +221,7 @@
         ? "Tugas baru akan muncul di sini otomatis saat admin menugaskanmu mengantar pesanan."
         : "Pilih tab status lain untuk melihat tugas aktif atau riwayat pengantaranmu.";
       daftarEl.innerHTML = `<div class="kosong kosong-pesanan" data-reveal>
-        <img src="${stiker}" alt="" width="110" height="110">
+        <img src="${stiker}" alt="Ilustrasi pengantaran Hanania Food" width="110" height="110">
         <h2>${judul}</h2>
         <p>${ket}</p>
       </div>`;

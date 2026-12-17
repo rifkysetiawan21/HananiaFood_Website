@@ -37,7 +37,8 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--tinggi-header) + 8px)
+  scroll-padding-top: calc(var(--tinggi-header) + 8px);
+  overflow-x: clip
 }
 
 body {
@@ -46,7 +47,8 @@ body {
   background: var(--latar);
   color: var(--teks);
   line-height: 1.6;
-  font-size: 16px
+  font-size: 16px;
+  overflow-x: clip
 }
 
 h1,
@@ -112,11 +114,19 @@ main p a:hover,
   outline-offset: 2px
 }
 
+.opsi-kartu:has(:focus-visible),
+.kartu-menu a:focus-visible,
+button:focus-visible,
+.btn:focus-visible {
+  outline: 3px solid var(--tinta);
+  outline-offset: 2px
+}
+
 .skip {
   position: absolute;
   left: var(--pad);
   top: -120px;
-  z-index: 30;
+  z-index: 80;
   background: var(--tinta);
   color: #fff;
   padding: 12px 18px;
@@ -1169,7 +1179,8 @@ button.mata-btn[aria-pressed="true"] {
   display: grid;
   gap: 4px;
   justify-items: start;
-  min-width: 0
+  min-width: 0;
+  overflow-wrap: break-word
 }
 
 .ak-meta h2 {
@@ -1218,7 +1229,7 @@ button.popup-tutup {
 
 .tab-bar {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px;
   padding: 5px;
   border-radius: 14px;
@@ -1918,4 +1929,19 @@ button.tolak-chip.on {
   display: block;
   font-size: .8rem;
   color: var(--abu)
+}
+
+/* Lightbox selalu di atas modal lain (misal modal akun/bayar), dan aset brand menjaga rasio aspek */
+#modal-lightbox-latar {
+  z-index: 1050
+}
+
+.logo img,
+.logo-footer,
+.inv-logo,
+.auth-maskot,
+.kosong-keranjang img,
+.kosong-pesanan img,
+.alasan .ikon img {
+  object-fit: contain
 }

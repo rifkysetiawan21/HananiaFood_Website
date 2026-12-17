@@ -444,11 +444,14 @@ body.admin .row:has(label) {
 /* ---------- Layar kecil: sidebar jadi laci ---------- */
 @media(max-width:960px) {
   body.admin {
-    grid-template-columns: minmax(0, 1fr)
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 1fr;
+    padding-top: var(--tinggi-header)
   }
 
   body.admin>main {
-    grid-column: 1
+    grid-column: 1;
+    grid-row: 1
   }
 
   .akun-bar {
@@ -462,22 +465,26 @@ body.admin .row:has(label) {
     bottom: 0;
     height: auto;
     width: min(300px, 86vw);
-    z-index: 6;
+    z-index: 40;
     transform: translateX(-102%);
-    transition: transform .25s
+    transition: transform .25s;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain
   }
 
-  body.admin.menu-buka .sisi {
+  body.admin.menu-buka .sisi,
+  body.admin.nav-buka .sisi {
     transform: none;
     box-shadow: 8px 0 30px rgba(0, 0, 0, .25)
   }
 
-  body.admin.menu-buka .sisi-latar {
+  body.admin.menu-buka .sisi-latar,
+  body.admin.nav-buka .sisi-latar {
     display: block;
     position: fixed;
     inset: var(--tinggi-header) 0 0 0;
     background: rgba(18, 28, 13, .5);
-    z-index: 5;
+    z-index: 35;
     cursor: pointer
   }
 
@@ -1175,7 +1182,8 @@ button.ikon-saja {
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  min-width: 0
+  min-width: 0;
+  overflow-wrap: break-word
 }
 
 .pelanggan-ik {
@@ -1934,7 +1942,8 @@ button.verif-file-kartu:hover {
   border-radius: 11px;
   background: #fcfaf0;
   border: 1px solid var(--garis);
-  min-width: 0
+  min-width: 0;
+  overflow-wrap: break-word
 }
 
 .verif-meta-item.verif-span-2 {

@@ -653,7 +653,7 @@
 
 .bayar-metode-tab {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
   padding: 5px;
   border-radius: 14px;
@@ -670,6 +670,11 @@
   background: #fef2f2;
   border: 1.5px solid #f5b5b2;
   color: var(--merah)
+}
+
+.bayar-tolak-banner > div {
+  min-width: 0;
+  overflow-wrap: break-word
 }
 
 .bayar-tolak-banner svg {
