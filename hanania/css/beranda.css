@@ -395,6 +395,16 @@
   color: #a24200
 }
 
+.kartu-meta.terbatas {
+  background: #fef3c7;
+  color: #9a3412
+}
+
+.kartu-meta.habis {
+  background: #fee2e2;
+  color: var(--merah)
+}
+
 .kartu-menu .bawah {
   display: flex;
   align-items: center;

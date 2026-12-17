@@ -17,7 +17,7 @@ const LAYANAN = { jamBuka: "08:00", jamTutup: "17:00", hariLibur: [0], hariMinim
 const DATA_AWAL = {
   sesi: null,
   nextPesanan: 1,
-  nextMenu: 6,
+  nextMenu: 17,
   nextNotifikasi: 1,
   users: [
     { username: "admin", nama: "Admin Hanania", password: "123", role: "admin", noTelp: "081234567890", kodeAdmin: "ADM-001", aktif: true },
@@ -29,7 +29,18 @@ const DATA_AWAL = {
     { id: 2, nama: "Nasi Kuning Komplit", kategori: "Nasi Box", harga: 22000, deskripsi: "Nasi kuning, telur, serundeng, perkedel.", tersedia: true, satuan: "box", stok: 100 },
     { id: 3, nama: "Risoles Ragout", kategori: "Snack", harga: 5000, deskripsi: "Isi ragout ayam dan sayur.", tersedia: true, satuan: "pcs", stok: 200 },
     { id: 4, nama: "Es Teh Manis", kategori: "Minuman", harga: 4000, deskripsi: "Teh seduh dingin.", tersedia: true, satuan: "cup", stok: 200 },
-    { id: 5, nama: "Paket Rapat", kategori: "Paket", harga: 0, deskripsi: "Satu nasi box, satu snack, satu minuman.", tersedia: true, isi: [1, 3, 4], diskon: 10, minimalPorsi: 10 }
+    { id: 5, nama: "Paket Rapat", kategori: "Paket", harga: 0, deskripsi: "Satu nasi box, satu snack, satu minuman.", tersedia: true, isi: [1, 3, 4], diskon: 10, minimalPorsi: 10 },
+    { id: 6, nama: "Nasi Box Rendang Daging", kategori: "Nasi Box", harga: 32000, deskripsi: "Nasi putih, rendang daging sapi empuk, daun singkong rebus, telur balado, sambal ijo.", tersedia: true, satuan: "box", stok: 60 },
+    { id: 7, nama: "Nasi Box Ayam Kremes", kategori: "Nasi Box", harga: 26000, deskripsi: "Nasi hangat, ayam goreng kremes renyah, tahu tempe bacem, lalapan segar, sambal terasi.", tersedia: true, satuan: "box", stok: 8 },
+    { id: 8, nama: "Snack Box 3 Isian", kategori: "Snack", harga: 14000, deskripsi: "Lemper ayam bakar, kue sus vla vanila, dan kroket kentang isi daging.", tersedia: true, satuan: "box", stok: 120 },
+    { id: 9, nama: "Pastel Ayam Telur", kategori: "Snack", harga: 6000, deskripsi: "Kulit renyah berisi suwiran ayam gurih, wortel, kentang, dan potongan telur rebus.", tersedia: true, satuan: "pcs", stok: 150 },
+    { id: 10, nama: "Brownies Kukus Potong", kategori: "Snack", harga: 7000, deskripsi: "Brownies cokelat kukus lembut dengan taburan keju parut dan irisan almon.", tersedia: true, satuan: "pcs", stok: 140 },
+    { id: 11, nama: "Es Jeruk Peras Murni", kategori: "Minuman", harga: 8000, deskripsi: "Perasan jeruk manis segar dengan es batu dan sedikit gula cair alami.", tersedia: true, satuan: "cup", stok: 150 },
+    { id: 12, nama: "Wedang Jahe Rempah", kategori: "Minuman", harga: 10000, deskripsi: "Seduhan jahe merah bakar, serai, kayu manis, dan gula aren dalam botol 250 ml.", tersedia: true, satuan: "botol", stok: 80 },
+    { id: 13, nama: "Infused Water Lemon Mint", kategori: "Minuman", harga: 9000, deskripsi: "Air mineral dingin dengan irisan lemon segar, timun, dan daun mint dalam botol 330 ml.", tersedia: true, satuan: "botol", stok: 90 },
+    { id: 14, nama: "Paket Arisan Keluarga", kategori: "Paket", harga: 0, deskripsi: "Nasi box rendang daging, pastel ayam telur, dan es jeruk peras murni untuk acara keluarga.", tersedia: true, isi: [6, 9, 11], diskon: 15, minimalPorsi: 25 },
+    { id: 15, nama: "Paket Syukuran Tumpeng Mini", kategori: "Paket", harga: 0, deskripsi: "Nasi kuning komplit gaya tumpeng mini, brownies kukus potong, dan wedang jahe rempah.", tersedia: true, isi: [2, 10, 12], diskon: 12, minimalPorsi: 15 },
+    { id: 16, nama: "Paket Coffee Break Kantor", kategori: "Paket", harga: 0, deskripsi: "Snack box 3 isian, brownies kukus potong, dan infused water lemon mint untuk jeda rapat.", tersedia: true, isi: [8, 10, 13], diskon: 10, minimalPorsi: 20 }
   ],
   keranjang: {},
   pesanan: [],
@@ -61,7 +72,7 @@ function migrasiDb(raw) {
   const hasil = {
     sesi: typeof raw.sesi === "string" ? raw.sesi : null,
     nextPesanan: Number(raw.nextPesanan) > 0 ? Number(raw.nextPesanan) : 1,
-    nextMenu: Number(raw.nextMenu) > 0 ? Number(raw.nextMenu) : 6,
+    nextMenu: Number(raw.nextMenu) > 0 ? Number(raw.nextMenu) : base.nextMenu,
     nextNotifikasi: Number(raw.nextNotifikasi) > 0 ? Number(raw.nextNotifikasi) : 1,
     users: Array.isArray(raw.users) ? raw.users : base.users,
     menu: Array.isArray(raw.menu) ? raw.menu : base.menu,
@@ -76,6 +87,14 @@ function migrasiDb(raw) {
     if (u.role === "admin" && !u.kodeAdmin) u.kodeAdmin = "ADM-001";
     if (u.role === "pelanggan" && typeof u.setujuDataPribadi !== "boolean") u.setujuDataPribadi = true;
     if (u.role === "kurir" && typeof u.tersedia !== "boolean") u.tersedia = true;
+  });
+
+  const idMenuAda = new Set(hasil.menu.map(m => Number(m.id)));
+  base.menu.forEach(m => {
+    if (!idMenuAda.has(Number(m.id))) {
+      hasil.menu.push(salinData(m));
+      idMenuAda.add(Number(m.id));
+    }
   });
 
   let maxMenuId = 0;

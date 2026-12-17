@@ -287,18 +287,49 @@ INSERT INTO menu (id_menu, id_kategori, jenis_menu, nama, deskripsi, harga_dasar
   (2, 1, 'satuan', 'Nasi Kuning Komplit', 'Nasi kuning, telur, serundeng, perkedel.', 22000.00, 'nasi-kuning-komplit.jpg', 1),
   (3, 2, 'satuan', 'Risoles Ragout', 'Isi ragout ayam dan sayur.', 5000.00, 'risoles-ragout.jpg', 1),
   (4, 3, 'satuan', 'Es Teh Manis', 'Teh seduh dingin.', 4000.00, 'es-teh-manis.jpg', 1),
-  (5, 4, 'paket', 'Paket Rapat', 'Satu nasi box, satu snack, satu minuman.', 0.00, 'paket-rapat.jpg', 1);
+  (5, 4, 'paket', 'Paket Rapat', 'Satu nasi box, satu snack, satu minuman.', 0.00, 'paket-rapat.jpg', 1),
+  (6, 1, 'satuan', 'Nasi Box Rendang Daging', 'Nasi putih, rendang daging sapi empuk, daun singkong rebus, telur balado, sambal ijo.', 32000.00, 'nasi-box-rendang-daging.jpg', 1),
+  (7, 1, 'satuan', 'Nasi Box Ayam Kremes', 'Nasi hangat, ayam goreng kremes renyah, tahu tempe bacem, lalapan segar, sambal terasi.', 26000.00, 'nasi-box-ayam-kremes.jpg', 1),
+  (8, 2, 'satuan', 'Snack Box 3 Isian', 'Lemper ayam bakar, kue sus vla vanila, dan kroket kentang isi daging.', 14000.00, 'snack-box-3-isian.jpg', 1),
+  (9, 2, 'satuan', 'Pastel Ayam Telur', 'Kulit renyah berisi suwiran ayam gurih, wortel, kentang, dan potongan telur rebus.', 6000.00, 'pastel-ayam-telur.jpg', 1),
+  (10, 2, 'satuan', 'Brownies Kukus Potong', 'Brownies cokelat kukus lembut dengan taburan keju parut dan irisan almon.', 7000.00, 'brownies-kukus-potong.jpg', 1),
+  (11, 3, 'satuan', 'Es Jeruk Peras Murni', 'Perasan jeruk manis segar dengan es batu dan sedikit gula cair alami.', 8000.00, 'es-jeruk-peras-murni.jpg', 1),
+  (12, 3, 'satuan', 'Wedang Jahe Rempah', 'Seduhan jahe merah bakar, serai, kayu manis, dan gula aren dalam botol 250 ml.', 10000.00, 'wedang-jahe-rempah.jpg', 1),
+  (13, 3, 'satuan', 'Infused Water Lemon Mint', 'Air mineral dingin dengan irisan lemon segar, timun, dan daun mint dalam botol 330 ml.', 9000.00, 'infused-water-lemon-mint.jpg', 1),
+  (14, 4, 'paket', 'Paket Arisan Keluarga', 'Nasi box rendang daging, pastel ayam telur, dan es jeruk peras murni untuk acara keluarga.', 0.00, 'paket-arisan-keluarga.jpg', 1),
+  (15, 4, 'paket', 'Paket Syukuran Tumpeng Mini', 'Nasi kuning komplit gaya tumpeng mini, brownies kukus potong, dan wedang jahe rempah.', 0.00, 'paket-syukuran-tumpeng-mini.jpg', 1),
+  (16, 4, 'paket', 'Paket Coffee Break Kantor', 'Snack box 3 isian, brownies kukus potong, dan infused water lemon mint untuk jeda rapat.', 0.00, 'paket-coffee-break-kantor.jpg', 1);
 
 INSERT INTO menu_satuan (id_menu, satuan, stok) VALUES
   (1, 'box', 100),
   (2, 'box', 100),
   (3, 'pcs', 200),
-  (4, 'cup', 200);
+  (4, 'cup', 200),
+  (6, 'box', 60),
+  (7, 'box', 8),
+  (8, 'box', 120),
+  (9, 'pcs', 150),
+  (10, 'pcs', 140),
+  (11, 'cup', 150),
+  (12, 'botol', 80),
+  (13, 'botol', 90);
 
 INSERT INTO paket_catering (id_menu, diskon_persen, minimal_porsi) VALUES
-  (5, 10.00, 10);
+  (5, 10.00, 10),
+  (14, 15.00, 25),
+  (15, 12.00, 15),
+  (16, 10.00, 20);
 
 INSERT INTO paket_catering_item (id_paket, id_menu_satuan, jumlah_komponen) VALUES
   (5, 1, 1),
   (5, 3, 1),
-  (5, 4, 1);
+  (5, 4, 1),
+  (14, 6, 1),
+  (14, 9, 1),
+  (14, 11, 1),
+  (15, 2, 1),
+  (15, 10, 1),
+  (15, 12, 1),
+  (16, 8, 1),
+  (16, 10, 1),
+  (16, 13, 1);
