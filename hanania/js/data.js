@@ -17,7 +17,7 @@ const LAYANAN = { jamBuka: "08:00", jamTutup: "17:00", hariLibur: [0], hariMinim
 const DATA_AWAL = {
   sesi: null,
   nextPesanan: 1,
-  nextMenu: 6,
+  nextMenu: 17,
   nextNotifikasi: 1,
   users: [
     { username: "admin", nama: "Admin Hanania", password: "123", role: "admin", noTelp: "081234567890", kodeAdmin: "ADM-001", aktif: true },
@@ -29,7 +29,18 @@ const DATA_AWAL = {
     { id: 2, nama: "Nasi Kuning Komplit", kategori: "Nasi Box", harga: 22000, deskripsi: "Nasi kuning, telur, serundeng, perkedel.", tersedia: true, satuan: "box", stok: 100 },
     { id: 3, nama: "Risoles Ragout", kategori: "Snack", harga: 5000, deskripsi: "Isi ragout ayam dan sayur.", tersedia: true, satuan: "pcs", stok: 200 },
     { id: 4, nama: "Es Teh Manis", kategori: "Minuman", harga: 4000, deskripsi: "Teh seduh dingin.", tersedia: true, satuan: "cup", stok: 200 },
-    { id: 5, nama: "Paket Rapat", kategori: "Paket", harga: 0, deskripsi: "Satu nasi box, satu snack, satu minuman.", tersedia: true, isi: [1, 3, 4], diskon: 10, minimalPorsi: 10 }
+    { id: 5, nama: "Paket Rapat", kategori: "Paket", harga: 0, deskripsi: "Satu nasi box, satu snack, satu minuman.", tersedia: true, isi: [1, 3, 4], diskon: 10, minimalPorsi: 10 },
+    { id: 6, nama: "Nasi Box Rendang Daging", kategori: "Nasi Box", harga: 32000, deskripsi: "Nasi putih, rendang daging sapi empuk, daun singkong rebus, telur balado, sambal ijo.", tersedia: true, satuan: "box", stok: 60 },
+    { id: 7, nama: "Nasi Box Ayam Kremes", kategori: "Nasi Box", harga: 26000, deskripsi: "Nasi hangat, ayam goreng kremes renyah, tahu tempe bacem, lalapan segar, sambal terasi.", tersedia: true, satuan: "box", stok: 8 },
+    { id: 8, nama: "Snack Box 3 Isian", kategori: "Snack", harga: 14000, deskripsi: "Lemper ayam bakar, kue sus vla vanila, dan kroket kentang isi daging.", tersedia: true, satuan: "box", stok: 120 },
+    { id: 9, nama: "Pastel Ayam Telur", kategori: "Snack", harga: 6000, deskripsi: "Kulit renyah berisi suwiran ayam gurih, wortel, kentang, dan potongan telur rebus.", tersedia: true, satuan: "pcs", stok: 150 },
+    { id: 10, nama: "Brownies Kukus Potong", kategori: "Snack", harga: 7000, deskripsi: "Brownies cokelat kukus lembut dengan taburan keju parut dan irisan almon.", tersedia: true, satuan: "pcs", stok: 140 },
+    { id: 11, nama: "Es Jeruk Peras Murni", kategori: "Minuman", harga: 8000, deskripsi: "Perasan jeruk manis segar dengan es batu dan sedikit gula cair alami.", tersedia: true, satuan: "cup", stok: 150 },
+    { id: 12, nama: "Wedang Jahe Rempah", kategori: "Minuman", harga: 10000, deskripsi: "Seduhan jahe merah bakar, serai, kayu manis, dan gula aren dalam botol 250 ml.", tersedia: true, satuan: "botol", stok: 80 },
+    { id: 13, nama: "Infused Water Lemon Mint", kategori: "Minuman", harga: 9000, deskripsi: "Air mineral dingin dengan irisan lemon segar, timun, dan daun mint dalam botol 330 ml.", tersedia: true, satuan: "botol", stok: 90 },
+    { id: 14, nama: "Paket Arisan Keluarga", kategori: "Paket", harga: 0, deskripsi: "Nasi box rendang daging, pastel ayam telur, dan es jeruk peras murni untuk acara keluarga.", tersedia: true, isi: [6, 9, 11], diskon: 15, minimalPorsi: 25 },
+    { id: 15, nama: "Paket Syukuran Tumpeng Mini", kategori: "Paket", harga: 0, deskripsi: "Nasi kuning komplit gaya tumpeng mini, brownies kukus potong, dan wedang jahe rempah.", tersedia: true, isi: [2, 10, 12], diskon: 12, minimalPorsi: 15 },
+    { id: 16, nama: "Paket Coffee Break Kantor", kategori: "Paket", harga: 0, deskripsi: "Snack box 3 isian, brownies kukus potong, dan infused water lemon mint untuk jeda rapat.", tersedia: true, isi: [8, 10, 13], diskon: 10, minimalPorsi: 20 }
   ],
   keranjang: {},
   pesanan: [],
@@ -61,7 +72,7 @@ function migrasiDb(raw) {
   const hasil = {
     sesi: typeof raw.sesi === "string" ? raw.sesi : null,
     nextPesanan: Number(raw.nextPesanan) > 0 ? Number(raw.nextPesanan) : 1,
-    nextMenu: Number(raw.nextMenu) > 0 ? Number(raw.nextMenu) : 6,
+    nextMenu: Number(raw.nextMenu) > 0 ? Number(raw.nextMenu) : base.nextMenu,
     nextNotifikasi: Number(raw.nextNotifikasi) > 0 ? Number(raw.nextNotifikasi) : 1,
     users: Array.isArray(raw.users) ? raw.users : base.users,
     menu: Array.isArray(raw.menu) ? raw.menu : base.menu,
@@ -76,6 +87,14 @@ function migrasiDb(raw) {
     if (u.role === "admin" && !u.kodeAdmin) u.kodeAdmin = "ADM-001";
     if (u.role === "pelanggan" && typeof u.setujuDataPribadi !== "boolean") u.setujuDataPribadi = true;
     if (u.role === "kurir" && typeof u.tersedia !== "boolean") u.tersedia = true;
+  });
+
+  const idMenuAda = new Set(hasil.menu.map(m => Number(m.id)));
+  base.menu.forEach(m => {
+    if (!idMenuAda.has(Number(m.id))) {
+      hasil.menu.push(salinData(m));
+      idMenuAda.add(Number(m.id));
+    }
   });
 
   let maxMenuId = 0;
@@ -113,7 +132,12 @@ function muatDb() {
 }
 
 let db = muatDb();
-function simpan() { localStorage.setItem("hanania", JSON.stringify(db)); perbaruiBadge(); perbaruiAntrean(); }
+function simpan() {
+  localStorage.setItem("hanania", JSON.stringify(db));
+  perbaruiBadge();
+  perbaruiAntrean();
+  if (typeof perbaruiBadgeNotif === "function") perbaruiBadgeNotif(true);
+}
 
 // Ikon garis (gaya lucide) untuk sidebar admin dan kartu ringkasan.
 const IKON = {
@@ -136,6 +160,7 @@ const IKON = {
   cari: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
   foto: '<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>',
   tutup: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  hamburger: '<line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/>',
   selesai: '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/>',
   kalender: '<rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>',
   lokasi: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
@@ -153,7 +178,16 @@ const IKON = {
   dokumen: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/>',
   pesan: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
   catatan: '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
-  paket: '<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>'
+  paket: '<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>',
+  lonceng: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  salin: '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+  unggah: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/>',
+  zoom: '<circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/>',
+  qris: '<rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/>',
+  cekSemua: '<path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/>',
+  peta: '<polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" x2="9" y1="3" y2="18"/><line x1="15" x2="15" y1="6" y2="21"/>',
+  unduh: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',
+  cekUlang: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>'
 };
 function ikon(nama, ukuran) {
   const u = ukuran || 20;
@@ -515,10 +549,10 @@ function animasiAngka(el, target, opsi = {}) {
   el._rafAngka = requestAnimationFrame(langkah);
 }
 
-// Pantul ringan pada badge & ikon keranjang.
-function pantulBadge() {
+// Pantul ringan pada badge keranjang atau elemen badge target lain (misal lonceng notifikasi).
+function pantulBadge(targetEl) {
   const b = document.getElementById("badge-keranjang");
-  const target = (b && b.closest(".ikon")) || b || document.querySelector(".menu-btn");
+  const target = targetEl || ((b && b.closest(".ikon")) || b || document.querySelector(".menu-btn"));
   if (!target || gerakDikurangi()) return;
   target.classList.remove("pantul");
   void target.offsetWidth;
@@ -583,13 +617,75 @@ function terbangKeKeranjang(sumberEl, onTiba) {
   requestAnimationFrame(gerak);
 }
 
+// Salin teks ke clipboard dengan fallback untuk browser non-HTTPS/lama.
+async function salinTeks(teks, label = "Teks") {
+  const nilai = String(teks ?? "");
+  if (!nilai) return false;
+  try {
+    if (typeof navigator !== "undefined" && navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      await navigator.clipboard.writeText(nilai);
+    } else if (typeof document !== "undefined") {
+      const ta = document.createElement("textarea");
+      ta.value = nilai;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+    }
+    toast(label + " disalin.", "sukses");
+    return true;
+  } catch (err) {
+    toast("Gagal menyalin " + label.toLowerCase() + ".", "galat");
+    return false;
+  }
+}
+
+function waktuRelatif(iso) {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  const selisihDetik = Math.max(0, Math.floor((Date.now() - d.getTime()) / 1000));
+  if (selisihDetik < 60) return "Baru saja";
+  const menit = Math.floor(selisihDetik / 60);
+  if (menit < 60) return menit + " menit lalu";
+  const jam = Math.floor(menit / 60);
+  if (jam < 24) return jam + " jam lalu";
+  const hari = Math.floor(jam / 24);
+  if (hari === 1) return "Kemarin";
+  if (hari < 7) return hari + " hari lalu";
+  return fmtTanggalSingkat(iso);
+}
+
 // Notifikasi in-app (disimpan di db.notifikasi)
-function tambahNotifikasi(tujuan, pesan, tautan = "") {
+function cocokTujuanNotif(n, u) {
+  if (!n || !u) return false;
+  if (typeof u === "string") {
+    return n.tujuan === u || n.tujuan === "semua";
+  }
+  if (n.tujuan === u.username || n.tujuan === "semua") return true;
+  if (n.tujuan === "role:" + u.role) return true;
+  if (u.role === "admin" && n.tujuan === "admin") return true;
+  return false;
+}
+
+function tambahNotifikasi(arg1, pesan, tautan = "") {
+  const obj = arg1 && typeof arg1 === "object"
+    ? arg1
+    : { tujuan: arg1, judul: "Pembaruan pesanan", pesan, tautan, kategori: "info" };
+  const tujuan = bersihkan(obj.tujuan || "semua");
+  const judul = bersihkan(obj.judul || "Pembaruan");
+  const isiPesan = bersihkan(obj.pesan || "");
+  if (!isiPesan) return null;
   const item = {
     id: db.nextNotifikasi++,
-    tujuan: tujuan,
-    pesan: bersihkan(pesan),
-    tautan: tautan,
+    tujuan,
+    judul,
+    pesan: isiPesan,
+    tautan: String(obj.tautan || ""),
+    kategori: bersihkan(obj.kategori || "info") || "info",
     dibaca: false,
     tanggal: new Date().toISOString()
   };
@@ -597,12 +693,79 @@ function tambahNotifikasi(tujuan, pesan, tautan = "") {
   simpan();
   return item;
 }
-function notifikasiBelumDibaca(username) {
-  return db.notifikasi.filter(n => !n.dibaca && (n.tujuan === username || n.tujuan === "semua"));
+
+function daftarNotifikasiUser(u) {
+  if (!u) return [];
+  return db.notifikasi.filter(n => cocokTujuanNotif(n, u)).slice().reverse();
 }
+
+function notifikasiBelumDibaca(userAtauUsername) {
+  const u = typeof userAtauUsername === "string"
+    ? (db.users.find(x => x.username === userAtauUsername) || userAtauUsername)
+    : userAtauUsername;
+  if (!u) return [];
+  return db.notifikasi.filter(n => !n.dibaca && cocokTujuanNotif(n, u));
+}
+
 function tandaiNotifikasiDibaca(id) {
-  const n = db.notifikasi.find(x => x.id === id);
-  if (n) { n.dibaca = true; simpan(); }
+  const n = db.notifikasi.find(x => x.id === Number(id));
+  if (n && !n.dibaca) { n.dibaca = true; simpan(); }
+}
+
+function tandaiSemuaNotifikasiDibaca(u) {
+  const target = u || userAktif();
+  if (!target) return 0;
+  let ubah = 0;
+  db.notifikasi.forEach(n => {
+    if (!n.dibaca && cocokTujuanNotif(n, target)) {
+      n.dibaca = true;
+      ubah++;
+    }
+  });
+  if (ubah > 0) simpan();
+  return ubah;
+}
+
+async function ambilNotifikasiAktif() {
+  if (typeof window !== "undefined" && window.API && window.API.notifikasi && typeof window.API.notifikasi.list === "function") {
+    return window.API.notifikasi.list();
+  }
+  const u = userAktif();
+  if (!u) return { ok: false, message: "Belum masuk.", data: [] };
+  return { ok: true, data: daftarNotifikasiUser(u) };
+}
+
+async function bacaNotifikasiAktif(id) {
+  if (typeof window !== "undefined" && window.API && window.API.notifikasi && typeof window.API.notifikasi.baca === "function") {
+    return window.API.notifikasi.baca(id);
+  }
+  tandaiNotifikasiDibaca(id);
+  return { ok: true, message: "Ditandai dibaca" };
+}
+
+async function bacaSemuaNotifikasiAktif() {
+  if (typeof window !== "undefined" && window.API && window.API.notifikasi && typeof window.API.notifikasi.bacaSemua === "function") {
+    return window.API.notifikasi.bacaSemua();
+  }
+  const u = userAktif();
+  if (!u) return { ok: false, message: "Belum masuk." };
+  tandaiSemuaNotifikasiDibaca(u);
+  return { ok: true, message: "Semua notifikasi ditandai dibaca" };
+}
+
+let jumlahNotifTerakhir = null;
+function perbaruiBadgeNotif(bolehPantul = false) {
+  if (typeof document === "undefined") return;
+  const badge = document.getElementById("badge-notif");
+  if (!badge) return;
+  const u = userAktif();
+  const n = u ? notifikasiBelumDibaca(u).length : 0;
+  badge.textContent = n > 99 ? "99+" : String(n);
+  badge.hidden = n === 0;
+  if (bolehPantul && jumlahNotifTerakhir !== null && n > jumlahNotifTerakhir) {
+    pantulBadge(document.getElementById("btn-notif"));
+  }
+  jumlahNotifTerakhir = n;
 }
 
 // Halaman utama tiap peran: logo di header mengarah ke sini.
@@ -856,6 +1019,19 @@ function bukaModalAkun() {
   latar.querySelector("#ak-nama").focus();
 }
 
+function aturNavMobile(buka) {
+  const aktif = Boolean(buka);
+  document.body.classList.toggle("menu-buka", aktif);
+  document.body.classList.toggle("nav-buka", aktif);
+  const tombol = document.querySelector(".menu-btn");
+  if (tombol) {
+    tombol.setAttribute("aria-expanded", String(aktif));
+    tombol.setAttribute("aria-label", aktif ? "Tutup navigasi" : "Buka navigasi");
+    tombol.innerHTML = ikon(aktif ? "tutup" : "hamburger", 20);
+  }
+  if (aktif) tutupPanelNotif();
+}
+
 function tampilNavbar() {
   const u = userAktif();
   const halaman = halamanSekarang();
@@ -891,45 +1067,167 @@ function tampilNavbar() {
   document.body.classList.toggle("nav-ringkas", !u);
   let panel = nav;
   let latarSidebar = null;
+  const headerWrap = document.querySelector("header .wrap");
+  if (headerWrap) {
+    headerWrap.querySelectorAll(".notif-wrap, .akun-bar").forEach(el => el.remove());
+  }
   if (modeAdmin) {
-    // Admin memakai sidebar. Nama akun dan tombol Keluar ada di kanan header (desktop) & dalam laci (HP).
+    // Admin memakai sidebar. Lonceng notifikasi, nama akun, dan tombol Keluar di kanan header (desktop) & dalam laci (HP).
     document.body.classList.add("admin");
     nav.hidden = true;
+    if (u && headerWrap) headerWrap.appendChild(buatWidgetNotif());
     const bar = document.createElement("div");
     bar.className = "akun-bar"; bar.innerHTML = htmlAkun(u);
-    document.querySelector("header .wrap").appendChild(bar);
+    if (headerWrap) headerWrap.appendChild(bar);
     const res = pasangSidebar(halaman, u);
     panel = res.sisi;
     latarSidebar = res.latar;
     const tombol = document.querySelector(".menu-btn");
     if (tombol) tombol.setAttribute("aria-controls", "sisi");
   } else {
-    if (u) html += htmlAkun(u);
+    if (u) html += `<div class="nav-akun-mobile">${htmlAkun(u)}</div>`;
     nav.innerHTML = html;
+    if (u && headerWrap) {
+      headerWrap.appendChild(buatWidgetNotif());
+      const bar = document.createElement("div");
+      bar.className = "akun-bar";
+      bar.innerHTML = htmlAkun(u);
+      headerWrap.appendChild(bar);
+    }
   }
   document.querySelectorAll(".nav-keluar").forEach(b => b.addEventListener("click", keluar));
   perbaruiBadge();
   perbaruiAntrean();
+  perbaruiBadgeNotif(false);
+  pasangInteraksiNotif();
   tampilPopup();
 
   const tombol = document.querySelector(".menu-btn");
-  function atur(buka) {
-    document.body.classList.toggle("menu-buka", buka);
-    if (tombol) {
-      tombol.setAttribute("aria-expanded", String(buka));
-      tombol.textContent = buka ? "Tutup" : "Menu";
-    }
-  }
+  aturNavMobile(false);
   document.querySelectorAll(".akun-btn").forEach(btn => btn.addEventListener("click", () => {
-    if (document.body.classList.contains("menu-buka")) atur(false);
+    if (document.body.classList.contains("menu-buka") || document.body.classList.contains("nav-buka")) aturNavMobile(false);
+    tutupPanelNotif();
     bukaModalAkun();
   }));
   if (!tombol) return;
-  tombol.addEventListener("click", () => atur(tombol.getAttribute("aria-expanded") !== "true"));
-  panel.addEventListener("click", e => { if (e.target.closest("a")) atur(false); });
-  if (latarSidebar) latarSidebar.addEventListener("click", () => atur(false));
-  document.addEventListener("keydown", e => { if (e.key === "Escape") atur(false); });
-  window.matchMedia("(min-width: 961px)").addEventListener("change", e => { if (e.matches) atur(false); });
+  tombol.addEventListener("click", () => aturNavMobile(tombol.getAttribute("aria-expanded") !== "true"));
+  panel.addEventListener("click", e => { if (e.target.closest("a")) aturNavMobile(false); });
+  if (latarSidebar) latarSidebar.addEventListener("click", () => aturNavMobile(false));
+  document.addEventListener("keydown", e => { if (e.key === "Escape") aturNavMobile(false); });
+  window.matchMedia("(min-width: 961px)").addEventListener("change", e => { if (e.matches) aturNavMobile(false); });
+}
+
+function buatWidgetNotif() {
+  const wrap = document.createElement("div");
+  wrap.className = "notif-wrap";
+  wrap.id = "notif-wrap";
+  wrap.innerHTML = `<button type="button" class="notif-btn" id="btn-notif" aria-expanded="false" aria-controls="panel-notif" aria-label="Notifikasi" title="Notifikasi">
+      ${ikon("lonceng", 20)}
+      <span class="badge notif-badge" id="badge-notif" hidden>0</span>
+    </button>
+    <div class="notif-panel" id="panel-notif" role="region" aria-label="Daftar notifikasi" hidden></div>`;
+  return wrap;
+}
+
+function tutupPanelNotif() {
+  if (typeof document === "undefined") return;
+  const panel = document.getElementById("panel-notif");
+  const btn = document.getElementById("btn-notif");
+  if (!panel || panel.hidden) return;
+  panel.hidden = true;
+  if (btn) btn.setAttribute("aria-expanded", "false");
+}
+
+function ikonKategoriNotif(kat) {
+  if (kat === "bayar") return ikon("bayar", 16);
+  if (kat === "sukses") return ikon("selesai", 16);
+  if (kat === "peringatan") return ikon("batal", 16);
+  if (kat === "pesanan") return ikon("paket", 16);
+  return ikon("info", 16);
+}
+
+async function renderPanelNotif() {
+  const panel = document.getElementById("panel-notif");
+  if (!panel) return;
+  const res = await ambilNotifikasiAktif();
+  const daftar = (res && res.ok && Array.isArray(res.data)) ? res.data : [];
+  const belum = daftar.filter(n => !n.dibaca).length;
+
+  const isiHtml = daftar.length === 0
+    ? `<div class="notif-kosong">
+        <span class="notif-kosong-ik">${ikon("lonceng", 24)}</span>
+        <b>Belum ada notifikasi</b>
+        <small>Pembaruan pembayaran, pesanan, dan konfirmasi akan muncul di sini.</small>
+      </div>`
+    : `<div class="notif-daftar">${daftar.slice(0, 15).map(n => {
+      const kat = escHtml(n.kategori || "info");
+      return `<button type="button" class="notif-item${n.dibaca ? "" : " belum"}" data-notif-id="${n.id}" data-notif-url="${escHtml(n.tautan || "")}">
+        <span class="notif-ik kat-${kat}" aria-hidden="true">${ikonKategoriNotif(n.kategori)}</span>
+        <span class="notif-isi">
+          <b>${escHtml(n.judul || "Pembaruan")}</b>
+          <span>${escHtml(n.pesan)}</span>
+          <small>${escHtml(waktuRelatif(n.tanggal))}</small>
+        </span>
+        ${n.dibaca ? "" : '<span class="notif-titik" aria-label="Belum dibaca"></span>'}
+      </button>`;
+    }).join("")}</div>`;
+
+  panel.innerHTML = `<div class="notif-kepala">
+      <div><b>Notifikasi</b><small>${belum > 0 ? belum + " belum dibaca" : "Semua sudah dibaca"}</small></div>
+      ${belum > 0 ? `<button type="button" class="notif-baca-semua" id="notif-baca-semua">${ikon("cekSemua", 15)}<span>Tandai semua dibaca</span></button>` : ""}
+    </div>
+    ${isiHtml}`;
+}
+
+function pasangInteraksiNotif() {
+  const wrap = document.getElementById("notif-wrap");
+  const btn = document.getElementById("btn-notif");
+  const panel = document.getElementById("panel-notif");
+  if (!wrap || !btn || !panel) return;
+
+  btn.addEventListener("click", async e => {
+    e.stopPropagation();
+    const akanBuka = panel.hidden;
+    if (document.body.classList.contains("menu-buka") || document.body.classList.contains("nav-buka")) {
+      aturNavMobile(false);
+    }
+    if (akanBuka) {
+      await renderPanelNotif();
+      panel.hidden = false;
+      btn.setAttribute("aria-expanded", "true");
+    } else {
+      tutupPanelNotif();
+    }
+  });
+
+  panel.addEventListener("click", async e => {
+    const btnSemua = e.target.closest("#notif-baca-semua");
+    if (btnSemua) {
+      await bacaSemuaNotifikasiAktif();
+      perbaruiBadgeNotif(false);
+      await renderPanelNotif();
+      toast("Semua notifikasi ditandai sudah dibaca.", "info");
+      return;
+    }
+
+    const item = e.target.closest("[data-notif-id]");
+    if (item) {
+      const id = Number(item.dataset.notifId);
+      const url = item.dataset.notifUrl;
+      await bacaNotifikasiAktif(id);
+      perbaruiBadgeNotif(false);
+      tutupPanelNotif();
+      if (url) location.href = url;
+      else await renderPanelNotif();
+    }
+  });
+
+  document.addEventListener("click", e => {
+    if (!panel.hidden && !wrap.contains(e.target)) tutupPanelNotif();
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") tutupPanelNotif();
+  });
 }
 
 // Posisi kurir belum bisa dilacak, jadi yang ditampilkan estimasi jam tiba. Dipakai di halaman pelanggan, admin, dan kurir.
@@ -943,21 +1241,20 @@ function infoEstimasi(p) {
   return `<div class="kp-meta-blok"><span class="kp-meta-ik">${ikon("waktu", 16)}</span><div><small>Estimasi tiba</small><b>${tgl ? escHtml(fmtTanggal(tgl)) : "Jadwal aktif"}</b><span class="kp-meta-sub">Pukul ${escHtml(p.estimasiTiba)} WIB (posisi langsung belum tersedia)</span></div></div>`;
 }
 
-// Popup pemberitahuan, tampil sekali per pesanan: pelanggan tahu pesanannya sudah diantar kurir,
-// admin tahu ada bukti antar yang perlu diverifikasi.
+// Popup pemberitahuan, tampil sekali per pesanan: pelanggan tahu pesanannya sudah tiba,
+// admin tahu ada bukti antar baru yang perlu diverifikasi.
 function popupTertunda(u) {
-  const belum = (p, kunci) => p.status === "Terkirim" && !(p.dilihat && p.dilihat[kunci]);
   if (u.role === "pelanggan") {
-    return db.pesanan.filter(p => p.pelanggan === u.username && belum(p, "pelanggan")).map(p => ({
-      p: p, kunci: "pelanggan", judul: "Pesanan sudah diantar",
-      teks: `Pesanan ${p.noInvoice} sudah diantar oleh kurir ${p.kurir}. Admin sedang memverifikasi bukti serah terima sebelum pesanan dinyatakan selesai.`,
-      tautan: "pesanan.html", label: "Lihat pesanan"
+    return db.pesanan.filter(p => p.pelanggan === u.username && p.status === "Terkirim" && !(p.dilihat && p.dilihat.pelanggan)).map(p => ({
+      p: p, kunci: "pelanggan", judul: "Pesanan sudah tiba",
+      teks: `Pesanan ${p.noInvoice} sudah tiba dan diverifikasi. Silakan konfirmasi pesanan diterima di halaman Pesanan Saya.`,
+      tautan: "pesanan.html", label: "Konfirmasi di Pesanan"
     }));
   }
   if (u.role === "admin") {
-    return db.pesanan.filter(p => belum(p, "admin")).map(p => ({
-      p: p, kunci: "admin", judul: "Kurir sudah mengantar",
-      teks: `Kurir ${p.kurir} mengunggah bukti antar untuk ${p.noInvoice} (${p.namaPelanggan}). Mohon diverifikasi.`,
+    return db.pesanan.filter(p => p.status === "Dikirim" && Boolean(p.buktiAntar) && !(p.dilihat && p.dilihat.admin)).map(p => ({
+      p: p, kunci: "admin", judul: "Bukti antar menunggu verifikasi",
+      teks: `Kurir ${p.kurir || ""} mengunggah bukti antar untuk ${p.noInvoice} (${p.namaPelanggan}). Mohon diverifikasi.`,
       tautan: "admin-kirim.html", label: "Verifikasi sekarang"
     }));
   }
@@ -1114,25 +1411,28 @@ function kartuPesanan(p, isiTambahan) {
     </div>`);
   }
   if (p.produksi && p.produksi.status && p.produksi.status !== "Belum dijadwalkan") {
+    const jamProd = [p.produksi.jamMulai ? `Mulai ${p.produksi.jamMulai} WIB` : "", p.produksi.estimasiSelesai ? `Selesai ${p.produksi.estimasiSelesai} WIB` : ""].filter(Boolean).join(" · ");
     metaBlok.push(`<div class="kp-meta-blok">
       <span class="kp-meta-ik">${ikon("produksi", 16)}</span>
-      <div><small>Produksi</small><b>${escHtml(p.produksi.status)}</b>${p.produksi.jadwal ? `<span class="kp-meta-sub">Jadwal ${escHtml(fmtTanggal(p.produksi.jadwal))}</span>` : ""}${p.produksi.catatan ? `<span class="kp-meta-sub">Catatan: ${escHtml(p.produksi.catatan)}</span>` : ""}</div>
+      <div><small>Produksi</small><b>${escHtml(p.produksi.status)}</b>${p.produksi.jadwal ? `<span class="kp-meta-sub">Jadwal ${escHtml(fmtTanggal(p.produksi.jadwal))}${jamProd ? " · " + escHtml(jamProd) : ""}</span>` : (jamProd ? `<span class="kp-meta-sub">${escHtml(jamProd)}</span>` : "")}${p.produksi.catatan ? `<span class="kp-meta-sub">Catatan: ${escHtml(p.produksi.catatan)}</span>` : ""}</div>
     </div>`);
   }
   if (p.status === "Terkirim") {
     metaBlok.push(`<div class="kp-meta-blok kp-meta-info">
       <span class="kp-meta-ik">${ikon("kirim", 16)}</span>
-      <div><small>Pengantaran</small><b>Sudah diantar${p.kurir ? " oleh " + escHtml(p.kurir) : ""}</b><span class="kp-meta-sub">Menunggu verifikasi bukti antar oleh admin</span></div>
+      <div><small>Pengantaran</small><b>Sudah diantar${p.kurir ? " oleh " + escHtml(p.kurir) : ""}</b><span class="kp-meta-sub">Bukti antar terverifikasi — menunggu konfirmasi diterima</span></div>
     </div>`);
   } else if (p.kurir || (p.estimasiTiba && ["Siap Dikirim", "Dikirim"].includes(p.status))) {
     const tglEst = p.jadwal || p.tglButuh;
     const barisKurir = p.kurir ? `Kurir ${escHtml(p.kurir)}` : "Kurir ditugaskan";
-    const subEst = p.estimasiTiba && ["Siap Dikirim", "Dikirim"].includes(p.status)
-      ? `Estimasi tiba ${tglEst ? escHtml(fmtTanggal(tglEst)) + ", " : ""}pukul ${escHtml(p.estimasiTiba)} WIB`
-      : (p.jadwal ? `Jadwal antar ${escHtml(fmtTanggal(p.jadwal))}` : "");
+    const subEst = p.status === "Dikirim" && p.buktiAntar
+      ? "Bukti antar diunggah — menunggu verifikasi admin"
+      : (p.estimasiTiba && ["Siap Dikirim", "Dikirim"].includes(p.status)
+        ? `Estimasi tiba ${tglEst ? escHtml(fmtTanggal(tglEst)) + ", " : ""}pukul ${escHtml(p.estimasiTiba)} WIB`
+        : (p.jadwal ? `Jadwal antar ${escHtml(fmtTanggal(p.jadwal))}` : ""));
     metaBlok.push(`<div class="kp-meta-blok">
       <span class="kp-meta-ik">${ikon("kirim", 16)}</span>
-      <div><small>Pengiriman</small><b>${barisKurir}</b>${subEst ? `<span class="kp-meta-sub">${subEst}</span>` : ""}</div>
+      <div><small>Pengiriman</small><b>${barisKurir}</b>${subEst ? `<span class="kp-meta-sub">${subEst}</span>` : ""}${p.catatanKirim ? `<span class="kp-meta-sub">Catatan kirim: ${escHtml(p.catatanKirim)}</span>` : ""}</div>
     </div>`);
   }
 
@@ -1360,9 +1660,120 @@ function tampilStatistik() {
     kpi("uang", "Penjualan selesai", rp(total), "merah");
 }
 
-if (typeof document !== "undefined" && typeof location !== "undefined") {
-  const params = new URLSearchParams(location.search);
-  if (halamanSekarang() === "login.html" && params.get("nonaktif") === "1") {
-    setTimeout(() => toast("Akun kamu dinonaktifkan admin. Hubungi admin lewat WhatsApp."), 50);
+// Kompres foto ke DataURL JPEG ringan via canvas agar aman tersimpan di localStorage mode mock.
+function kompresFotoKeDataUrl(file, maxSisi = 1080, kualitas = 0.78) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("Gagal membaca berkas gambar."));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error("Berkas bukan gambar yang valid."));
+      img.onload = () => {
+        let w = img.naturalWidth || img.width;
+        let h = img.naturalHeight || img.height;
+        if (w > maxSisi || h > maxSisi) {
+          const skala = Math.min(maxSisi / w, maxSisi / h);
+          w = Math.round(w * skala);
+          h = Math.round(h * skala);
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL("image/jpeg", kualitas));
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+// Menghasilkan CSV UTF-8 dengan BOM untuk ekspor laporan penjualan yang rapi dibuka di Excel.
+function buatCsvLaporan(daftar) {
+  const escCsv = v => {
+    const teks = String(v ?? "").replace(/\r?\n/g, " ");
+    return /[",;]/.test(teks) ? `"${teks.replace(/"/g, '""')}"` : teks;
+  };
+  const header = ["No Invoice", "Tanggal", "Pelanggan", "Jumlah Menu", "Total Porsi", "Metode Pembayaran", "Status", "Total (Rp)"];
+  const baris = (Array.isArray(daftar) ? daftar : []).map(p => {
+    const detail = Array.isArray(p.detail) ? p.detail : [];
+    const totalPorsi = detail.reduce((t, d) => t + (Number(d.jumlah) || 0), 0);
+    const tglStr = tglLokal(tglSelesaiPesanan(p));
+    return [
+      p.noInvoice,
+      tglStr,
+      p.namaPelanggan,
+      detail.length,
+      totalPorsi,
+      p.metode || "Transfer BCA",
+      p.status,
+      Math.round(Number(p.total) || 0)
+    ].map(escCsv).join(",");
+  });
+  return "\uFEFF" + [header.map(escCsv).join(","), ...baris].join("\r\n");
+}
+
+// Modal lightbox zoom untuk memeriksa foto bukti pembayaran atau bukti pengiriman secara penuh.
+function bukaLightboxBukti(p, opsi = {}) {
+  if (!p || typeof document === "undefined") return;
+  const lama = document.getElementById("modal-lightbox-latar");
+  if (lama) lama.remove();
+
+  const adalahAntar = opsi.jenis === "antar";
+  const src = adalahAntar ? (p.buktiAntarData || "") : (p.buktiData || "");
+  const namaBerkas = adalahAntar ? (p.buktiAntar || "") : (p.bukti || "");
+  const catatanFoto = adalahAntar ? (p.catatanSerahTerima || "") : (p.catatanBayar || "");
+  const judul = adalahAntar
+    ? `Bukti pengiriman ${p.noInvoice}`
+    : `Bukti pembayaran ${p.noInvoice}`;
+  const sub = adalahAntar
+    ? `Kurir: ${p.kurir || "-"} · ${p.tglAntar ? (waktuRelatif(p.tglAntar) || fmtTanggalSingkat(p.tglAntar)) : "-"}`
+    : `${p.metode || "Transfer BCA"} · ${rp(p.total)} · ${p.namaPengirim ? "Pengirim: " + p.namaPengirim : "Pelanggan: " + p.namaPelanggan}`;
+
+  const latar = document.createElement("div");
+  latar.className = "popup-latar";
+  latar.id = "modal-lightbox-latar";
+  latar.innerHTML = `<div class="popup popup-lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-judul">
+    <div class="lightbox-bar">
+      <div>
+        <h2 id="lb-judul">${escHtml(judul)}</h2>
+        <p class="sub">${escHtml(sub)}</p>
+      </div>
+      <div class="lightbox-aksi">
+        ${src ? `<button type="button" class="out btn-kecil" id="lb-zoom">${ikon("zoom", 16)}<span>Perbesar</span></button>` : ""}
+        <button type="button" class="out ikon-saja popup-tutup" id="lb-tutup" aria-label="Tutup pratinjau">${ikon("tutup", 18)}</button>
+      </div>
+    </div>
+    <div class="lightbox-img-wrap" id="lb-wrap">
+      ${src
+        ? `<img src="${src}" alt="${escHtml(judul)}" id="lb-img">`
+        : `<div class="lightbox-kosong"><b>${escHtml(namaBerkas || "Berkas bukti tidak memiliki pratinjau gambar")}</b><small>Pratinjau gambar langsung tersedia untuk unggahan foto bukti.</small></div>`}
+    </div>
+    ${namaBerkas || catatanFoto ? `<p class="lightbox-file">${namaBerkas ? `Nama berkas: <b>${escHtml(namaBerkas)}</b>` : ""}${catatanFoto ? `${namaBerkas ? " · " : ""}Catatan: ${escHtml(catatanFoto)}` : ""}</p>` : ""}
+  </div>`;
+
+  document.body.appendChild(latar);
+  const tutup = () => {
+    document.removeEventListener("keydown", onEsc);
+    if (gerakDikurangi()) { latar.remove(); return; }
+    latar.classList.add("tutup");
+    setTimeout(() => latar.remove(), 180);
+  };
+  const onEsc = e => { if (e.key === "Escape") tutup(); };
+  document.addEventListener("keydown", onEsc);
+  latar.addEventListener("click", e => { if (e.target === latar) tutup(); });
+  latar.querySelector("#lb-tutup").addEventListener("click", tutup);
+
+  const btnZoom = latar.querySelector("#lb-zoom");
+  const img = latar.querySelector("#lb-img");
+  if (btnZoom && img) {
+    btnZoom.addEventListener("click", () => {
+      const diperbesar = img.classList.toggle("zoom");
+      btnZoom.querySelector("span").textContent = diperbesar ? "Ukuran normal" : "Perbesar";
+    });
   }
+  latar.querySelector("#lb-tutup").focus();
 }

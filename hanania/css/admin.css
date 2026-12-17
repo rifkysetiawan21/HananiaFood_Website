@@ -444,11 +444,14 @@ body.admin .row:has(label) {
 /* ---------- Layar kecil: sidebar jadi laci ---------- */
 @media(max-width:960px) {
   body.admin {
-    grid-template-columns: minmax(0, 1fr)
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 1fr;
+    padding-top: var(--tinggi-header)
   }
 
   body.admin>main {
-    grid-column: 1
+    grid-column: 1;
+    grid-row: 1
   }
 
   .akun-bar {
@@ -462,22 +465,26 @@ body.admin .row:has(label) {
     bottom: 0;
     height: auto;
     width: min(300px, 86vw);
-    z-index: 6;
+    z-index: 40;
     transform: translateX(-102%);
-    transition: transform .25s
+    transition: transform .25s;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain
   }
 
-  body.admin.menu-buka .sisi {
+  body.admin.menu-buka .sisi,
+  body.admin.nav-buka .sisi {
     transform: none;
     box-shadow: 8px 0 30px rgba(0, 0, 0, .25)
   }
 
-  body.admin.menu-buka .sisi-latar {
+  body.admin.menu-buka .sisi-latar,
+  body.admin.nav-buka .sisi-latar {
     display: block;
     position: fixed;
     inset: var(--tinggi-header) 0 0 0;
     background: rgba(18, 28, 13, .5);
-    z-index: 5;
+    z-index: 35;
     cursor: pointer
   }
 
@@ -1175,7 +1182,8 @@ button.ikon-saja {
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  min-width: 0
+  min-width: 0;
+  overflow-wrap: break-word
 }
 
 .pelanggan-ik {
@@ -1804,5 +1812,393 @@ body.admin .bar.toolbar-kolom {
   }
   .chip-bar-scroll .chip {
     flex: none
+  }
+}
+
+/* ---------- Panel Verifikasi Pembayaran Admin (admin-bayar.html) ---------- */
+.verif-panel {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start
+}
+
+.verif-bukti-box {
+  min-width: 0
+}
+
+button.verif-thumb-btn {
+  position: relative;
+  width: 100%;
+  padding: 0;
+  min-height: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1.5px solid var(--garis);
+  background: #fcfaf0;
+  box-shadow: none
+}
+
+button.verif-thumb-btn img {
+  width: 100%;
+  height: 152px;
+  object-fit: cover;
+  display: block
+}
+
+.verif-zoom-badge {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  padding: 5px 8px;
+  border-radius: 9px;
+  background: rgba(24, 38, 17, .82);
+  color: #fff;
+  font-size: .74rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  backdrop-filter: blur(4px)
+}
+
+button.verif-thumb-btn:hover {
+  border-color: var(--tinta);
+  background: #fcfaf0;
+  transform: none
+}
+
+.verif-file-kartu {
+  width: 100%;
+  min-height: 132px;
+  padding: 14px 12px;
+  border-radius: 14px;
+  border: 1.5px dashed var(--garis);
+  background: #fcfaf0;
+  color: var(--teks-gelap);
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  text-align: center;
+  gap: 6px;
+  box-shadow: none
+}
+
+button.verif-file-kartu:hover {
+  border-color: var(--tinta);
+  background: var(--latar);
+  transform: none
+}
+
+.verif-file-ik {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid var(--garis);
+  color: var(--tinta);
+  display: grid;
+  place-items: center
+}
+
+.verif-file-kartu b {
+  font-size: .82rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere
+}
+
+.verif-file-kartu small {
+  font-size: .72rem;
+  color: var(--abu);
+  font-weight: 600
+}
+
+.verif-detail-box {
+  display: grid;
+  gap: 12px;
+  min-width: 0
+}
+
+.verif-tolak-banner {
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: #fef2f2;
+  border: 1px solid #f5c2c0;
+  color: var(--merah);
+  font-size: .84rem;
+  line-height: 1.4
+}
+
+.verif-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px
+}
+
+.verif-meta-item {
+  padding: 9px 12px;
+  border-radius: 11px;
+  background: #fcfaf0;
+  border: 1px solid var(--garis);
+  min-width: 0;
+  overflow-wrap: break-word
+}
+
+.verif-meta-item.verif-span-2 {
+  grid-column: 1 / -1
+}
+
+.verif-meta-item small {
+  display: block;
+  font-size: .72rem;
+  font-weight: 700;
+  color: var(--abu)
+}
+
+.verif-meta-item b {
+  display: block;
+  margin-top: 2px;
+  font-size: .88rem;
+  color: var(--teks-gelap);
+  overflow-wrap: anywhere;
+  line-height: 1.35
+}
+
+.verif-meta-item .verif-nominal {
+  color: var(--tinta);
+  font-variant-numeric: tabular-nums
+}
+
+@media(max-width:720px) {
+  .verif-panel {
+    grid-template-columns: 1fr
+  }
+  button.verif-thumb-btn img {
+    height: 180px
+  }
+  .verif-meta-grid {
+    grid-template-columns: 1fr
+  }
+}
+
+/* ---------- Admin Produksi & Pengiriman ---------- */
+.rekap-dapur-card {
+  padding: 18px 20px;
+  margin-bottom: 20px;
+  background: #fff;
+  display: grid;
+  gap: 14px
+}
+
+.rekap-dapur-kepala {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap
+}
+
+body.admin .rekap-dapur-kepala h2 {
+  margin: 0;
+  font-size: 1.08rem
+}
+
+.rekap-kosong {
+  margin: 0;
+  color: var(--abu);
+  font-size: .9rem
+}
+
+.rekap-dapur-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px
+}
+
+.rekap-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: #fcfaf0;
+  border: 1px solid var(--garis)
+}
+
+.rekap-item-info {
+  min-width: 0;
+  display: grid;
+  gap: 2px
+}
+
+.rekap-item-info b {
+  font-size: .9rem;
+  color: var(--teks-gelap);
+  line-height: 1.25
+}
+
+.rekap-item-info small {
+  font-size: .74rem;
+  color: var(--abu);
+  font-weight: 600
+}
+
+.rekap-item-jml {
+  flex: none;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: var(--hijau-muda);
+  color: var(--tinta-2);
+  font-size: .82rem;
+  font-weight: 800;
+  white-space: nowrap
+}
+
+.prod-form-panel,
+.kirim-form-panel {
+  display: grid;
+  gap: 12px
+}
+
+.prod-form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 12px
+}
+
+.prod-form-grid label {
+  display: grid;
+  gap: 4px;
+  font-size: .84rem;
+  font-weight: 600
+}
+
+.prod-span-full {
+  grid-column: 1 / -1
+}
+
+.prod-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px
+}
+
+.kurir-aktif-kartu {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: #fcfaf0;
+  border: 1px solid var(--garis)
+}
+
+.kurir-aktif-info {
+  flex: 1;
+  min-width: 140px;
+  display: grid;
+  gap: 2px
+}
+
+.kurir-aktif-info b {
+  font-size: .94rem;
+  color: var(--teks-gelap)
+}
+
+.kurir-aktif-info small {
+  font-size: .78rem;
+  color: var(--abu)
+}
+
+/* ---------- Admin Laporan ---------- */
+.lap-kop-cetak {
+  display: none;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  border-bottom: 2px solid var(--garis)
+}
+
+.lap-preset-grup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px
+}
+
+button.preset-btn {
+  min-height: 36px;
+  padding: 5px 13px;
+  border-radius: 99px;
+  border: 1.5px solid var(--garis);
+  background: var(--latar);
+  color: var(--abu);
+  font-size: .84rem;
+  font-weight: 700;
+  box-shadow: none
+}
+
+button.preset-btn:hover {
+  background: var(--jingga-muda);
+  border-color: var(--kunyit);
+  color: var(--teks-gelap);
+  transform: none
+}
+
+button.preset-btn[aria-pressed="true"],
+button.preset-btn[aria-pressed="true"]:hover {
+  background: var(--tinta);
+  border-color: var(--tinta);
+  color: #fff;
+  transform: none
+}
+
+.lap-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px 12px
+}
+
+.lap-filter-grid label {
+  display: grid;
+  gap: 4px;
+  font-size: .84rem;
+  font-weight: 600
+}
+
+.lap-metode-daftar {
+  display: grid;
+  gap: 16px
+}
+
+.laris-isi.bar-bca {
+  background: linear-gradient(90deg, #25607f, #4c95bc)
+}
+
+.laris-isi.bar-qris {
+  background: linear-gradient(90deg, var(--kunyit), #f0a454)
+}
+
+@media(max-width:900px) {
+  .lap-filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+  }
+}
+
+@media(max-width:720px) {
+  .prod-form-grid,
+  .prod-info-grid {
+    grid-template-columns: 1fr
+  }
+}
+
+@media(max-width:540px) {
+  .lap-filter-grid {
+    grid-template-columns: 1fr
   }
 }

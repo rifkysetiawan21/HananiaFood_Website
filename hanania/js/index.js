@@ -80,6 +80,12 @@ function metaMenu(m) {
   }
   const satuan = m.satuan || "porsi";
   const stok = typeof m.stok === "number" ? m.stok : 0;
+  if (stok <= 0) {
+    return `<div class="kartu-meta-bar"><span class="kartu-meta habis">Stok habis</span></div>`;
+  }
+  if (stok <= 10) {
+    return `<div class="kartu-meta-bar"><span class="kartu-meta terbatas">Stok terbatas · ${stok} ${escHtml(satuan)}</span></div>`;
+  }
   return `<div class="kartu-meta-bar"><span class="kartu-meta">Stok ${stok} ${escHtml(satuan)}</span></div>`;
 }
 

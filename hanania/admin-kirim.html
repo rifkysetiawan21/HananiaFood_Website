@@ -3,43 +3,60 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pengiriman - Hanania Food</title>
-  <meta name="description" content="Penjadwalan kurir dan pengiriman.">
+  <title>Pengiriman &amp; Kurir — Hanania Food</title>
+  <meta name="description" content="Penugasan kurir, pemantauan antaran, dan verifikasi bukti pengiriman.">
   <meta name="page-type" content="service">
   <meta name="site-kind" content="other">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#ffffff">
-  <link rel="icon" type="image/png" href="img/brand/hanania-icon.png">
+  <link rel="icon" type="image/png" href="img/brand/hanania-logo-kompak.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
-  <link rel="stylesheet" href="css/base.css?v=3">
-  <link rel="stylesheet" href="css/layout.css?v=3">
-  <link rel="stylesheet" href="css/admin.css?v=3">
-  <link rel="stylesheet" href="css/tailwind.css?v=3">
-  <link rel="stylesheet" href="css/responsive.css?v=3">
+  <link rel="stylesheet" href="css/base.css?v=11">
+  <link rel="stylesheet" href="css/layout.css?v=11">
+  <link rel="stylesheet" href="css/admin.css?v=11">
+  <link rel="stylesheet" href="css/tailwind.css?v=11">
+  <link rel="stylesheet" href="css/responsive.css?v=11">
 </head>
 <body>
   <a class="skip" href="#utama">Lewati ke isi halaman</a>
   <header>
     <div class="wrap">
-      <a class="logo" href="index.html" aria-label="Hanania Food - beranda"><img src="img/brand/hanania-logo.png" alt="Hanania Food" width="907" height="311"></a>
-      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+      <a class="logo" href="index.html" aria-label="Hanania Food - beranda"><img src="img/brand/hanania-logo.png" alt="Hanania Food" width="900" height="315"></a>
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Buka navigasi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
       <nav id="nav" aria-label="Utama"></nav>
     </div>
   </header>
+
   <main id="utama">
     <section class="halaman">
       <div class="wrap">
-    <h1>Pengiriman</h1>
-    <p class="sub">Tetapkan kurir, pantau antaran, dan verifikasi bukti antar sebelum pesanan selesai.</p>
-    <div class="box stat" id="stat"></div>
-    <div id="daftar"></div>
+        <div class="kepala">
+          <div>
+            <h1>Pengiriman &amp; serah terima</h1>
+            <p class="sub">Tugaskan kurir untuk pesanan siap kirim, pantau pengiriman aktif, dan verifikasi foto bukti antar.</p>
+          </div>
+          <a class="btn out kecil" href="admin-produksi.html">Ke halaman produksi</a>
+        </div>
+
+        <div class="box stat" id="stat"></div>
+
+        <div class="bar toolbar-kolom">
+          <label class="cari">Cari invoice, pelanggan, atau nama kurir
+            <input type="search" id="cari-kirim" placeholder="Misalnya INV-0001, Budi, atau Rudi Kurir">
+          </label>
+          <div class="chip-grup chip-bar-scroll" id="chip-kirim" role="group" aria-label="Filter status pengiriman"></div>
+        </div>
+
+        <div id="daftar" aria-live="polite"></div>
       </div>
     </section>
   </main>
-  <div id="toast" role="status"></div>
-  <script src="js/data.js?v=3"></script>
-  <script src="js/admin-kirim.js?v=3"></script>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="js/data.js?v=11"></script>
+  <script src="js/api.js?v=11"></script>
+  <script src="js/admin-kirim.js?v=11"></script>
 </body>
 </html>

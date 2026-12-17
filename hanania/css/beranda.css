@@ -395,6 +395,16 @@
   color: #a24200
 }
 
+.kartu-meta.terbatas {
+  background: #fef3c7;
+  color: #9a3412
+}
+
+.kartu-meta.habis {
+  background: #fee2e2;
+  color: var(--merah)
+}
+
 .kartu-menu .bawah {
   display: flex;
   align-items: center;
@@ -475,20 +485,25 @@
   border-top: 3px solid var(--jingga-muda);
   padding-top: 20px;
   border-radius: 4px;
-  cursor: default
+  cursor: default;
+  min-width: 0
 }
 
 .alasan h3 {
   color: #fff;
   font-size: clamp(1.35rem, 2.2vw, 1.85rem);
   letter-spacing: -.01em;
-  line-height: 1.2
+  line-height: 1.2;
+  min-width: 0;
+  overflow-wrap: break-word
 }
 
 .alasan p {
   margin: 0;
   font-size: 1.02rem;
-  max-width: 36ch
+  max-width: 36ch;
+  min-width: 0;
+  overflow-wrap: break-word
 }
 
 .ikon-panggung {
@@ -497,7 +512,8 @@
   place-items: center start;
   width: 128px;
   height: 112px;
-  overflow: visible
+  overflow: visible;
+  flex-shrink: 0
 }
 
 .alasan .ikon img {

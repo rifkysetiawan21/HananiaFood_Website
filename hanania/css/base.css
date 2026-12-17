@@ -37,7 +37,8 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--tinggi-header) + 8px)
+  scroll-padding-top: calc(var(--tinggi-header) + 8px);
+  overflow-x: clip
 }
 
 body {
@@ -46,7 +47,8 @@ body {
   background: var(--latar);
   color: var(--teks);
   line-height: 1.6;
-  font-size: 16px
+  font-size: 16px;
+  overflow-x: clip
 }
 
 h1,
@@ -112,11 +114,19 @@ main p a:hover,
   outline-offset: 2px
 }
 
+.opsi-kartu:has(:focus-visible),
+.kartu-menu a:focus-visible,
+button:focus-visible,
+.btn:focus-visible {
+  outline: 3px solid var(--tinta);
+  outline-offset: 2px
+}
+
 .skip {
   position: absolute;
   left: var(--pad);
   top: -120px;
-  z-index: 30;
+  z-index: 80;
   background: var(--tinta);
   color: #fff;
   padding: 12px 18px;
@@ -1169,7 +1179,8 @@ button.mata-btn[aria-pressed="true"] {
   display: grid;
   gap: 4px;
   justify-items: start;
-  min-width: 0
+  min-width: 0;
+  overflow-wrap: break-word
 }
 
 .ak-meta h2 {
@@ -1218,7 +1229,7 @@ button.popup-tutup {
 
 .tab-bar {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px;
   padding: 5px;
   border-radius: 14px;
@@ -1626,4 +1637,311 @@ button.batal-chip.on {
   font-size: 1.38rem;
   color: var(--tinta);
   font-variant-numeric: tabular-nums
+}
+
+/* ---------- Utilitas Salin, Chip Tolak, & Lightbox Bukti ---------- */
+button.salin-btn,
+button.salin-btn-full {
+  background: #fff;
+  color: var(--tinta);
+  border: 1.5px solid var(--garis);
+  box-shadow: none
+}
+
+button.salin-btn-full {
+  width: 100%
+}
+
+button.salin-btn:hover,
+button.salin-btn-full:hover {
+  background: var(--hijau-muda);
+  border-color: var(--tinta);
+  color: var(--tinta-2);
+  transform: none
+}
+
+button.tolak-chip {
+  min-height: 34px;
+  padding: 5px 12px;
+  border-radius: 99px;
+  background: var(--latar);
+  border: 1px solid var(--garis);
+  color: var(--teks);
+  font-size: .8rem;
+  font-weight: 600;
+  box-shadow: none
+}
+
+button.tolak-chip:hover {
+  background: #fbeceb;
+  border-color: var(--merah);
+  transform: none
+}
+
+button.tolak-chip.on {
+  background: var(--merah);
+  border-color: var(--merah);
+  color: #fff
+}
+
+.popup.popup-lightbox {
+  max-width: 680px;
+  padding: 18px 20px;
+  display: grid;
+  gap: 14px
+}
+
+.lightbox-bar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px
+}
+
+.lightbox-bar h2 {
+  margin: 0;
+  font-size: 1.15rem
+}
+
+.lightbox-bar .sub {
+  margin: 3px 0 0;
+  font-size: .84rem
+}
+
+.lightbox-aksi {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none
+}
+
+.lightbox-img-wrap {
+  max-height: 68svh;
+  overflow: auto;
+  border-radius: 14px;
+  background: #f5f2e4;
+  border: 1px solid var(--garis);
+  display: grid;
+  place-items: center;
+  padding: 10px
+}
+
+.lightbox-img-wrap img {
+  max-width: 100%;
+  max-height: 62svh;
+  border-radius: 10px;
+  object-fit: contain;
+  transition: transform .22s ease;
+  transform-origin: top center
+}
+
+.lightbox-img-wrap img.zoom {
+  transform: scale(1.6);
+  margin-bottom: 180px
+}
+
+.lightbox-kosong {
+  padding: 36px 20px;
+  text-align: center;
+  display: grid;
+  gap: 6px;
+  color: var(--abu)
+}
+
+.lightbox-file {
+  margin: 0;
+  font-size: .82rem;
+  color: var(--abu)
+}
+
+/* ---------- Halaman Kurir Mobile-First (kurir.html) ---------- */
+.kurir-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px
+}
+
+.kurir-kpi-grid .kpi {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fff;
+  border: 1px solid var(--garis);
+  border-radius: var(--r);
+  padding: 14px 16px
+}
+
+.kurir-kpi-grid .kpi-ikon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  flex: none
+}
+
+.kurir-kpi-grid .kpi small {
+  display: block;
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--abu)
+}
+
+.kurir-kpi-grid .kpi b {
+  display: block;
+  font-size: 1.32rem;
+  font-weight: 800;
+  color: var(--teks-gelap)
+}
+
+.kurir-pelanggan-box {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 16px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #fcfaf0;
+  border: 1px solid var(--garis)
+}
+
+.kurir-alamat {
+  min-width: 0;
+  flex: 1 1 240px;
+  display: grid;
+  gap: 3px
+}
+
+.kurir-alamat small {
+  font-size: .74rem;
+  font-weight: 700;
+  color: var(--abu)
+}
+
+.kurir-alamat b {
+  font-size: .95rem;
+  color: var(--teks-gelap);
+  line-height: 1.4;
+  overflow-wrap: anywhere
+}
+
+.kurir-alamat span {
+  font-size: .82rem;
+  color: var(--abu);
+  font-weight: 600
+}
+
+.kurir-aksi-cepat {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px
+}
+
+.kurir-item-list {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid var(--garis)
+}
+
+.kurir-item-baris {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-block: 4px;
+  border-bottom: 1px dashed var(--garis)
+}
+
+.kurir-item-baris:last-child {
+  border-bottom: 0
+}
+
+.kurir-item-baris b {
+  font-size: .9rem;
+  color: var(--teks-gelap)
+}
+
+.kurir-estimasi-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px
+}
+
+.kurir-estimasi-form label {
+  display: grid;
+  gap: 4px;
+  font-size: .84rem;
+  font-weight: 600
+}
+
+.kurir-upload-box {
+  display: grid;
+  gap: 12px;
+  padding-top: 8px
+}
+
+.kurir-upload-box label {
+  display: grid;
+  gap: 5px;
+  font-size: .86rem;
+  font-weight: 600
+}
+
+.kurir-submit-btn {
+  width: 100%
+}
+
+.kurir-status-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--garis);
+  background: var(--latar)
+}
+
+.kurir-status-info.tunggu {
+  background: #fffbeb;
+  border-color: #f5d87e
+}
+
+.kurir-status-info.lunas {
+  background: var(--hijau-muda);
+  border-color: #b7d39c
+}
+
+.kurir-status-info b {
+  display: block;
+  font-size: .92rem;
+  color: var(--teks-gelap)
+}
+
+.kurir-status-info small {
+  display: block;
+  font-size: .8rem;
+  color: var(--abu)
+}
+
+/* Lightbox selalu di atas modal lain (misal modal akun/bayar), dan aset brand menjaga rasio aspek */
+#modal-lightbox-latar {
+  z-index: 1050
+}
+
+.logo img,
+.logo-footer,
+.inv-logo,
+.auth-maskot,
+.kosong-keranjang img,
+.kosong-pesanan img,
+.alasan .ikon img {
+  object-fit: contain
 }

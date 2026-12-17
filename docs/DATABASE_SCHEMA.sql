@@ -120,11 +120,15 @@ CREATE TABLE pesanan (
   no_invoice VARCHAR(30) NOT NULL,
   id_pelanggan INT UNSIGNED NOT NULL,
   cara_serah ENUM('Antar', 'Ambil') NOT NULL DEFAULT 'Antar',
+  no_telp_penerima VARCHAR(20) NOT NULL DEFAULT '',
   alamat_kirim TEXT NULL,
   tgl_butuh DATE NOT NULL,
   jam_butuh TIME NOT NULL,
+  catatan_pesanan VARCHAR(255) NULL,
   tanggal_pesan DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   total_harga DECIMAL(14, 2) NOT NULL,
+  stok_dikurangi TINYINT(1) NOT NULL DEFAULT 1,
+  stok_dikembalikan TINYINT(1) NOT NULL DEFAULT 0,
   status ENUM(
     'Menunggu Pembayaran',
     'Menunggu Verifikasi',
@@ -138,7 +142,10 @@ CREATE TABLE pesanan (
     'Dibatalkan'
   ) NOT NULL DEFAULT 'Menunggu Pembayaran',
   catatan_batal VARCHAR(255) NULL,
+  tgl_batal DATETIME NULL,
+  dibatalkan_oleh ENUM('pelanggan', 'admin') NULL,
   tgl_selesai DATETIME NULL,
+  dikonfirmasi_oleh ENUM('pelanggan', 'admin') NULL,
   dilihat_pelanggan TINYINT(1) NOT NULL DEFAULT 0,
   dilihat_admin TINYINT(1) NOT NULL DEFAULT 0,
   UNIQUE KEY uq_pesanan_invoice (no_invoice),
@@ -152,6 +159,8 @@ CREATE TABLE detail_pesanan (
   id_pesanan INT UNSIGNED NOT NULL,
   id_menu INT UNSIGNED NULL,
   nama_menu_snapshot VARCHAR(100) NOT NULL,
+  kategori_snapshot VARCHAR(50) NULL,
+  satuan_snapshot VARCHAR(30) NOT NULL DEFAULT 'porsi',
   jumlah INT NOT NULL,
   harga_satuan DECIMAL(12, 2) NOT NULL,
   KEY idx_dp_pesanan (id_pesanan),
@@ -164,12 +173,17 @@ CREATE TABLE detail_pesanan (
 CREATE TABLE pembayaran (
   id_pembayaran INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   id_pesanan INT UNSIGNED NOT NULL,
-  metode ENUM('Transfer Bank', 'QRIS') NOT NULL,
+  metode ENUM('Transfer BCA', 'Transfer Bank', 'QRIS') NOT NULL DEFAULT 'Transfer BCA',
   nominal DECIMAL(14, 2) NOT NULL,
   bukti_path VARCHAR(255) NULL,
+  nama_pengirim VARCHAR(100) NULL,
+  catatan_pengirim VARCHAR(255) NULL,
+  tgl_unggah_bukti DATETIME NULL,
   tanggal_bayar DATETIME NULL,
   status ENUM('Menunggu Pembayaran', 'Menunggu Verifikasi', 'Diterima', 'Ditolak') NOT NULL DEFAULT 'Menunggu Pembayaran',
-  catatan_admin VARCHAR(255) NULL,
+  catatan_admin VARCHAR(255) NULL COMMENT 'Menyimpan alasanTolakBayar saat pembayaran ditolak',
+  tgl_verifikasi DATETIME NULL,
+  tgl_tolak DATETIME NULL,
   nama_bank VARCHAR(60) NULL,
   no_rekening VARCHAR(50) NULL,
   atas_nama VARCHAR(100) NULL,
@@ -188,8 +202,12 @@ CREATE TABLE produksi (
   id_produksi INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   id_pesanan INT UNSIGNED NOT NULL,
   jadwal_produksi DATE NULL,
+  jam_mulai TIME NULL,
+  estimasi_selesai TIME NULL,
   status_produksi ENUM('Belum dijadwalkan', 'Dijadwalkan', 'Sedang diproses', 'Selesai dikemas') NOT NULL DEFAULT 'Belum dijadwalkan',
   catatan_hasil VARCHAR(255) NULL,
+  tgl_mulai DATETIME NULL,
+  tgl_selesai DATETIME NULL,
   id_admin INT UNSIGNED NULL,
   UNIQUE KEY uq_produksi_pesanan (id_pesanan),
   CONSTRAINT fk_produksi_pesanan FOREIGN KEY (id_pesanan) REFERENCES pesanan(id_pesanan) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -202,8 +220,14 @@ CREATE TABLE pengiriman (
   id_kurir INT UNSIGNED NULL,
   jadwal_kirim DATE NULL,
   estimasi_tiba TIME NULL,
+  catatan_kirim VARCHAR(255) NULL,
   tanggal_terima DATETIME NULL,
   bukti_antar_path VARCHAR(255) NULL,
+  catatan_serah_terima VARCHAR(255) NULL,
+  tgl_unggah_bukti DATETIME NULL,
+  tgl_verifikasi_antar DATETIME NULL,
+  status_bukti_antar ENUM('', 'menunggu', 'terverifikasi', 'ditolak') NOT NULL DEFAULT '',
+  alasan_tolak_bukti VARCHAR(255) NULL,
   catatan_antar VARCHAR(255) NULL,
   status_kirim ENUM('Menunggu Penugasan', 'Siap Dikirim', 'Dikirim', 'Terkirim', 'Selesai') NOT NULL DEFAULT 'Menunggu Penugasan',
   UNIQUE KEY uq_pengiriman_pesanan (id_pesanan),
@@ -213,12 +237,15 @@ CREATE TABLE pengiriman (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- 7. NOTIFIKASI IN-APP & LOG LAPORAN (NotifikasiInApp, LaporanPenjualan)
+-- Catatan: target role:admin pada mode mock di-fan-out per id_pengguna admin di backend.
 
 CREATE TABLE notifikasi_in_app (
   id_notifikasi INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   id_pengguna INT UNSIGNED NOT NULL,
+  judul VARCHAR(120) NOT NULL DEFAULT 'Pembaruan',
   pesan VARCHAR(255) NOT NULL,
   tautan VARCHAR(120) NULL,
+  kategori ENUM('info', 'pesanan', 'bayar', 'sukses', 'peringatan') NOT NULL DEFAULT 'info',
   dibaca TINYINT(1) NOT NULL DEFAULT 0,
   dibuat_pada DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   KEY idx_notif_pengguna_dibaca (id_pengguna, dibaca),
@@ -260,18 +287,49 @@ INSERT INTO menu (id_menu, id_kategori, jenis_menu, nama, deskripsi, harga_dasar
   (2, 1, 'satuan', 'Nasi Kuning Komplit', 'Nasi kuning, telur, serundeng, perkedel.', 22000.00, 'nasi-kuning-komplit.jpg', 1),
   (3, 2, 'satuan', 'Risoles Ragout', 'Isi ragout ayam dan sayur.', 5000.00, 'risoles-ragout.jpg', 1),
   (4, 3, 'satuan', 'Es Teh Manis', 'Teh seduh dingin.', 4000.00, 'es-teh-manis.jpg', 1),
-  (5, 4, 'paket', 'Paket Rapat', 'Satu nasi box, satu snack, satu minuman.', 0.00, 'paket-rapat.jpg', 1);
+  (5, 4, 'paket', 'Paket Rapat', 'Satu nasi box, satu snack, satu minuman.', 0.00, 'paket-rapat.jpg', 1),
+  (6, 1, 'satuan', 'Nasi Box Rendang Daging', 'Nasi putih, rendang daging sapi empuk, daun singkong rebus, telur balado, sambal ijo.', 32000.00, 'nasi-box-rendang-daging.jpg', 1),
+  (7, 1, 'satuan', 'Nasi Box Ayam Kremes', 'Nasi hangat, ayam goreng kremes renyah, tahu tempe bacem, lalapan segar, sambal terasi.', 26000.00, 'nasi-box-ayam-kremes.jpg', 1),
+  (8, 2, 'satuan', 'Snack Box 3 Isian', 'Lemper ayam bakar, kue sus vla vanila, dan kroket kentang isi daging.', 14000.00, 'snack-box-3-isian.jpg', 1),
+  (9, 2, 'satuan', 'Pastel Ayam Telur', 'Kulit renyah berisi suwiran ayam gurih, wortel, kentang, dan potongan telur rebus.', 6000.00, 'pastel-ayam-telur.jpg', 1),
+  (10, 2, 'satuan', 'Brownies Kukus Potong', 'Brownies cokelat kukus lembut dengan taburan keju parut dan irisan almon.', 7000.00, 'brownies-kukus-potong.jpg', 1),
+  (11, 3, 'satuan', 'Es Jeruk Peras Murni', 'Perasan jeruk manis segar dengan es batu dan sedikit gula cair alami.', 8000.00, 'es-jeruk-peras-murni.jpg', 1),
+  (12, 3, 'satuan', 'Wedang Jahe Rempah', 'Seduhan jahe merah bakar, serai, kayu manis, dan gula aren dalam botol 250 ml.', 10000.00, 'wedang-jahe-rempah.jpg', 1),
+  (13, 3, 'satuan', 'Infused Water Lemon Mint', 'Air mineral dingin dengan irisan lemon segar, timun, dan daun mint dalam botol 330 ml.', 9000.00, 'infused-water-lemon-mint.jpg', 1),
+  (14, 4, 'paket', 'Paket Arisan Keluarga', 'Nasi box rendang daging, pastel ayam telur, dan es jeruk peras murni untuk acara keluarga.', 0.00, 'paket-arisan-keluarga.jpg', 1),
+  (15, 4, 'paket', 'Paket Syukuran Tumpeng Mini', 'Nasi kuning komplit gaya tumpeng mini, brownies kukus potong, dan wedang jahe rempah.', 0.00, 'paket-syukuran-tumpeng-mini.jpg', 1),
+  (16, 4, 'paket', 'Paket Coffee Break Kantor', 'Snack box 3 isian, brownies kukus potong, dan infused water lemon mint untuk jeda rapat.', 0.00, 'paket-coffee-break-kantor.jpg', 1);
 
 INSERT INTO menu_satuan (id_menu, satuan, stok) VALUES
   (1, 'box', 100),
   (2, 'box', 100),
   (3, 'pcs', 200),
-  (4, 'cup', 200);
+  (4, 'cup', 200),
+  (6, 'box', 60),
+  (7, 'box', 8),
+  (8, 'box', 120),
+  (9, 'pcs', 150),
+  (10, 'pcs', 140),
+  (11, 'cup', 150),
+  (12, 'botol', 80),
+  (13, 'botol', 90);
 
 INSERT INTO paket_catering (id_menu, diskon_persen, minimal_porsi) VALUES
-  (5, 10.00, 10);
+  (5, 10.00, 10),
+  (14, 15.00, 25),
+  (15, 12.00, 15),
+  (16, 10.00, 20);
 
 INSERT INTO paket_catering_item (id_paket, id_menu_satuan, jumlah_komponen) VALUES
   (5, 1, 1),
   (5, 3, 1),
-  (5, 4, 1);
+  (5, 4, 1),
+  (14, 6, 1),
+  (14, 9, 1),
+  (14, 11, 1),
+  (15, 2, 1),
+  (15, 10, 1),
+  (15, 12, 1),
+  (16, 8, 1),
+  (16, 10, 1),
+  (16, 13, 1);

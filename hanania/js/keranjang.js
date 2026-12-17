@@ -20,7 +20,7 @@ function pesanValidasiItem(item) {
 
 function htmlKosong() {
   return `<div class="kosong kosong-keranjang">
-    <img src="img/brand/maskot-hanania.png" alt="" width="140" height="196">
+    <img src="img/brand/maskot-hanania.png" alt="Maskot Hanania Food" width="140" height="196">
     <h2>Keranjang masih kosong</h2>
     <p>Pilih nasi box, snack, minuman, atau paket catering favoritmu dulu.</p>
     <a class="btn" href="index.html#menu">Lihat katalog menu</a>

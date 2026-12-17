@@ -622,3 +622,348 @@
   font-size: 1.32rem;
   font-variant-numeric: tabular-nums
 }
+
+/* ---------- Halaman Pembayaran Pelanggan (bayar.html) ---------- */
+.bayar-grid {
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px, .85fr);
+  align-items: start
+}
+
+.bayar-card {
+  padding: 24px;
+  display: grid;
+  gap: 22px
+}
+
+.bayar-blok {
+  display: grid;
+  gap: 14px
+}
+
+.bayar-blok + .bayar-blok {
+  padding-top: 20px;
+  border-top: 1px dashed var(--garis)
+}
+
+.bayar-blok h2 {
+  margin: 0;
+  font-size: 1.06rem;
+  color: var(--teks-gelap)
+}
+
+.bayar-metode-tab {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 5px;
+  border-radius: 14px;
+  background: var(--latar);
+  border: 1px solid var(--garis)
+}
+
+.bayar-tolak-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 15px;
+  border-radius: 14px;
+  background: #fef2f2;
+  border: 1.5px solid #f5b5b2;
+  color: var(--merah)
+}
+
+.bayar-tolak-banner > div {
+  min-width: 0;
+  overflow-wrap: break-word
+}
+
+.bayar-tolak-banner svg {
+  flex: none;
+  margin-top: 2px
+}
+
+.bayar-tolak-banner b {
+  display: block;
+  font-size: .94rem
+}
+
+.bayar-tolak-banner p {
+  margin: 3px 0 0;
+  font-size: .86rem;
+  line-height: 1.45
+}
+
+.rekening-kartu {
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #fcfaf0 0%, #f5efcf 100%);
+  border: 1.5px solid var(--garis);
+  display: grid;
+  gap: 12px
+}
+
+.rekening-baris {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px
+}
+
+.rekening-baris small,
+.rekening-nomor-blok small {
+  display: block;
+  font-size: .74rem;
+  font-weight: 700;
+  color: var(--abu)
+}
+
+.rekening-baris b {
+  font-size: 1rem;
+  color: var(--teks-gelap)
+}
+
+.rekening-nomor-blok {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid var(--garis)
+}
+
+.rekening-angka {
+  display: block;
+  font-size: 1.35rem;
+  letter-spacing: .04em;
+  color: var(--tinta-2);
+  font-variant-numeric: tabular-nums
+}
+
+.rekening-nomor-blok span {
+  font-size: .84rem;
+  font-weight: 600;
+  color: var(--abu)
+}
+
+.rekening-petunjuk {
+  margin: 0;
+  font-size: .84rem;
+  color: var(--abu)
+}
+
+.qris-kartu {
+  display: grid;
+  grid-template-columns: 196px minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  padding: 16px;
+  border-radius: 16px;
+  background: #fcfaf0;
+  border: 1.5px solid var(--garis)
+}
+
+.qris-svg-box {
+  width: 196px;
+  padding: 10px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid var(--garis);
+  box-shadow: var(--bayangan)
+}
+
+.qris-svg {
+  width: 100%;
+  height: auto;
+  display: block
+}
+
+.qris-info {
+  display: grid;
+  gap: 8px;
+  justify-items: start
+}
+
+.qris-info h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  color: var(--teks-gelap)
+}
+
+.qris-info p {
+  margin: 0;
+  font-size: .86rem;
+  color: var(--abu);
+  line-height: 1.5
+}
+
+.dropzone {
+  border: 2px dashed #c8c096;
+  border-radius: 16px;
+  background: #fcfaf0;
+  padding: 18px;
+  transition: border-color .2s ease, background .2s ease
+}
+
+.dropzone.dropzone-aktif {
+  border-color: var(--tinta);
+  background: var(--hijau-muda)
+}
+
+.dropzone-kosong {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 14px 8px
+}
+
+.dropzone-ik {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid var(--garis);
+  color: var(--tinta);
+  display: grid;
+  place-items: center
+}
+
+.dropzone-kosong b {
+  font-size: .96rem;
+  color: var(--teks-gelap)
+}
+
+.dropzone-kosong small {
+  font-size: .8rem;
+  color: var(--abu)
+}
+
+.dropzone-pratinjau {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px
+}
+
+.dropzone-pratinjau img {
+  width: 132px;
+  height: 132px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--garis);
+  background: #fff
+}
+
+.dropzone-meta {
+  display: grid;
+  gap: 10px
+}
+
+.dropzone-meta b {
+  display: block;
+  font-size: .92rem;
+  color: var(--teks-gelap);
+  overflow-wrap: anywhere
+}
+
+.dropzone-meta small {
+  font-size: .8rem;
+  color: var(--tinta);
+  font-weight: 600
+}
+
+.bayar-ringkas .co-ringkas-kepala {
+  align-items: flex-start
+}
+
+.bayar-ringkas .kp-invoice {
+  margin-bottom: 4px
+}
+
+.bayar-jadwal-info {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--latar);
+  border: 1px solid var(--garis);
+  margin-bottom: 12px;
+  display: grid;
+  gap: 2px
+}
+
+.bayar-jadwal-info small {
+  font-size: .74rem;
+  font-weight: 700;
+  color: var(--abu)
+}
+
+.bayar-jadwal-info b {
+  font-size: .88rem;
+  color: var(--teks-gelap)
+}
+
+.bayar-status-card {
+  gap: 16px
+}
+
+.bayar-status-kepala {
+  display: flex;
+  align-items: center;
+  gap: 14px
+}
+
+.bayar-status-kepala h2 {
+  margin: 6px 0 0;
+  font-size: 1.25rem
+}
+
+.bayar-status-ik {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  flex: none
+}
+
+.bayar-status-ik.tunggu { background: var(--jingga-muda); color: #7a5c00 }
+.bayar-status-ik.lunas { background: var(--hijau-muda); color: var(--tinta-2) }
+.bayar-status-ik.batal { background: #fbeceb; color: var(--merah) }
+
+button.bayar-preview-btn {
+  padding: 0;
+  border: 1px solid var(--garis);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fcfaf0;
+  color: var(--tinta);
+  display: grid;
+  justify-items: stretch;
+  box-shadow: none
+}
+
+button.bayar-preview-btn img {
+  width: 100%;
+  max-height: 260px;
+  object-fit: cover;
+  display: block
+}
+
+button.bayar-preview-btn span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  font-size: .82rem;
+  font-weight: 700;
+  background: var(--latar)
+}
+
+button.bayar-preview-btn:hover {
+  border-color: var(--tinta);
+  background: var(--latar);
+  transform: none
+}
