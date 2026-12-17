@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Laporan - Hanania Food</title>
-  <meta name="description" content="Laporan penjualan.">
+  <title>Laporan Penjualan - Hanania Food</title>
+  <meta name="description" content="Rekap penjualan, kontribusi menu, metode pembayaran, ekspor CSV, dan cetak laporan resmi.">
   <meta name="page-type" content="service">
   <meta name="site-kind" content="other">
   <meta name="robots" content="noindex">
@@ -13,11 +13,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
-  <link rel="stylesheet" href="css/base.css?v=3">
-  <link rel="stylesheet" href="css/layout.css?v=3">
-  <link rel="stylesheet" href="css/admin.css?v=3">
-  <link rel="stylesheet" href="css/tailwind.css?v=3">
-  <link rel="stylesheet" href="css/responsive.css?v=3">
+  <link rel="stylesheet" href="css/base.css?v=8">
+  <link rel="stylesheet" href="css/layout.css?v=8">
+  <link rel="stylesheet" href="css/admin.css?v=8">
+  <link rel="stylesheet" href="css/tailwind.css?v=8">
+  <link rel="stylesheet" href="css/responsive.css?v=8">
 </head>
 <body>
   <a class="skip" href="#utama">Lewati ke isi halaman</a>
@@ -28,28 +28,104 @@
       <nav id="nav" aria-label="Utama"></nav>
     </div>
   </header>
+
   <main id="utama">
     <section class="halaman">
       <div class="wrap">
-    <h1>Laporan penjualan</h1>
-    <p class="sub">Hanya pesanan berstatus Selesai yang dihitung.</p>
-    <div class="box stat" id="stat"></div>
-    <div class="bar">
-      <label>Periode
-        <select id="periode">
-          <option value="1">Harian</option><option value="7">Mingguan</option><option value="30">Bulanan</option><option value="">Pilih tanggal</option>
-        </select>
-      </label>
-      <label>Dari tanggal <input type="date" id="dari"></label>
-      <label>Sampai tanggal <input type="date" id="sampai"></label>
-      <button class="out" id="cetak">Cetak laporan</button>
-    </div>
-    <div id="isi"></div>
+        <div class="lap-kop-cetak" id="lap-kop-cetak">
+          <div class="inv-brand">
+            <img class="inv-logo" src="img/brand/hanania-logo.png" alt="Hanania Food" width="900" height="315">
+            <p class="inv-kontak" id="lap-kop-kontak"></p>
+          </div>
+          <div class="inv-kode-blok">
+            <small>LAPORAN PENJUALAN RESMI</small>
+            <h2>Hanania Food Catering</h2>
+            <span id="lap-kop-periode"></span>
+          </div>
+        </div>
+
+        <div class="kepala no-print">
+          <div>
+            <h1>Laporan penjualan</h1>
+            <p class="sub">Analisis omzet, kontribusi menu, metode bayar, ekspor CSV, dan cetak laporan periode.</p>
+          </div>
+          <div class="row">
+            <button type="button" class="out btn-kecil" id="btn-csv"></button>
+            <button type="button" class="btn-kecil" id="btn-cetak"></button>
+          </div>
+        </div>
+
+        <div class="bar toolbar-kolom no-print">
+          <div class="lap-preset-grup" id="lap-preset" role="group" aria-label="Preset rentang tanggal">
+            <button type="button" class="preset-btn" data-preset="7" aria-pressed="false">7 Hari</button>
+            <button type="button" class="preset-btn" data-preset="30" aria-pressed="true">30 Hari</button>
+            <button type="button" class="preset-btn" data-preset="bulan" aria-pressed="false">Bulan Ini</button>
+            <button type="button" class="preset-btn" data-preset="semua" aria-pressed="false">Semua</button>
+          </div>
+          <div class="lap-filter-grid">
+            <label>Dari tanggal
+              <input type="date" id="dari">
+            </label>
+            <label>Sampai tanggal
+              <input type="date" id="sampai">
+            </label>
+            <label>Status pesanan
+              <select id="filter-status">
+                <option value="terverifikasi">Semua Terverifikasi</option>
+                <option value="selesai">Hanya Selesai</option>
+                <option value="semua">Semua Status</option>
+              </select>
+            </label>
+            <label>Metode pembayaran
+              <select id="filter-metode">
+                <option value="">Semua Metode</option>
+                <option value="Transfer BCA">Transfer BCA</option>
+                <option value="QRIS">QRIS</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="box stat" id="stat" data-reveal></div>
+
+        <div class="dash-grid-2">
+          <section class="box chart-card" aria-labelledby="judul-lap-metode" data-reveal data-delay="50">
+            <div class="chart-kepala">
+              <div>
+                <h2 id="judul-lap-metode">Rekap per metode pembayaran</h2>
+                <p class="chart-sub">Proporsi transaksi Transfer BCA dan QRIS</p>
+              </div>
+            </div>
+            <div id="rekap-metode"></div>
+          </section>
+
+          <section class="box chart-card" aria-labelledby="judul-lap-menu" data-reveal data-delay="90">
+            <div class="chart-kepala">
+              <div>
+                <h2 id="judul-lap-menu">Rekap penjualan per menu</h2>
+                <p class="chart-sub">Volume porsi terjual dan kontribusi omzet</p>
+              </div>
+            </div>
+            <div id="rekap-menu"></div>
+          </section>
+        </div>
+
+        <section class="box chart-card" aria-labelledby="judul-lap-rincian" data-reveal data-delay="120">
+          <div class="chart-kepala">
+            <div>
+              <h2 id="judul-lap-rincian">Rincian transaksi</h2>
+              <p class="chart-sub" id="lap-sub-periode"></p>
+            </div>
+          </div>
+          <div id="isi"></div>
+        </section>
       </div>
     </section>
   </main>
-  <div id="toast" role="status"></div>
-  <script src="js/data.js?v=3"></script>
-  <script src="js/admin-laporan.js?v=3"></script>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="js/data.js?v=8"></script>
+  <script src="js/api.js?v=8"></script>
+  <script src="js/admin-laporan.js?v=8"></script>
 </body>
 </html>

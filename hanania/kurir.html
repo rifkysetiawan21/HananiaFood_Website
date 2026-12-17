@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tugas Antar - Hanania Food</title>
-  <meta name="description" content="Daftar tugas antar untuk kurir.">
+  <meta name="description" content="Daftar tugas antar kurir, navigasi peta, kontak pelanggan, dan unggah bukti serah terima.">
   <meta name="page-type" content="service">
   <meta name="site-kind" content="other">
   <meta name="robots" content="noindex">
@@ -13,10 +13,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
-  <link rel="stylesheet" href="css/base.css?v=3">
-  <link rel="stylesheet" href="css/layout.css?v=3">
-  <link rel="stylesheet" href="css/tailwind.css?v=3">
-  <link rel="stylesheet" href="css/responsive.css?v=3">
+  <link rel="stylesheet" href="css/base.css?v=8">
+  <link rel="stylesheet" href="css/layout.css?v=8">
+  <link rel="stylesheet" href="css/keranjang.css?v=8">
+  <link rel="stylesheet" href="css/tailwind.css?v=8">
+  <link rel="stylesheet" href="css/responsive.css?v=8">
 </head>
 <body>
   <a class="skip" href="#utama">Lewati ke isi halaman</a>
@@ -27,17 +28,27 @@
       <nav id="nav" aria-label="Utama"></nav>
     </div>
   </header>
+
   <main id="utama">
     <section class="halaman">
       <div class="wrap">
-    <h1>Tugas antar</h1>
-    <p class="sub" id="info"></p>
-    <div id="daftar"></div>
+        <div class="pesanan-kepala">
+          <div>
+            <h1>Tugas antar kurir</h1>
+            <p class="sub" id="info"></p>
+          </div>
+        </div>
+
+        <div class="kurir-kpi-grid" id="stat-kurir"></div>
+        <div class="chip-bar" id="chip-kurir" role="group" aria-label="Filter tugas kurir"></div>
+        <div id="daftar" aria-live="polite"></div>
       </div>
     </section>
   </main>
-  <div id="toast" role="status"></div>
-  <script src="js/data.js?v=3"></script>
-  <script src="js/kurir.js?v=3"></script>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="js/data.js?v=8"></script>
+  <script src="js/api.js?v=8"></script>
+  <script src="js/kurir.js?v=8"></script>
 </body>
 </html>

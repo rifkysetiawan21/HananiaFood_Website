@@ -396,6 +396,15 @@
   .popup.popup-akun {
     padding: 18px
   }
+  .kurir-kpi-grid {
+    grid-template-columns: 1fr
+  }
+  .kurir-aksi-cepat {
+    width: 100%
+  }
+  .kurir-aksi-cepat .btn {
+    flex: 1
+  }
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -449,5 +458,40 @@
     max-height: none !important;
     overflow: visible !important;
     padding: 0 !important
+  }
+  body.admin {
+    display: block !important
+  }
+  body.admin main .wrap {
+    max-width: none !important;
+    padding: 0 !important
+  }
+  .lap-kop-cetak {
+    display: flex !important
+  }
+  body.admin .box.stat {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 10px !important
+  }
+  .chart-card,
+  .kpi {
+    box-shadow: none !important;
+    break-inside: avoid
+  }
+  .tabel-kartu td::before {
+    display: none !important
+  }
+  .tabel-kartu table { display: table !important; }
+  .tabel-kartu thead { display: table-header-group !important; }
+  .tabel-kartu tbody { display: table-row-group !important; }
+  .tabel-kartu tfoot { display: table-footer-group !important; }
+  .tabel-kartu tr { display: table-row !important; }
+  .tabel-kartu th,
+  .tabel-kartu td {
+    display: table-cell !important;
+    width: auto !important;
+    text-align: left !important;
+    padding: 8px 10px !important;
+    border-bottom: 1px solid var(--garis) !important
   }
 }

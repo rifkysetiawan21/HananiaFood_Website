@@ -164,7 +164,10 @@ const IKON = {
   unggah: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/>',
   zoom: '<circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/>',
   qris: '<rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/>',
-  cekSemua: '<path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/>'
+  cekSemua: '<path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/>',
+  peta: '<polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" x2="9" y1="3" y2="18"/><line x1="15" x2="15" y1="6" y2="21"/>',
+  unduh: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',
+  cekUlang: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>'
 };
 function ikon(nama, ukuran) {
   const u = ukuran || 20;
@@ -1381,25 +1384,28 @@ function kartuPesanan(p, isiTambahan) {
     </div>`);
   }
   if (p.produksi && p.produksi.status && p.produksi.status !== "Belum dijadwalkan") {
+    const jamProd = [p.produksi.jamMulai ? `Mulai ${p.produksi.jamMulai} WIB` : "", p.produksi.estimasiSelesai ? `Selesai ${p.produksi.estimasiSelesai} WIB` : ""].filter(Boolean).join(" · ");
     metaBlok.push(`<div class="kp-meta-blok">
       <span class="kp-meta-ik">${ikon("produksi", 16)}</span>
-      <div><small>Produksi</small><b>${escHtml(p.produksi.status)}</b>${p.produksi.jadwal ? `<span class="kp-meta-sub">Jadwal ${escHtml(fmtTanggal(p.produksi.jadwal))}</span>` : ""}${p.produksi.catatan ? `<span class="kp-meta-sub">Catatan: ${escHtml(p.produksi.catatan)}</span>` : ""}</div>
+      <div><small>Produksi</small><b>${escHtml(p.produksi.status)}</b>${p.produksi.jadwal ? `<span class="kp-meta-sub">Jadwal ${escHtml(fmtTanggal(p.produksi.jadwal))}${jamProd ? " · " + escHtml(jamProd) : ""}</span>` : (jamProd ? `<span class="kp-meta-sub">${escHtml(jamProd)}</span>` : "")}${p.produksi.catatan ? `<span class="kp-meta-sub">Catatan: ${escHtml(p.produksi.catatan)}</span>` : ""}</div>
     </div>`);
   }
   if (p.status === "Terkirim") {
     metaBlok.push(`<div class="kp-meta-blok kp-meta-info">
       <span class="kp-meta-ik">${ikon("kirim", 16)}</span>
-      <div><small>Pengantaran</small><b>Sudah diantar${p.kurir ? " oleh " + escHtml(p.kurir) : ""}</b><span class="kp-meta-sub">Menunggu verifikasi bukti antar oleh admin</span></div>
+      <div><small>Pengantaran</small><b>Sudah diantar${p.kurir ? " oleh " + escHtml(p.kurir) : ""}</b><span class="kp-meta-sub">Bukti antar terverifikasi — menunggu konfirmasi diterima</span></div>
     </div>`);
   } else if (p.kurir || (p.estimasiTiba && ["Siap Dikirim", "Dikirim"].includes(p.status))) {
     const tglEst = p.jadwal || p.tglButuh;
     const barisKurir = p.kurir ? `Kurir ${escHtml(p.kurir)}` : "Kurir ditugaskan";
-    const subEst = p.estimasiTiba && ["Siap Dikirim", "Dikirim"].includes(p.status)
-      ? `Estimasi tiba ${tglEst ? escHtml(fmtTanggal(tglEst)) + ", " : ""}pukul ${escHtml(p.estimasiTiba)} WIB`
-      : (p.jadwal ? `Jadwal antar ${escHtml(fmtTanggal(p.jadwal))}` : "");
+    const subEst = p.status === "Dikirim" && p.buktiAntar
+      ? "Bukti antar diunggah — menunggu verifikasi admin"
+      : (p.estimasiTiba && ["Siap Dikirim", "Dikirim"].includes(p.status)
+        ? `Estimasi tiba ${tglEst ? escHtml(fmtTanggal(tglEst)) + ", " : ""}pukul ${escHtml(p.estimasiTiba)} WIB`
+        : (p.jadwal ? `Jadwal antar ${escHtml(fmtTanggal(p.jadwal))}` : ""));
     metaBlok.push(`<div class="kp-meta-blok">
       <span class="kp-meta-ik">${ikon("kirim", 16)}</span>
-      <div><small>Pengiriman</small><b>${barisKurir}</b>${subEst ? `<span class="kp-meta-sub">${subEst}</span>` : ""}</div>
+      <div><small>Pengiriman</small><b>${barisKurir}</b>${subEst ? `<span class="kp-meta-sub">${subEst}</span>` : ""}${p.catatanKirim ? `<span class="kp-meta-sub">Catatan kirim: ${escHtml(p.catatanKirim)}</span>` : ""}</div>
     </div>`);
   }
 
@@ -1627,22 +1633,87 @@ function tampilStatistik() {
     kpi("uang", "Penjualan selesai", rp(total), "merah");
 }
 
-// Modal lightbox zoom untuk memeriksa foto bukti pembayaran secara penuh.
-function bukaLightboxBukti(p) {
+// Kompres foto ke DataURL JPEG ringan via canvas agar aman tersimpan di localStorage mode mock.
+function kompresFotoKeDataUrl(file, maxSisi = 1080, kualitas = 0.78) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("Gagal membaca berkas gambar."));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error("Berkas bukan gambar yang valid."));
+      img.onload = () => {
+        let w = img.naturalWidth || img.width;
+        let h = img.naturalHeight || img.height;
+        if (w > maxSisi || h > maxSisi) {
+          const skala = Math.min(maxSisi / w, maxSisi / h);
+          w = Math.round(w * skala);
+          h = Math.round(h * skala);
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL("image/jpeg", kualitas));
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+// Menghasilkan CSV UTF-8 dengan BOM untuk ekspor laporan penjualan yang rapi dibuka di Excel.
+function buatCsvLaporan(daftar) {
+  const escCsv = v => {
+    const teks = String(v ?? "").replace(/\r?\n/g, " ");
+    return /[",;]/.test(teks) ? `"${teks.replace(/"/g, '""')}"` : teks;
+  };
+  const header = ["No Invoice", "Tanggal", "Pelanggan", "Jumlah Menu", "Total Porsi", "Metode Pembayaran", "Status", "Total (Rp)"];
+  const baris = (Array.isArray(daftar) ? daftar : []).map(p => {
+    const detail = Array.isArray(p.detail) ? p.detail : [];
+    const totalPorsi = detail.reduce((t, d) => t + (Number(d.jumlah) || 0), 0);
+    const tglStr = tglLokal(tglSelesaiPesanan(p));
+    return [
+      p.noInvoice,
+      tglStr,
+      p.namaPelanggan,
+      detail.length,
+      totalPorsi,
+      p.metode || "Transfer BCA",
+      p.status,
+      Math.round(Number(p.total) || 0)
+    ].map(escCsv).join(",");
+  });
+  return "\uFEFF" + [header.map(escCsv).join(","), ...baris].join("\r\n");
+}
+
+// Modal lightbox zoom untuk memeriksa foto bukti pembayaran atau bukti pengiriman secara penuh.
+function bukaLightboxBukti(p, opsi = {}) {
   if (!p || typeof document === "undefined") return;
   const lama = document.getElementById("modal-lightbox-latar");
   if (lama) lama.remove();
 
-  const src = p.buktiData || "";
-  const pengirim = p.namaPengirim ? `Pengirim: ${p.namaPengirim}` : `Pelanggan: ${p.namaPelanggan}`;
+  const adalahAntar = opsi.jenis === "antar";
+  const src = adalahAntar ? (p.buktiAntarData || "") : (p.buktiData || "");
+  const namaBerkas = adalahAntar ? (p.buktiAntar || "") : (p.bukti || "");
+  const catatanFoto = adalahAntar ? (p.catatanSerahTerima || "") : (p.catatanBayar || "");
+  const judul = adalahAntar
+    ? `Bukti pengiriman ${p.noInvoice}`
+    : `Bukti pembayaran ${p.noInvoice}`;
+  const sub = adalahAntar
+    ? `Kurir: ${p.kurir || "-"} · ${p.tglAntar ? (waktuRelatif(p.tglAntar) || fmtTanggalSingkat(p.tglAntar)) : "-"}`
+    : `${p.metode || "Transfer BCA"} · ${rp(p.total)} · ${p.namaPengirim ? "Pengirim: " + p.namaPengirim : "Pelanggan: " + p.namaPelanggan}`;
+
   const latar = document.createElement("div");
   latar.className = "popup-latar";
   latar.id = "modal-lightbox-latar";
   latar.innerHTML = `<div class="popup popup-lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-judul">
     <div class="lightbox-bar">
       <div>
-        <h2 id="lb-judul">Bukti pembayaran ${escHtml(p.noInvoice)}</h2>
-        <p class="sub">${escHtml(p.metode || "Transfer BCA")} · ${escHtml(rp(p.total))} · ${escHtml(pengirim)}</p>
+        <h2 id="lb-judul">${escHtml(judul)}</h2>
+        <p class="sub">${escHtml(sub)}</p>
       </div>
       <div class="lightbox-aksi">
         ${src ? `<button type="button" class="out btn-kecil" id="lb-zoom">${ikon("zoom", 16)}<span>Perbesar</span></button>` : ""}
@@ -1651,10 +1722,10 @@ function bukaLightboxBukti(p) {
     </div>
     <div class="lightbox-img-wrap" id="lb-wrap">
       ${src
-        ? `<img src="${src}" alt="Bukti pembayaran ${escHtml(p.noInvoice)}" id="lb-img">`
-        : `<div class="lightbox-kosong"><b>${escHtml(p.bukti || "Berkas bukti tidak memiliki pratinjau gambar")}</b><small>Pratinjau gambar langsung tersedia untuk unggahan foto bukti bayar.</small></div>`}
+        ? `<img src="${src}" alt="${escHtml(judul)}" id="lb-img">`
+        : `<div class="lightbox-kosong"><b>${escHtml(namaBerkas || "Berkas bukti tidak memiliki pratinjau gambar")}</b><small>Pratinjau gambar langsung tersedia untuk unggahan foto bukti.</small></div>`}
     </div>
-    ${p.bukti ? `<p class="lightbox-file">Nama berkas: <b>${escHtml(p.bukti)}</b>${p.catatanBayar ? ` · Catatan: ${escHtml(p.catatanBayar)}` : ""}</p>` : ""}
+    ${namaBerkas || catatanFoto ? `<p class="lightbox-file">${namaBerkas ? `Nama berkas: <b>${escHtml(namaBerkas)}</b>` : ""}${catatanFoto ? `${namaBerkas ? " · " : ""}Catatan: ${escHtml(catatanFoto)}` : ""}</p>` : ""}
   </div>`;
 
   document.body.appendChild(latar);

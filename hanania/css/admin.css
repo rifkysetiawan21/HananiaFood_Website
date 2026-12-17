@@ -1973,3 +1973,223 @@ button.verif-file-kartu:hover {
     grid-template-columns: 1fr
   }
 }
+
+/* ---------- Admin Produksi & Pengiriman ---------- */
+.rekap-dapur-card {
+  padding: 18px 20px;
+  margin-bottom: 20px;
+  background: #fff;
+  display: grid;
+  gap: 14px
+}
+
+.rekap-dapur-kepala {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap
+}
+
+body.admin .rekap-dapur-kepala h2 {
+  margin: 0;
+  font-size: 1.08rem
+}
+
+.rekap-kosong {
+  margin: 0;
+  color: var(--abu);
+  font-size: .9rem
+}
+
+.rekap-dapur-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px
+}
+
+.rekap-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: #fcfaf0;
+  border: 1px solid var(--garis)
+}
+
+.rekap-item-info {
+  min-width: 0;
+  display: grid;
+  gap: 2px
+}
+
+.rekap-item-info b {
+  font-size: .9rem;
+  color: var(--teks-gelap);
+  line-height: 1.25
+}
+
+.rekap-item-info small {
+  font-size: .74rem;
+  color: var(--abu);
+  font-weight: 600
+}
+
+.rekap-item-jml {
+  flex: none;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: var(--hijau-muda);
+  color: var(--tinta-2);
+  font-size: .82rem;
+  font-weight: 800;
+  white-space: nowrap
+}
+
+.prod-form-panel,
+.kirim-form-panel {
+  display: grid;
+  gap: 12px
+}
+
+.prod-form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 12px
+}
+
+.prod-form-grid label {
+  display: grid;
+  gap: 4px;
+  font-size: .84rem;
+  font-weight: 600
+}
+
+.prod-span-full {
+  grid-column: 1 / -1
+}
+
+.prod-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px
+}
+
+.kurir-aktif-kartu {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: #fcfaf0;
+  border: 1px solid var(--garis)
+}
+
+.kurir-aktif-info {
+  flex: 1;
+  min-width: 140px;
+  display: grid;
+  gap: 2px
+}
+
+.kurir-aktif-info b {
+  font-size: .94rem;
+  color: var(--teks-gelap)
+}
+
+.kurir-aktif-info small {
+  font-size: .78rem;
+  color: var(--abu)
+}
+
+/* ---------- Admin Laporan ---------- */
+.lap-kop-cetak {
+  display: none;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  border-bottom: 2px solid var(--garis)
+}
+
+.lap-preset-grup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px
+}
+
+button.preset-btn {
+  min-height: 36px;
+  padding: 5px 13px;
+  border-radius: 99px;
+  border: 1.5px solid var(--garis);
+  background: var(--latar);
+  color: var(--abu);
+  font-size: .84rem;
+  font-weight: 700;
+  box-shadow: none
+}
+
+button.preset-btn:hover {
+  background: var(--jingga-muda);
+  border-color: var(--kunyit);
+  color: var(--teks-gelap);
+  transform: none
+}
+
+button.preset-btn[aria-pressed="true"],
+button.preset-btn[aria-pressed="true"]:hover {
+  background: var(--tinta);
+  border-color: var(--tinta);
+  color: #fff;
+  transform: none
+}
+
+.lap-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px 12px
+}
+
+.lap-filter-grid label {
+  display: grid;
+  gap: 4px;
+  font-size: .84rem;
+  font-weight: 600
+}
+
+.lap-metode-daftar {
+  display: grid;
+  gap: 16px
+}
+
+.laris-isi.bar-bca {
+  background: linear-gradient(90deg, #25607f, #4c95bc)
+}
+
+.laris-isi.bar-qris {
+  background: linear-gradient(90deg, var(--kunyit), #f0a454)
+}
+
+@media(max-width:900px) {
+  .lap-filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+  }
+}
+
+@media(max-width:720px) {
+  .prod-form-grid,
+  .prod-info-grid {
+    grid-template-columns: 1fr
+  }
+}
+
+@media(max-width:540px) {
+  .lap-filter-grid {
+    grid-template-columns: 1fr
+  }
+}

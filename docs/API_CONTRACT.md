@@ -138,13 +138,16 @@ Contoh response `GET /api/keranjang`:
 
 | Method | Endpoint | Role | Deskripsi |
 |---|---|---|---|
+| `POST` | `/api/admin/pesanan/{id}/produksi/mulai` | Admin | Mulai produksi `{ jadwal, jamMulai?, estimasiSelesai?, catatan? }` → status `Diproses` + notifikasi pelanggan |
+| `POST` | `/api/admin/pesanan/{id}/produksi/selesai` | Admin | Selesai masak `{ catatan? }` → status `Siap Dikirim` (`Antar`) atau `Siap Diambil` (`Ambil`) + notifikasi pelanggan |
 | `PUT` | `/api/admin/pesanan/{id}/produksi` | Admin | Simpan `{ jadwal, status, catatan }` (`Belum dijadwalkan`..`Selesai dikemas`) |
-| `PUT` | `/api/admin/pesanan/{id}/pengiriman` | Admin | Tetapkan kurir `{ kurirUsername, jadwal, estimasiTiba }` |
+| `GET` | `/api/admin/kurir` | Admin | Daftar kurir aktif |
+| `PUT` | `/api/admin/pesanan/{id}/pengiriman` | Admin | Tetapkan kurir `{ kurirUsername, jadwal, estimasiTiba, catatanKirim? }` → status `Dikirim` + notifikasi kurir & pelanggan |
 | `POST` | `/api/admin/pesanan/{id}/pengiriman/selesai-ambil` | Admin | Tandai pesanan `Siap Diambil` menjadi `Selesai` |
-| `POST` | `/api/admin/pesanan/{id}/pengiriman/verifikasi` | Admin | Verifikasi bukti antar `{ diterima: boolean, catatan: string }` |
+| `POST` | `/api/admin/pesanan/{id}/pengiriman/verifikasi` | Admin | Verifikasi bukti antar `{ diterima: boolean, catatan: string }` (`Terkirim` bila diterima; hapus bukti + `alasanTolakBuktiKirim` bila ditolak) |
 | `PATCH` | `/api/kurir/pesanan/{id}/mulai` | Kurir | Ubah `Siap Dikirim` → `Dikirim` `{ estimasiTiba }` |
-| `PATCH` | `/api/kurir/pesanan/{id}/estimasi` | Kurir/Admin | Perbarui `estimasiTiba` |
-| `POST` | `/api/kurir/pesanan/{id}/bukti-antar` | Kurir | Unggah bukti serah terima (`multipart/form-data`, field `buktiAntar`) → status `Terkirim` |
+| `PATCH` | `/api/kurir/pesanan/{id}/estimasi` | Kurir/Admin | Perbarui `estimasiTiba` + notifikasi pelanggan |
+| `POST` | `/api/kurir/pesanan/{id}/bukti-antar` | Kurir | Unggah bukti serah terima (`multipart/form-data`, field `buktiAntar`, `catatanSerahTerima?`) → notifikasi admin untuk verifikasi |
 | `PATCH` | `/api/kurir/ketersediaan` | Kurir | Ubah status ketersediaan kurir `{ tersedia: boolean }` |
 
 ### F. Pelanggan, Dashboard, Laporan, & Notifikasi
@@ -156,6 +159,7 @@ Contoh response `GET /api/keranjang`:
 | `POST` | `/api/admin/pelanggan/{username}/reset-password` | Admin | Reset kata sandi `{ passwordBaru }` |
 | `GET` | `/api/admin/dashboard` | Admin | Ringkasan KPI, antrean prioritas, tren pendapatan (`?hari=7\|14\|30`), menu terlaris, proporsi status, dan pesanan terbaru |
 | `GET` | `/api/admin/laporan/penjualan` | Admin | Rekap pesanan `Selesai` (`?dari=YYYY-MM-DD&sampai=YYYY-MM-DD`) |
+| `GET` | `/api/admin/laporan/ringkasan` | Admin | Ringkasan KPI, rekap per metode, rekap per menu, & rincian transaksi (`?dari=...&sampai=...&status=terverifikasi\|selesai\|semua&metode=...`) |
 | `GET` | `/api/notifikasi` | Semua | Daftar notifikasi in-app untuk pengguna aktif (termasuk `role:<peran>`) |
 | `PATCH` | `/api/notifikasi/{id}/baca` | Semua | Tandai satu notifikasi sudah dibaca |
 | `PATCH` | `/api/notifikasi/baca-semua` | Semua | Tandai seluruh notifikasi pengguna aktif sudah dibaca |
@@ -199,6 +203,25 @@ Contoh response `GET /api/admin/dashboard?hari=7`:
     "menuTerlaris": [{ "nama": "Nasi Box Ayam Bakar", "satuan": "box", "terjual": 60, "pendapatan": 1500000, "persen": 48 }],
     "distribusiStatus": [{ "kunci": "selesai", "label": "Selesai", "warna": "#486C2F", "jumlah": 6, "persen": 50 }],
     "pesananTerbaru": []
+  }
+}
+```
+
+Contoh response `GET /api/admin/laporan/ringkasan`:
+```json
+{
+  "ok": true,
+  "message": "OK",
+  "data": {
+    "kpi": { "totalPendapatan": 1250000, "jumlahPesanan": 5, "totalPorsi": 52, "rataRata": 250000 },
+    "rekapMetode": [
+      { "metode": "Transfer BCA", "jumlahTransaksi": 3, "total": 850000, "persen": 68 },
+      { "metode": "QRIS", "jumlahTransaksi": 2, "total": 400000, "persen": 32 }
+    ],
+    "rekapMenu": [
+      { "nama": "Nasi Box Ayam Bakar", "satuan": "box", "terjual": 30, "pendapatan": 750000, "persen": 60 }
+    ],
+    "transaksi": []
   }
 }
 ```

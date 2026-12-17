@@ -5,7 +5,7 @@
 /* Tampilan komponen, dipakai semua halaman */
 header { @apply bg-[#fffdf6]/90 backdrop-blur-md shadow-sm; }
 button, .btn { @apply rounded-xl; }
-button:not(.out):not(.alt):not(.chip):not(.ikon-saja):not(.tautan):not(.nav-keluar):not(.menu-btn):not(.akun-btn):not(.mata-btn):not(.tab-btn):not(.auth-dot):not(.popup-tutup):not(.demo-chip):not(.batal-chip):not(.dash-tab-btn):not(.donut-item):not(.notif-btn):not(.notif-baca-semua):not(.notif-item):not(.salin-btn):not(.tolak-chip):not(.verif-thumb-btn):not(.verif-file-kartu):not(.bayar-preview-btn), .btn:not(.out) { @apply shadow-lembut; }
+button:not(.out):not(.alt):not(.chip):not(.ikon-saja):not(.tautan):not(.nav-keluar):not(.menu-btn):not(.akun-btn):not(.mata-btn):not(.tab-btn):not(.auth-dot):not(.popup-tutup):not(.demo-chip):not(.batal-chip):not(.dash-tab-btn):not(.donut-item):not(.notif-btn):not(.notif-baca-semua):not(.notif-item):not(.salin-btn):not(.tolak-chip):not(.verif-thumb-btn):not(.verif-file-kartu):not(.bayar-preview-btn):not(.preset-btn), .btn:not(.out) { @apply shadow-lembut; }
 input:not([type=checkbox]):not([type=radio]):not([type=file]), select, textarea { @apply rounded-xl border-solid; }
 input:not([type=checkbox]):not([type=radio]):not([type=file]):focus, select:focus, textarea:focus { @apply outline-none ring-4 ring-daun/20 border-daun; }
 .box, .kpi, .item, .popup { @apply rounded-2xl shadow-lembut; }
@@ -22,8 +22,8 @@ tbody tr:not(.terpilih):hover td { @apply bg-krem/70; }
 /* Gerak. Mati otomatis jika perangkat meminta gerak dikurangi. */
 @media (prefers-reduced-motion: no-preference) {
   button, .btn, input, select, textarea, nav a, .sisi a, .chip, .trek, .trek::after { @apply transition-all duration-200 ease-out; }
-  button:not(:disabled):not(.nav-keluar):not(.tautan):not(.akun-btn):not(.mata-btn):not(.tab-btn):not(.auth-dot):not(.batal-chip):not(.dash-tab-btn):not(.donut-item):not(.notif-btn):not(.notif-baca-semua):not(.notif-item):not(.salin-btn):not(.tolak-chip):not(.verif-thumb-btn):not(.verif-file-kartu):not(.bayar-preview-btn):hover, .btn:hover { @apply -translate-y-0.5; }
-  button:not(:disabled):not(.nav-keluar):not(.tautan):not(.akun-btn):not(.mata-btn):not(.tab-btn):not(.auth-dot):not(.batal-chip):not(.dash-tab-btn):not(.donut-item):not(.notif-btn):not(.notif-baca-semua):not(.notif-item):not(.salin-btn):not(.tolak-chip):not(.verif-thumb-btn):not(.verif-file-kartu):not(.bayar-preview-btn):active, .btn:active { @apply translate-y-0 scale-95; }
+  button:not(:disabled):not(.nav-keluar):not(.tautan):not(.akun-btn):not(.mata-btn):not(.tab-btn):not(.auth-dot):not(.batal-chip):not(.dash-tab-btn):not(.donut-item):not(.notif-btn):not(.notif-baca-semua):not(.notif-item):not(.salin-btn):not(.tolak-chip):not(.verif-thumb-btn):not(.verif-file-kartu):not(.bayar-preview-btn):not(.preset-btn):hover, .btn:hover { @apply -translate-y-0.5; }
+  button:not(:disabled):not(.nav-keluar):not(.tautan):not(.akun-btn):not(.mata-btn):not(.tab-btn):not(.auth-dot):not(.batal-chip):not(.dash-tab-btn):not(.donut-item):not(.notif-btn):not(.notif-baca-semua):not(.notif-item):not(.salin-btn):not(.tolak-chip):not(.verif-thumb-btn):not(.verif-file-kartu):not(.bayar-preview-btn):not(.preset-btn):active, .btn:active { @apply translate-y-0 scale-95; }
   .kartu-menu, .kpi, .item { @apply transition duration-300 ease-out; }
   .kartu-menu:hover, .kpi:hover { @apply -translate-y-1.5 shadow-angkat; }
   .kartu-menu .foto img { @apply transition-transform duration-500; }
