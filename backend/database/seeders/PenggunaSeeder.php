@@ -58,6 +58,10 @@ class PenggunaSeeder extends Seeder
                 'tersedia' => true
             ]);
 
+            DB::table('keranjang')->insert([
+                'id_keranjang' => 1,
+                'id_pelanggan' => 2
+            ]);
         });
     }
 }
