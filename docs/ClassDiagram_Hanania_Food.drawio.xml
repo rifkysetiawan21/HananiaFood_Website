@@ -1,0 +1,854 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mxfile host="app.diagrams.net" pages="1">
+  <diagram id="hanania-class-diagram" name="Class Diagram Hanania Food">
+    <mxGraphModel dx="659" dy="1648" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="u130w_49E-vowd3G54OP-154" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;swimlaneFillColor=#FFFFFF;" value="&lt;font style=&quot;font-size:10px&quot;&gt;&amp;lt;&amp;lt;abstract&amp;gt;&amp;gt;&lt;/font&gt;&lt;br&gt;&lt;b&gt;&lt;i&gt;Pengguna&lt;/i&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="366" width="360" x="5490" y="1330" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-155" parent="u130w_49E-vowd3G54OP-154" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;whiteSpace=nowrap;fontStyle=0" value="- idPengguna: int&lt;br&gt;- nama: String&lt;br&gt;- username: String&lt;br&gt;- passwordHash: String&lt;br&gt;- noTelp: String&lt;br&gt;# role: String&lt;br&gt;# aktif: boolean" vertex="1">
+          <mxGeometry height="113" width="360" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-156" parent="u130w_49E-vowd3G54OP-154" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;fontStyle=0" value="" vertex="1">
+          <mxGeometry height="8" width="360" y="155" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-157" parent="u130w_49E-vowd3G54OP-154" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;whiteSpace=nowrap;fontStyle=0" value="+ getIdPengguna(): int&lt;br&gt;+ getNama(): String&lt;br&gt;+ setNama(nama: String): void&lt;br&gt;+ getRole(): String&lt;br&gt;+ isAktif(): boolean&lt;br&gt;+ setAktif(aktif: boolean): void&lt;br&gt;+ cekPassword(plain: String): boolean&lt;br&gt;+ ubahPassword(lama: String, baru: String): boolean&lt;br&gt;+ buatLinkLupaPassword(wa: NotifikasiWhatsApp): String&lt;br&gt;&lt;u&gt;+ login(username: String, password: String): Pengguna&lt;/u&gt;&lt;br&gt;&lt;u&gt;+ hashPassword(plain: String): String&lt;/u&gt;&lt;br&gt;&lt;u&gt;+ sanitasiInput(input: String): String&lt;/u&gt;&lt;br&gt;&lt;i&gt;+ getMenuDashboard(): List&amp;lt;String&amp;gt;&lt;/i&gt;" vertex="1">
+          <mxGeometry height="203" width="360" y="163" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-158" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;swimlaneFillColor=#FFFFFF;" value="&lt;b&gt;Pelanggan&lt;/b&gt;" vertex="1">
+          <mxGeometry height="187" width="270" x="4810" y="1984" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-159" parent="u130w_49E-vowd3G54OP-158" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;whiteSpace=nowrap;fontStyle=0" value="- alamat: String&lt;br&gt;- setujuDataPribadi: boolean&lt;br&gt;- keranjang: Keranjang" vertex="1">
+          <mxGeometry height="53" width="270" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-160" parent="u130w_49E-vowd3G54OP-158" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;fontStyle=0" value="" vertex="1">
+          <mxGeometry height="8" width="270" y="81" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-161" parent="u130w_49E-vowd3G54OP-158" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;whiteSpace=nowrap;fontStyle=0" value="+ registrasi(password: String): boolean&lt;br&gt;+ getAlamat(): String&lt;br&gt;+ setAlamat(alamat: String): void&lt;br&gt;+ getKeranjang(): Keranjang&lt;br&gt;+ getRiwayatPesanan(): List&amp;lt;Pesanan&amp;gt;&lt;br&gt;+ getMenuDashboard(): List&amp;lt;String&amp;gt;" vertex="1">
+          <mxGeometry height="98" width="270" y="89" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-162" edge="1" parent="1" source="u130w_49E-vowd3G54OP-174" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=1;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;entryX=1.003;entryY=0.19;entryDx=0;entryDy=0;entryPerimeter=0;endArrow=none;endFill=0;jumpStyle=arc;fontStyle=0" target="u130w_49E-vowd3G54OP-223">
+          <mxGeometry relative="1" x="-0.0534" as="geometry">
+            <Array as="points">
+              <mxPoint x="5430" y="2000" />
+              <mxPoint x="5430" y="2040" />
+              <mxPoint x="5460" y="2040" />
+              <mxPoint x="5460" y="2840" />
+              <mxPoint x="5180" y="2840" />
+              <mxPoint x="5180" y="2953.5" />
+            </Array>
+            <mxPoint x="5390" y="2500" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-163" connectable="0" parent="u130w_49E-vowd3G54OP-162" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontColor,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;fontStyle=0" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.9755" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-164" connectable="0" parent="u130w_49E-vowd3G54OP-162" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontColor,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;fontStyle=0" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.9714" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-165" connectable="0" parent="u130w_49E-vowd3G54OP-162" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontColor,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;fontStyle=0" value="memverifikasi" vertex="1">
+          <mxGeometry relative="1" x="0.0263" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-166" edge="1" parent="1" source="u130w_49E-vowd3G54OP-174" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;endArrow=none;endFill=0;fontStyle=0;entryX=0.9125;entryY=0;entryDx=0;entryDy=0;" target="u130w_49E-vowd3G54OP-242">
+          <mxGeometry relative="1" x="-0.2797" as="geometry">
+            <Array as="points">
+              <mxPoint x="4490" y="1928" />
+              <mxPoint x="4490" y="2870" />
+              <mxPoint x="4480" y="2870" />
+            </Array>
+            </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-167" connectable="0" parent="u130w_49E-vowd3G54OP-166" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontColor,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;fontStyle=0" value="menjadwalkan" vertex="1">
+          <mxGeometry relative="1" x="-0.0622" y="4" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-168" connectable="0" parent="u130w_49E-vowd3G54OP-166" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontColor,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;fontStyle=0" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.9723" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-169" connectable="0" parent="u130w_49E-vowd3G54OP-166" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontColor,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;fontStyle=0" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.9911" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-170" edge="1" parent="1" source="u130w_49E-vowd3G54OP-177" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;entryX=1;entryY=0.25;entryDx=0;entryDy=0;endArrow=none;endFill=0;fontStyle=0" target="u130w_49E-vowd3G54OP-246">
+          <mxGeometry relative="1" x="0.0299" as="geometry">
+            <Array as="points">
+              <mxPoint x="5580" y="1957.5" />
+              <mxPoint x="5580" y="2933.8" />
+            </Array>
+            <mxPoint x="5530" y="1962.7" as="sourcePoint" />
+            <mxPoint x="5575" y="2940.45" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-171" connectable="0" parent="u130w_49E-vowd3G54OP-170" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontColor,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;fontStyle=0" value="mengatur" vertex="1">
+          <mxGeometry relative="1" x="0.5225" y="2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-172" connectable="0" parent="u130w_49E-vowd3G54OP-170" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontColor,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;fontStyle=0" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.9423" y="4" as="geometry">
+            <mxPoint x="-1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-173" connectable="0" parent="u130w_49E-vowd3G54OP-170" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontColor,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;fontStyle=0" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.9149" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-174" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;swimlaneFillColor=#FFFFFF;" value="&lt;b&gt;Admin&lt;/b&gt;" vertex="1">
+          <mxGeometry height="128" width="325" x="5185" y="1872" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-175" parent="u130w_49E-vowd3G54OP-174" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;whiteSpace=nowrap;fontStyle=0" value="- kodeAdmin: String" vertex="1">
+          <mxGeometry height="23" width="325" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-176" parent="u130w_49E-vowd3G54OP-174" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;fontStyle=0" value="" vertex="1">
+          <mxGeometry height="8" width="325" y="51" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-177" parent="u130w_49E-vowd3G54OP-174" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;whiteSpace=nowrap;fontStyle=0" value="+ aktivasiAkun(p: Pelanggan): boolean&lt;br&gt;+ nonaktifkanAkun(p: Pelanggan): boolean&lt;br&gt;+ getMenuDashboard(): List&amp;lt;String&amp;gt;&lt;div&gt;+ resetPassword(p: Pelanggan, passwordBaru: String): boolean&lt;/div&gt;" vertex="1">
+          <mxGeometry height="69" width="325" y="59" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-178" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;swimlaneFillColor=#FFFFFF;" value="&lt;b&gt;Kurir&lt;/b&gt;" vertex="1">
+          <mxGeometry height="142" width="280" x="5300" y="3474" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-179" parent="u130w_49E-vowd3G54OP-178" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;whiteSpace=nowrap;fontStyle=0" value="- kendaraan: String&lt;br&gt;- tersedia: boolean" vertex="1">
+          <mxGeometry height="38" width="280" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-180" parent="u130w_49E-vowd3G54OP-178" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;fontStyle=0" value="" vertex="1">
+          <mxGeometry height="8" width="280" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-181" parent="u130w_49E-vowd3G54OP-178" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;whiteSpace=nowrap;fontStyle=0" value="+ isTersedia(): boolean&lt;br&gt;+ setTersedia(b: boolean): void&lt;br&gt;+ getTugasPengiriman(): List&amp;lt;Pengiriman&amp;gt;&lt;br&gt;+ getMenuDashboard(): List&amp;lt;String&amp;gt;" vertex="1">
+          <mxGeometry height="68" width="280" y="74" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-182" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;swimlaneFillColor=#FFFFFF;" value="&lt;b&gt;SessionManager&lt;/b&gt;" vertex="1">
+          <mxGeometry height="187" width="230" x="6237" y="1834" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-183" parent="u130w_49E-vowd3G54OP-182" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;whiteSpace=nowrap;fontStyle=0" value="&lt;u&gt;- instance: SessionManager&lt;/u&gt;&lt;br&gt;- penggunaAktif: Pengguna" vertex="1">
+          <mxGeometry height="38" width="230" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-184" parent="u130w_49E-vowd3G54OP-182" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;fontStyle=0" value="" vertex="1">
+          <mxGeometry height="8" width="230" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-185" parent="u130w_49E-vowd3G54OP-182" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;whiteSpace=nowrap;fontStyle=0" value="- SessionManager()&lt;br&gt;&lt;u&gt;+ getInstance(): SessionManager&lt;/u&gt;&lt;br&gt;+ setPengguna(p: Pengguna): void&lt;br&gt;+ getPengguna(): Pengguna&lt;br&gt;+ isLoggedIn(): boolean&lt;br&gt;+ hasRole(role: String): boolean&lt;br&gt;+ logout(): void" vertex="1">
+          <mxGeometry height="113" width="230" y="74" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-186" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;swimlaneFillColor=#FFFFFF;" value="&lt;b&gt;KategoriMenu&lt;/b&gt;" vertex="1">
+          <mxGeometry height="157" width="240" x="3990" y="3658" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-187" parent="u130w_49E-vowd3G54OP-186" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;whiteSpace=nowrap;fontStyle=0" value="- idKategori: int&lt;br&gt;- namaKategori: String" vertex="1">
+          <mxGeometry height="38" width="240" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-188" parent="u130w_49E-vowd3G54OP-186" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;fontStyle=0" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-189" parent="u130w_49E-vowd3G54OP-186" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;whiteSpace=nowrap;fontStyle=0" value="+ getIdKategori(): int&lt;br&gt;+ getNamaKategori(): String&lt;br&gt;+ setNamaKategori(n: String): void&lt;br&gt;+ simpan(): boolean&lt;br&gt;&lt;u&gt;+ getSemua(): List&amp;lt;KategoriMenu&amp;gt;&lt;/u&gt;" vertex="1">
+          <mxGeometry height="83" width="240" y="74" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-190" edge="1" parent="1" source="u130w_49E-vowd3G54OP-194" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=0;exitY=0.25;exitDx=0;exitDy=0;entryX=0.001;entryY=0.09;entryDx=0;entryDy=0;entryPerimeter=0;endArrow=none;endFill=0;fontStyle=0" target="u130w_49E-vowd3G54OP-175">
+          <mxGeometry relative="1" x="0.1203" as="geometry">
+            <Array as="points">
+              <mxPoint x="3970" y="3315.8" />
+              <mxPoint x="3970" y="1902.1" />
+            </Array>
+            <mxPoint x="3840" y="1960" as="sourcePoint" />
+            <mxPoint x="5080" y="1910" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-191" connectable="0" parent="u130w_49E-vowd3G54OP-190" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontColor,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;fontStyle=0" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="-0.9612" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-192" connectable="0" parent="u130w_49E-vowd3G54OP-190" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontColor,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;fontStyle=0" value="mengelola" vertex="1">
+          <mxGeometry relative="1" x="-0.6171" y="-3" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-193" connectable="0" parent="u130w_49E-vowd3G54OP-190" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontColor,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;fontStyle=0" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.9848" y="2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-194" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;swimlaneFillColor=#FFFFFF;" value="&lt;font style=&quot;font-size:10px&quot;&gt;&amp;lt;&amp;lt;abstract&amp;gt;&amp;gt;&lt;/font&gt;&lt;br&gt;&lt;b&gt;&lt;i&gt;Menu&lt;/i&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="351" width="310" x="4151" y="3228" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-195" parent="u130w_49E-vowd3G54OP-194" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;whiteSpace=nowrap;fontStyle=0" value="# idMenu: int&lt;br&gt;# nama: String&lt;br&gt;# deskripsi: String&lt;br&gt;# hargaDasar: double&lt;br&gt;# tersedia: boolean&lt;br&gt;# kategori: KategoriMenu" vertex="1">
+          <mxGeometry height="98" width="310" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-196" parent="u130w_49E-vowd3G54OP-194" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;fontStyle=0" value="" vertex="1">
+          <mxGeometry height="8" width="310" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-197" parent="u130w_49E-vowd3G54OP-194" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;whiteSpace=nowrap;fontStyle=0" value="+ getIdMenu(): int&lt;br&gt;+ getNama(): String&lt;br&gt;+ isTersedia(): boolean&lt;br&gt;+ setTersedia(b: boolean): void&lt;br&gt;+ setHargaDasar(h: double): void&lt;br&gt;+ simpan(): boolean&lt;br&gt;+ ubah(): boolean&lt;br&gt;+ hapus(): boolean&lt;br&gt;&lt;u&gt;+ getTersedia(): List&amp;lt;Menu&amp;gt;&lt;/u&gt;&lt;br&gt;&lt;u&gt;+ cari(keyword: String): List&amp;lt;Menu&amp;gt;&lt;/u&gt;&lt;br&gt;&lt;u&gt;+ filterKategori(k: KategoriMenu): List&amp;lt;Menu&amp;gt;&lt;/u&gt;&lt;br&gt;&lt;i&gt;+ hitungHarga(): double&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ getInfoDetail(): String&lt;/i&gt;" vertex="1">
+          <mxGeometry height="203" width="310" y="148" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-198" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;swimlaneFillColor=#FFFFFF;" value="&lt;b&gt;MenuSatuan&lt;/b&gt;" vertex="1">
+          <mxGeometry height="142" width="210" x="4295" y="4020" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-199" parent="u130w_49E-vowd3G54OP-198" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;whiteSpace=nowrap;fontStyle=0" value="- satuan: String&lt;br&gt;- stok: int" vertex="1">
+          <mxGeometry height="38" width="210" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-200" parent="u130w_49E-vowd3G54OP-198" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;fontStyle=0" value="" vertex="1">
+          <mxGeometry height="8" width="210" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-201" parent="u130w_49E-vowd3G54OP-198" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;whiteSpace=nowrap;fontStyle=0" value="+ hitungHarga(): double&lt;br&gt;+ getInfoDetail(): String&lt;br&gt;+ kurangiStok(qty: int): void&lt;br&gt;+ getStok(): int" vertex="1">
+          <mxGeometry height="68" width="210" y="74" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-202" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;swimlaneFillColor=#FFFFFF;" value="&lt;b&gt;PaketCatering&lt;/b&gt;" vertex="1">
+          <mxGeometry height="157" width="230" x="4382" y="3658" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-203" parent="u130w_49E-vowd3G54OP-202" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;whiteSpace=nowrap;fontStyle=0" value="- isiPaket: List&amp;lt;MenuSatuan&amp;gt;&lt;br&gt;- diskonPersen: double&lt;br&gt;- minimalPorsi: int" vertex="1">
+          <mxGeometry height="53" width="230" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-204" parent="u130w_49E-vowd3G54OP-202" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;fontStyle=0" value="" vertex="1">
+          <mxGeometry height="8" width="230" y="81" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-205" parent="u130w_49E-vowd3G54OP-202" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;whiteSpace=nowrap;fontStyle=0" value="+ tambahMenu(m: MenuSatuan): void&lt;br&gt;+ hapusMenu(m: MenuSatuan): void&lt;br&gt;+ hitungHarga(): double&lt;br&gt;+ getInfoDetail(): String" vertex="1">
+          <mxGeometry height="68" width="230" y="89" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-206" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;swimlaneFillColor=#FFFFFF;" value="&lt;b&gt;DetailKeranjang&lt;/b&gt;" vertex="1">
+          <mxGeometry height="142" width="190" x="4021" y="2925" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-207" parent="u130w_49E-vowd3G54OP-206" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;whiteSpace=nowrap;fontStyle=0" value="- menu: Menu&lt;br&gt;- jumlah: int" vertex="1">
+          <mxGeometry height="38" width="190" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-208" parent="u130w_49E-vowd3G54OP-206" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;fontStyle=0" value="" vertex="1">
+          <mxGeometry height="8" width="190" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-209" parent="u130w_49E-vowd3G54OP-206" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;whiteSpace=nowrap;fontStyle=0" value="+ getMenu(): Menu&lt;br&gt;+ getJumlah(): int&lt;br&gt;+ setJumlah(j: int): void&lt;br&gt;+ hitungSubtotal(): double" vertex="1">
+          <mxGeometry height="68" width="190" y="74" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-210" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;swimlaneFillColor=#FFFFFF;" value="&lt;b&gt;Keranjang&lt;/b&gt;" vertex="1">
+          <mxGeometry height="220" width="260" x="4215" y="2479" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-211" parent="u130w_49E-vowd3G54OP-210" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;whiteSpace=nowrap;fontStyle=0" value="- idKeranjang: int&lt;br&gt;- pemilik: Pelanggan&lt;br&gt;- items: List&amp;lt;DetailKeranjang&amp;gt;" vertex="1">
+          <mxGeometry height="53" width="260" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-212" parent="u130w_49E-vowd3G54OP-210" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;fontStyle=0" value="" vertex="1">
+          <mxGeometry height="8" width="260" y="81" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-213" parent="u130w_49E-vowd3G54OP-210" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;whiteSpace=nowrap;fontStyle=0" value="+ tambahItem(m: Menu, qty: int): void&lt;br&gt;+ ubahJumlah(m: Menu, qty: int): void&lt;br&gt;+ hapusItem(m: Menu): void&lt;br&gt;+ hitungTotal(): double&lt;br&gt;+ kosongkan(): void&lt;br&gt;+ getItems(): List&amp;lt;DetailKeranjang&amp;gt;&lt;br&gt;+ isKosong(): boolean&lt;div&gt;+ getIdKeranjang(): int&amp;nbsp;&lt;/div&gt;&lt;div&gt;+ getPemilik(): Pelanggan&lt;br&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="131" width="260" y="89" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-214" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;swimlaneFillColor=#FFFFFF;" value="&lt;b&gt;DetailPesanan&lt;/b&gt;" vertex="1">
+          <mxGeometry height="160" width="190" x="4550" y="2925" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-215" parent="u130w_49E-vowd3G54OP-214" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;whiteSpace=nowrap;fontStyle=0" value="- menu: Menu&lt;br&gt;- jumlah: int&lt;br&gt;- hargaSatuan: double" vertex="1">
+          <mxGeometry height="53" width="190" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-216" parent="u130w_49E-vowd3G54OP-214" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;fontStyle=0" value="" vertex="1">
+          <mxGeometry height="8" width="190" y="81" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-217" parent="u130w_49E-vowd3G54OP-214" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;whiteSpace=nowrap;fontStyle=0" value="+ hitungSubtotal(): double&lt;br&gt;+ getMenu(): Menu&lt;br&gt;+ getJumlah(): int&lt;div&gt;+ getHargaSatuan(): double&lt;/div&gt;" vertex="1">
+          <mxGeometry height="71" width="190" y="89" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-218" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;swimlaneFillColor=#FFFFFF;" value="&lt;b&gt;Pesanan&lt;/b&gt;" vertex="1">
+          <mxGeometry height="540" width="430" x="4755" y="2260" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-219" parent="u130w_49E-vowd3G54OP-218" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;whiteSpace=nowrap;fontStyle=0" value="- idPesanan: int&lt;br&gt;- noInvoice: String&lt;br&gt;- pelanggan: Pelanggan&lt;br&gt;- detail: List&amp;lt;DetailPesanan&amp;gt;&lt;br&gt;- alamatKirim: String&lt;br&gt;- tanggalPesan: Date&lt;br&gt;- totalHarga: double&lt;br&gt;- status: String&lt;div&gt;- pembayaran: Pembayaran&amp;nbsp;&lt;/div&gt;&lt;div&gt;- pengiriman: Pengiriman&lt;/div&gt;" vertex="1">
+          <mxGeometry height="148.5" width="430" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-220" parent="u130w_49E-vowd3G54OP-218" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;fontStyle=0" value="" vertex="1">
+          <mxGeometry height="6" width="430" y="176.5" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-221" parent="u130w_49E-vowd3G54OP-218" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;whiteSpace=nowrap;fontStyle=0" value="&lt;div&gt;+ getIdPesanan(): int&amp;nbsp;&lt;/div&gt;&lt;div&gt;+ getNoInvoice(): String&amp;nbsp;&lt;/div&gt;&lt;div&gt;+ getPelanggan(): Pelanggan&amp;nbsp;&lt;/div&gt;&lt;div&gt;+ getDetail(): List&amp;lt;DetailPesanan&amp;gt;&amp;nbsp;&lt;/div&gt;&lt;div&gt;+ getAlamatKirim(): String&amp;nbsp;&lt;/div&gt;&lt;div&gt;+ getTanggalPesan(): Date&amp;nbsp;&lt;/div&gt;&lt;div&gt;+ getTotalHarga(): double&lt;/div&gt;+ tambahDetail(d: DetailPesanan): void&lt;br&gt;+ hitungTotal(): double&lt;br&gt;+ ubahStatus(statusBaru: String): boolean&lt;br&gt;+ getStatus(): String&lt;div&gt;+ getStatusPembayaran(): String&lt;/div&gt;&lt;div&gt;+ getStatusPengiriman(): String&lt;/div&gt;&lt;div&gt;+ verifikasi(): boolean&lt;br&gt;+ cetakInvoice(): String&lt;br&gt;+ simpan(): boolean&lt;br&gt;&lt;u&gt;+ checkout(k: Keranjang, alamat: String, metode: String): Pesanan&lt;/u&gt;&lt;br&gt;&lt;u&gt;+ generateNoInvoice(): String&lt;/u&gt;&lt;/div&gt;&lt;div&gt;&lt;u&gt;+ getRiwayat(p: Pelanggan): List&amp;lt;Pesanan&amp;gt;&lt;/u&gt;&lt;br&gt;&lt;u&gt;+ getByStatus(status: String): List&amp;lt;Pesanan&amp;gt;&lt;/u&gt;&lt;br&gt;&lt;u&gt;+ getPenjualanMingguan(): Map&amp;lt;String, Double&amp;gt;&lt;/u&gt;&lt;br&gt;&lt;u&gt;+ getTransaksiBulanan(): Map&amp;lt;String, Integer&amp;gt;&lt;/u&gt;&lt;/div&gt;&lt;div&gt;+ getPembayaran(): Pembayaran&amp;nbsp;&lt;/div&gt;&lt;div&gt;+ setPembayaran(p: Pembayaran): void&lt;br/&gt;+ getPengiriman(): Pengiriman&lt;br/&gt;+ setPengiriman(p: Pengiriman): void&lt;/div&gt;" vertex="1">
+          <mxGeometry height="357.5" width="430" y="182.5" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-222" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;swimlaneFillColor=#FFFFFF;" value="&lt;font style=&quot;font-size:10px&quot;&gt;&amp;lt;&amp;lt;abstract&amp;gt;&amp;gt;&lt;/font&gt;&lt;br&gt;&lt;b&gt;&lt;i&gt;Pembayaran&lt;/i&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="306" width="360" x="4780" y="2890" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-223" parent="u130w_49E-vowd3G54OP-222" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;whiteSpace=nowrap;fontStyle=0" value="# idPembayaran: int&lt;br&gt;# pesanan: Pesanan&lt;br&gt;# nominal: double&lt;br&gt;# buktiPath: String&lt;br&gt;# tanggalBayar: Date&lt;br&gt;# status: String&lt;br&gt;# catatanAdmin: String" vertex="1">
+          <mxGeometry height="113" width="360" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-224" parent="u130w_49E-vowd3G54OP-222" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;fontStyle=0" value="" vertex="1">
+          <mxGeometry height="8" width="360" y="155" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-225" parent="u130w_49E-vowd3G54OP-222" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;whiteSpace=nowrap;fontStyle=0" value="+ unggahBukti(path: String): boolean&lt;br&gt;+ validasiBukti(path: String): boolean&lt;br&gt;+ verifikasi(diterima: boolean, catatan: String): void&lt;br&gt;+ getStatus(): String&lt;br&gt;+ getNominal(): double&lt;br&gt;+ simpan(): boolean&lt;br&gt;&lt;u&gt;+ buat(p: Pesanan, metode: String): Pembayaran&lt;/u&gt;&lt;br&gt;&lt;u&gt;+ getMenungguVerifikasi(): List&amp;lt;Pembayaran&amp;gt;&lt;/u&gt;&lt;br&gt;&lt;i&gt;+ getInstruksiPembayaran(): String&lt;/i&gt;" vertex="1">
+          <mxGeometry height="143" width="360" y="163" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-226" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;swimlaneFillColor=#FFFFFF;" value="&lt;b&gt;TransferBank&lt;/b&gt;" vertex="1">
+          <mxGeometry height="112" width="240" x="4708" y="3347" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-227" parent="u130w_49E-vowd3G54OP-226" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;whiteSpace=nowrap;fontStyle=0" value="- namaBank: String&lt;br&gt;- noRekening: String&lt;br&gt;- atasNama: String" vertex="1">
+          <mxGeometry height="53" width="240" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-228" parent="u130w_49E-vowd3G54OP-226" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;fontStyle=0" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="81" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-229" parent="u130w_49E-vowd3G54OP-226" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;whiteSpace=nowrap;fontStyle=0" value="+ getInstruksiPembayaran(): String" vertex="1">
+          <mxGeometry height="23" width="240" y="89" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-230" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;swimlaneFillColor=#FFFFFF;" value="&lt;b&gt;QRIS&lt;/b&gt;" vertex="1">
+          <mxGeometry height="97" width="240" x="4998" y="3355" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-231" parent="u130w_49E-vowd3G54OP-230" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;whiteSpace=nowrap;fontStyle=0" value="- kodeQR: String&lt;br&gt;- namaMerchant: String" vertex="1">
+          <mxGeometry height="38" width="240" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-232" parent="u130w_49E-vowd3G54OP-230" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;fontStyle=0" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-233" parent="u130w_49E-vowd3G54OP-230" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;whiteSpace=nowrap;fontStyle=0" value="+ getInstruksiPembayaran(): String" vertex="1">
+          <mxGeometry height="23" width="240" y="74" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-234" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;swimlaneFillColor=#FFFFFF;" value="&lt;font style=&quot;font-size:10px&quot;&gt;&amp;lt;&amp;lt;interface&amp;gt;&amp;gt;&lt;/font&gt;&lt;br&gt;&lt;b&gt;Notifikasi&lt;/b&gt;" vertex="1">
+          <mxGeometry height="111" width="320" x="5825" y="2940.5" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-235" parent="u130w_49E-vowd3G54OP-234" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;whiteSpace=nowrap;fontStyle=0" value=" " vertex="1">
+          <mxGeometry height="23" width="320" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-236" parent="u130w_49E-vowd3G54OP-234" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;fontStyle=0" value="" vertex="1">
+          <mxGeometry height="8" width="320" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-237" parent="u130w_49E-vowd3G54OP-234" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;whiteSpace=nowrap;fontStyle=0" value="+ kirim(pesan: String, tujuan: String): boolean&lt;br&gt;+ getJenis(): String" vertex="1">
+          <mxGeometry height="38" width="320" y="73" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-238" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;swimlaneFillColor=#FFFFFF;" value="&lt;b&gt;NotifikasiWhatsApp&lt;/b&gt;" vertex="1">
+          <mxGeometry height="142" width="330" x="6064" y="3332.5" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-239" parent="u130w_49E-vowd3G54OP-238" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;whiteSpace=nowrap;fontStyle=0" value="- nomorAdmin: String" vertex="1">
+          <mxGeometry height="23" width="330" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-240" parent="u130w_49E-vowd3G54OP-238" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;fontStyle=0" value="" vertex="1">
+          <mxGeometry height="8" width="330" y="51" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-241" parent="u130w_49E-vowd3G54OP-238" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;whiteSpace=nowrap;fontStyle=0" value="+ kirim(pesan: String, tujuan: String): boolean&lt;br&gt;+ getJenis(): String&lt;br&gt;+ buatLinkChat(pesan: String): String&lt;br&gt;+ pesanBantuanPesanan(noInvoice: String): String&lt;br&gt;+ pesanLupaPassword(username: String): String" vertex="1">
+          <mxGeometry height="83" width="330" y="59" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-242" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;swimlaneFillColor=#FFFFFF;" value="&lt;b&gt;Produksi&lt;/b&gt;" vertex="1">
+          <mxGeometry height="217" width="240" x="4261" y="2887" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-243" parent="u130w_49E-vowd3G54OP-242" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;whiteSpace=nowrap;fontStyle=0" value="- idProduksi: int&lt;br&gt;- pesanan: Pesanan&lt;br&gt;- jadwalProduksi: Date&lt;br&gt;- statusProduksi: String&lt;br&gt;- catatanHasil: String" vertex="1">
+          <mxGeometry height="83" width="240" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-244" parent="u130w_49E-vowd3G54OP-242" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;fontStyle=0" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="111" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-245" parent="u130w_49E-vowd3G54OP-242" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;whiteSpace=nowrap;fontStyle=0" value="+ jadwalkan(tgl: Date): void&lt;br&gt;+ mulai(): void&lt;br&gt;+ selesaikan(catatan: String): void&lt;br&gt;+ getStatusProduksi(): String&lt;br&gt;+ simpan(): boolean&lt;br&gt;&lt;u&gt;+ getSiapProduksi(): List&amp;lt;Pesanan&amp;gt;&lt;/u&gt;" vertex="1">
+          <mxGeometry height="98" width="240" y="119" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-246" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;swimlaneFillColor=#FFFFFF;" value="&lt;b&gt;Pengiriman&lt;/b&gt;" vertex="1">
+          <mxGeometry height="247" width="310" x="5200" y="2872" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-247" parent="u130w_49E-vowd3G54OP-246" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;whiteSpace=nowrap;fontStyle=0" value="- idPengiriman: int&lt;br&gt;- pesanan: Pesanan&lt;br&gt;- kurir: Kurir&lt;br&gt;- jadwalKirim: Date&lt;br&gt;- tanggalTerima: Date&lt;br&gt;- statusKirim: String" vertex="1">
+          <mxGeometry height="98" width="310" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-248" parent="u130w_49E-vowd3G54OP-246" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;fontStyle=0" value="" vertex="1">
+          <mxGeometry height="8" width="310" y="126" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-249" parent="u130w_49E-vowd3G54OP-246" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;whiteSpace=nowrap;fontStyle=0" value="+ tetapkanKurir(k: Kurir, jadwal: Date): void&lt;br&gt;+ mulaiKirim(): void&lt;br&gt;+ konfirmasiTerima(): void&lt;br&gt;+ getStatusLacak(): String&lt;br&gt;+ simpan(): boolean&lt;br&gt;&lt;u&gt;+ getSiapKirim(): List&amp;lt;Pesanan&amp;gt;&lt;/u&gt;&lt;br&gt;&lt;u&gt;+ lacak(noInvoice: String): String&lt;/u&gt;" vertex="1">
+          <mxGeometry height="113" width="310" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-250" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;swimlaneFillColor=#FFFFFF;" value="&lt;b&gt;LaporanPenjualan&lt;/b&gt;" vertex="1">
+          <mxGeometry height="217" width="210" x="5230" y="2101" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-251" parent="u130w_49E-vowd3G54OP-250" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;whiteSpace=nowrap;fontStyle=0" value="- periode: String&lt;br&gt;- tanggalAcuan: Date&lt;br&gt;- periodeMulai: Date&lt;br&gt;- periodeSelesai: Date&lt;br&gt;- daftarPesanan: List&amp;lt;Pesanan&amp;gt;&lt;br&gt;- totalPenjualan: double" vertex="1">
+          <mxGeometry height="98" width="210" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-252" parent="u130w_49E-vowd3G54OP-250" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;fontStyle=0" value="" vertex="1">
+          <mxGeometry height="8" width="210" y="126" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-253" parent="u130w_49E-vowd3G54OP-250" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;whiteSpace=nowrap;fontStyle=0" value="+ generate(): void&lt;br&gt;+ hitungTotal(): double&lt;br&gt;+ getJudul(): String&lt;br&gt;+ cetak(): String&lt;br&gt;- tentukanPeriode(): void" vertex="1">
+          <mxGeometry height="83" width="210" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-254" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;swimlaneFillColor=#FFFFFF;" value="&lt;b&gt;NotifikasiInApp&lt;/b&gt;" vertex="1">
+          <mxGeometry height="166" width="320" x="5680" y="3332.5" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-255" parent="u130w_49E-vowd3G54OP-254" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;whiteSpace=nowrap;fontStyle=0" value="- idNotifikasi: int&lt;br&gt;- dibaca: boolean&lt;div&gt;- pesan: String&lt;/div&gt;&lt;div&gt;- tujuan: String&lt;/div&gt;" vertex="1">
+          <mxGeometry height="62" width="320" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-256" parent="u130w_49E-vowd3G54OP-254" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;fontStyle=0" value="" vertex="1">
+          <mxGeometry height="8" width="320" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-257" parent="u130w_49E-vowd3G54OP-254" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;whiteSpace=nowrap;fontStyle=0" value="+ kirim(pesan: String, tujuan: String): boolean&lt;br&gt;+ getJenis(): String&lt;br&gt;+ getBelumDibaca(tujuan: String): List&amp;lt;String&amp;gt;&lt;br&gt;+ tandaiDibaca(id: int): void" vertex="1">
+          <mxGeometry height="68" width="320" y="98" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-258" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;swimlaneFillColor=#FFFFFF;" value="&lt;b&gt;NotifikasiService&lt;/b&gt;" vertex="1">
+          <mxGeometry height="127" width="350" x="5810" y="2220" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-259" parent="u130w_49E-vowd3G54OP-258" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;whiteSpace=nowrap;fontStyle=0" value="- saluran: List&amp;lt;Notifikasi&amp;gt;" vertex="1">
+          <mxGeometry height="23" width="350" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-260" parent="u130w_49E-vowd3G54OP-258" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;fontStyle=0" value="" vertex="1">
+          <mxGeometry height="8" width="350" y="51" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-261" parent="u130w_49E-vowd3G54OP-258" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;whiteSpace=nowrap;fontStyle=0" value="+ tambahSaluran(n: Notifikasi): void&lt;br&gt;+ kirimKeSemua(pesan: String, tujuan: String): void&lt;br&gt;+ notifPembayaranBaru(b: Pembayaran): void&lt;br&gt;+ notifSiapAntar(k: Kurir, p: Pesanan): void" vertex="1">
+          <mxGeometry height="68" width="350" y="59" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-262" edge="1" parent="1" source="u130w_49E-vowd3G54OP-161" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#FFFFFF;fontSize=11;strokeColor=#000000;endArrow=block;endFill=0;endSize=14;entryX=0.566;entryY=1.004;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0.999;exitY=0.187;exitDx=0;exitDy=0;exitPerimeter=0;jumpStyle=arc;fontStyle=0" target="u130w_49E-vowd3G54OP-157" value="">
+          <mxGeometry relative="1" x="0.0096" as="geometry">
+            <Array as="points">
+              <mxPoint x="5079.7" y="2090" />
+              <mxPoint x="5693.8" y="2090" />
+            </Array>
+            <mxPoint x="5100" y="2101" as="sourcePoint" />
+            <mxPoint x="5690" y="1729.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-263" edge="1" parent="1" source="u130w_49E-vowd3G54OP-174" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#FFFFFF;fontSize=11;strokeColor=#000000;endArrow=block;endFill=0;endSize=14;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.501;entryY=1.01;entryDx=0;entryDy=0;entryPerimeter=0;fontStyle=0" target="u130w_49E-vowd3G54OP-157" value="">
+          <mxGeometry relative="1" x="0.0041" as="geometry">
+            <Array as="points">
+              <mxPoint x="5670.4" y="1936" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-264" edge="1" parent="1" source="u130w_49E-vowd3G54OP-178" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#FFFFFF;fontSize=11;strokeColor=#000000;endArrow=block;endFill=0;endSize=14;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.361;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;fontStyle=0" value="" target="u130w_49E-vowd3G54OP-157">
+          <mxGeometry relative="1" x="0.06" as="geometry">
+            <Array as="points">
+              <mxPoint x="5580" y="3541" />
+              <mxPoint x="5619.9" y="3541" />
+            </Array>
+            </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-265" edge="1" parent="1" source="u130w_49E-vowd3G54OP-198" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#FFFFFF;fontSize=11;strokeColor=#000000;endArrow=block;endFill=0;endSize=14;exitX=0.167;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;fontStyle=0;entryX=0.578;entryY=1;entryDx=0;entryDy=0;" value="" target="u130w_49E-vowd3G54OP-194">
+          <mxGeometry relative="1" x="-0.1535" as="geometry">
+            </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-266" edge="1" parent="1" source="u130w_49E-vowd3G54OP-202" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#FFFFFF;fontSize=11;strokeColor=#000000;endArrow=block;endFill=0;endSize=14;fontStyle=0" target="u130w_49E-vowd3G54OP-194" value="">
+          <mxGeometry relative="1" x="0.3776" as="geometry">
+            <Array as="points">
+              <mxPoint x="4497" y="3623.5" />
+              <mxPoint x="4380" y="3623.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-267" edge="1" parent="1" source="u130w_49E-vowd3G54OP-226" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#FFFFFF;fontSize=11;strokeColor=#000000;endArrow=block;endFill=0;endSize=14;entryX=0.434;entryY=0.988;entryDx=0;entryDy=0;entryPerimeter=0;fontStyle=0" target="u130w_49E-vowd3G54OP-225" value="">
+          <mxGeometry relative="1" x="0.1881" as="geometry">
+            <Array as="points">
+              <mxPoint x="4828" y="3260" />
+              <mxPoint x="4936.2" y="3260" />
+            </Array>
+            <mxPoint x="4940" y="3150" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-268" edge="1" parent="1" source="u130w_49E-vowd3G54OP-230" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#FFFFFF;fontSize=11;strokeColor=#000000;endArrow=block;endFill=0;endSize=14;entryX=0.631;entryY=1.008;entryDx=0;entryDy=0;entryPerimeter=0;fontStyle=0" target="u130w_49E-vowd3G54OP-225" value="">
+          <mxGeometry relative="1" x="0.0351" as="geometry">
+            <Array as="points">
+              <mxPoint x="5118" y="3260" />
+              <mxPoint x="5007.2" y="3260" />
+            </Array>
+            <mxPoint x="5010" y="3150" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-269" edge="1" parent="1" source="u130w_49E-vowd3G54OP-238" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#FFFFFF;fontSize=11;strokeColor=#000000;endArrow=block;endFill=0;endSize=14;dashed=1;exitX=0.384;exitY=-0.014;exitDx=0;exitDy=0;exitPerimeter=0;fontStyle=0" target="u130w_49E-vowd3G54OP-237" value="">
+          <mxGeometry relative="1" x="-0.2168" as="geometry">
+            <Array as="points">
+              <mxPoint x="6190.7" y="3196.5" />
+              <mxPoint x="6030" y="3196.5" />
+            </Array>
+            <mxPoint x="6030" y="3080" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-270" edge="1" parent="1" source="u130w_49E-vowd3G54OP-254" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#FFFFFF;fontSize=11;strokeColor=#000000;endArrow=block;endFill=0;endSize=14;dashed=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.391;entryY=1.011;entryDx=0;entryDy=0;entryPerimeter=0;fontStyle=0" target="u130w_49E-vowd3G54OP-237" value="">
+          <mxGeometry relative="1" x="-0.1577" as="geometry">
+            <Array as="points">
+              <mxPoint x="5855" y="3196.5" />
+              <mxPoint x="5950.1" y="3196.5" />
+            </Array>
+            <mxPoint x="5950" y="3080" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-271" edge="1" parent="1" source="u130w_49E-vowd3G54OP-210" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#FFFFFF;fontSize=11;strokeColor=#000000;startArrow=diamond;startFill=1;startSize=14;endArrow=none;fontStyle=0" target="u130w_49E-vowd3G54OP-206" value="berisi">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-272" connectable="0" parent="u130w_49E-vowd3G54OP-271" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=11;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.85" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-273" connectable="0" parent="u130w_49E-vowd3G54OP-271" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=11;labelBackgroundColor=#FFFFFF;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.85" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-274" edge="1" parent="1" source="u130w_49E-vowd3G54OP-218" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#FFFFFF;fontSize=11;strokeColor=#000000;startArrow=diamond;startFill=1;startSize=14;endArrow=none;fontStyle=0" target="u130w_49E-vowd3G54OP-214" value="terdiri dari">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-275" connectable="0" parent="u130w_49E-vowd3G54OP-274" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=11;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.85" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-276" connectable="0" parent="u130w_49E-vowd3G54OP-274" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=11;labelBackgroundColor=#FFFFFF;" value="1..*" vertex="1">
+          <mxGeometry relative="1" x="0.85" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-277" edge="1" parent="1" source="u130w_49E-vowd3G54OP-202" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#FFFFFF;fontSize=11;strokeColor=#000000;startArrow=diamond;startFill=0;startSize=14;endArrow=none;fontStyle=0" target="u130w_49E-vowd3G54OP-198" value="berisi">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-278" connectable="0" parent="u130w_49E-vowd3G54OP-277" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=11;labelBackgroundColor=#FFFFFF;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="-0.85" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-279" connectable="0" parent="u130w_49E-vowd3G54OP-277" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=11;labelBackgroundColor=#FFFFFF;" value="1..*" vertex="1">
+          <mxGeometry relative="1" x="0.85" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-280" edge="1" parent="1" source="u130w_49E-vowd3G54OP-258" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#FFFFFF;fontSize=11;strokeColor=#000000;startArrow=diamond;startFill=0;startSize=14;endArrow=none;fontStyle=0" target="u130w_49E-vowd3G54OP-234" value="memakai saluran">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-281" connectable="0" parent="u130w_49E-vowd3G54OP-280" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=11;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.85" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-282" connectable="0" parent="u130w_49E-vowd3G54OP-280" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=11;labelBackgroundColor=#FFFFFF;" value="1..*" vertex="1">
+          <mxGeometry relative="1" x="0.85" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-283" edge="1" parent="1" source="u130w_49E-vowd3G54OP-250" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#FFFFFF;fontSize=11;strokeColor=#000000;startArrow=diamond;startFill=0;startSize=14;endArrow=none;fontStyle=0" target="u130w_49E-vowd3G54OP-218" value="merekap">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="5261" y="2500" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-284" connectable="0" parent="u130w_49E-vowd3G54OP-283" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=11;labelBackgroundColor=#FFFFFF;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="-0.7821" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-285" connectable="0" parent="u130w_49E-vowd3G54OP-283" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=11;labelBackgroundColor=#FFFFFF;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.85" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-286" edge="1" parent="1" source="u130w_49E-vowd3G54OP-158" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#FFFFFF;fontSize=11;strokeColor=#000000;endArrow=none;endFill=0;endSize=10;fontStyle=0" target="u130w_49E-vowd3G54OP-210" value="memiliki">
+          <mxGeometry relative="1" x="-0.0006" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-287" connectable="0" parent="u130w_49E-vowd3G54OP-286" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=11;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.85" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-288" connectable="0" parent="u130w_49E-vowd3G54OP-286" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=11;labelBackgroundColor=#FFFFFF;" value="1..1" vertex="1">
+          <mxGeometry relative="1" x="0.8511" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-290" edge="1" parent="1" source="u130w_49E-vowd3G54OP-158" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#FFFFFF;fontSize=11;strokeColor=#000000;endArrow=none;endFill=0;endSize=10;fontStyle=0" target="u130w_49E-vowd3G54OP-218" value="membuat">
+          <mxGeometry relative="1" x="-0.0354" as="geometry">
+            <Array as="points">
+              <mxPoint x="4950" y="2170" />
+              <mxPoint x="4950" y="2170" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-291" connectable="0" parent="u130w_49E-vowd3G54OP-290" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=11;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.8319" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-292" connectable="0" parent="u130w_49E-vowd3G54OP-290" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=11;labelBackgroundColor=#FFFFFF;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.8496" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-293" edge="1" parent="1" source="u130w_49E-vowd3G54OP-206" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#FFFFFF;fontSize=11;strokeColor=#000000;endArrow=none;endFill=0;endSize=10;fontStyle=0" target="u130w_49E-vowd3G54OP-194" value="">
+          <mxGeometry relative="1" x="0.0028" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-294" connectable="0" parent="u130w_49E-vowd3G54OP-293" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=11;labelBackgroundColor=#FFFFFF;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="-0.8519" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-295" connectable="0" parent="u130w_49E-vowd3G54OP-293" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=11;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.8519" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-296" edge="1" parent="1" source="u130w_49E-vowd3G54OP-214" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#FFFFFF;fontSize=11;strokeColor=#000000;endArrow=none;endFill=0;endSize=10;fontStyle=0" target="u130w_49E-vowd3G54OP-194" value="">
+          <mxGeometry relative="1" x="-0.001" as="geometry">
+            <Array as="points">
+              <mxPoint x="4645" y="3403.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-297" connectable="0" parent="u130w_49E-vowd3G54OP-296" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=11;labelBackgroundColor=#FFFFFF;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="-0.854" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-298" connectable="0" parent="u130w_49E-vowd3G54OP-296" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=11;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.8559" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-299" edge="1" parent="1" source="u130w_49E-vowd3G54OP-194" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#FFFFFF;fontSize=11;strokeColor=#000000;endArrow=none;endFill=0;endSize=10;fontStyle=0" target="u130w_49E-vowd3G54OP-186" value="termasuk">
+          <mxGeometry relative="1" x="-0.1965" as="geometry">
+            <Array as="points">
+              <mxPoint x="4260" y="3618.5" />
+              <mxPoint x="4110" y="3618.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-300" connectable="0" parent="u130w_49E-vowd3G54OP-299" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=11;labelBackgroundColor=#FFFFFF;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="-0.8515" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-301" connectable="0" parent="u130w_49E-vowd3G54OP-299" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=11;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.8166" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-302" edge="1" parent="1" source="u130w_49E-vowd3G54OP-218" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#FFFFFF;fontSize=11;strokeColor=#000000;endArrow=none;endFill=0;endSize=10;fontStyle=0" target="u130w_49E-vowd3G54OP-222" value="dibayar lewat">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="4971" y="2860" />
+              <mxPoint x="4971" y="2860" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-303" connectable="0" parent="u130w_49E-vowd3G54OP-302" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=11;labelBackgroundColor=#FFFFFF;" value="1..1" vertex="1">
+          <mxGeometry relative="1" x="-0.8333" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-304" connectable="0" parent="u130w_49E-vowd3G54OP-302" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=11;labelBackgroundColor=#FFFFFF;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.8481" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-305" edge="1" parent="1" source="u130w_49E-vowd3G54OP-218" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#FFFFFF;fontSize=11;strokeColor=#000000;endArrow=none;endFill=0;endSize=10;fontStyle=0" target="u130w_49E-vowd3G54OP-242" value="diproduksi">
+          <mxGeometry relative="1" x="-0.0007" as="geometry">
+            <Array as="points">
+              <mxPoint x="4520" y="2540" />
+              <mxPoint x="4520" y="2995.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-306" connectable="0" parent="u130w_49E-vowd3G54OP-305" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=11;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.848" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-307" connectable="0" parent="u130w_49E-vowd3G54OP-305" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=11;labelBackgroundColor=#FFFFFF;" value="0..1" vertex="1">
+          <mxGeometry relative="1" x="0.8578" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-308" edge="1" parent="1" source="u130w_49E-vowd3G54OP-218" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#FFFFFF;fontSize=11;strokeColor=#000000;endArrow=none;endFill=0;endSize=10;jumpStyle=arc;fontStyle=0" target="u130w_49E-vowd3G54OP-246" value="dikirim">
+          <mxGeometry relative="1" x="-0.0295" as="geometry">
+            <Array as="points">
+              <mxPoint x="5355" y="2520" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-309" connectable="0" parent="u130w_49E-vowd3G54OP-308" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=11;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.848" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-310" connectable="0" parent="u130w_49E-vowd3G54OP-308" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontColor,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;labelBackgroundColor=#FFFFFF;fontStyle=0" value="&lt;span style=&quot;font-weight: 700;&quot;&gt;0..1&lt;/span&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.9475" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-311" edge="1" parent="1" source="u130w_49E-vowd3G54OP-246" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#FFFFFF;fontSize=11;strokeColor=#000000;endArrow=none;endFill=0;endSize=10;fontStyle=0" target="u130w_49E-vowd3G54OP-178" value="diantar">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-312" connectable="0" parent="u130w_49E-vowd3G54OP-311" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=11;labelBackgroundColor=#FFFFFF;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="-0.85" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-313" connectable="0" parent="u130w_49E-vowd3G54OP-311" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=11;labelBackgroundColor=#FFFFFF;" value="1..1" vertex="1">
+          <mxGeometry relative="1" x="0.85" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-315" edge="1" parent="1" source="u130w_49E-vowd3G54OP-174" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#FFFFFF;fontSize=11;strokeColor=#000000;endArrow=none;endFill=0;endSize=10;fontStyle=0" target="u130w_49E-vowd3G54OP-158" value="mengelola akun">
+          <mxGeometry relative="1" x="0.0244" as="geometry">
+            <Array as="points">
+              <mxPoint x="5132.5" y="1950" />
+              <mxPoint x="5132.5" y="2050" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-316" connectable="0" parent="u130w_49E-vowd3G54OP-315" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontColor,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;labelBackgroundColor=#FFFFFF;fontStyle=0" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.8732" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-317" connectable="0" parent="u130w_49E-vowd3G54OP-315" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontColor,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;labelBackgroundColor=#FFFFFF;fontStyle=0" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.9122" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-318" edge="1" parent="1" source="u130w_49E-vowd3G54OP-154" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#FFFFFF;fontSize=11;strokeColor=#000000;endArrow=none;endFill=0;endSize=10;fontStyle=0" target="u130w_49E-vowd3G54OP-182" value="">
+          <mxGeometry relative="1" x="0.0012" as="geometry" />
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-319" connectable="0" parent="u130w_49E-vowd3G54OP-318" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontColor,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;labelBackgroundColor=#FFFFFF;fontStyle=0" value="mencatat sesi" vertex="1">
+          <mxGeometry relative="1" x="0.356" y="2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-320" connectable="0" parent="u130w_49E-vowd3G54OP-318" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontColor,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;labelBackgroundColor=#FFFFFF;fontStyle=0" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.9657" y="-2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-321" connectable="0" parent="u130w_49E-vowd3G54OP-318" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontColor,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;labelBackgroundColor=#FFFFFF;fontStyle=0" value="0..1" vertex="1">
+          <mxGeometry relative="1" x="-0.9607" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-322" edge="1" parent="1" source="u130w_49E-vowd3G54OP-154" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#FFFFFF;fontSize=11;strokeColor=#000000;endArrow=none;endFill=0;endSize=10;fontStyle=0" target="u130w_49E-vowd3G54OP-238" value="">
+          <mxGeometry relative="1" x="-0.0165" as="geometry">
+            <Array as="points">
+              <mxPoint x="6220" y="1610" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-323" connectable="0" parent="u130w_49E-vowd3G54OP-322" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontColor,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;labelBackgroundColor=#FFFFFF;fontStyle=0" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="-0.9861" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-324" connectable="0" parent="u130w_49E-vowd3G54OP-322" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontColor,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;labelBackgroundColor=#FFFFFF;fontStyle=0" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.9799" y="-1" as="geometry">
+            <mxPoint y="1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-325" connectable="0" parent="u130w_49E-vowd3G54OP-322" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontColor,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;labelBackgroundColor=#FFFFFF;fontStyle=0" value="menghubungi admin lewat" vertex="1">
+          <mxGeometry relative="1" x="-0.6018" y="-5" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-326" edge="1" parent="1" source="u130w_49E-vowd3G54OP-258" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#FFFFFF;fontSize=11;strokeColor=#000000;endArrow=none;endFill=0;endSize=10;entryX=0.639;entryY=-0.006;entryDx=0;entryDy=0;entryPerimeter=0;fontStyle=0;exitX=0;exitY=0.75;exitDx=0;exitDy=0;" target="u130w_49E-vowd3G54OP-222" value="">
+          <mxGeometry relative="1" x="0.1199" as="geometry">
+            <Array as="points">
+              <mxPoint x="5810" y="2360" />
+              <mxPoint x="5400" y="2360" />
+              <mxPoint x="5400" y="2822.5" />
+              <mxPoint x="5010" y="2822.5" />
+            </Array>
+            <mxPoint x="5810" y="2360" as="sourcePoint" />
+            <mxPoint x="5011.48" y="2924.0299999999997" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-327" connectable="0" parent="u130w_49E-vowd3G54OP-326" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontColor,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;labelBackgroundColor=#FFFFFF;fontStyle=0" value="memberi notifikasi" vertex="1">
+          <mxGeometry relative="1" x="-0.3507" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-328" connectable="0" parent="u130w_49E-vowd3G54OP-326" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontColor,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;labelBackgroundColor=#FFFFFF;fontStyle=0" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.9159" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-329" connectable="0" parent="u130w_49E-vowd3G54OP-326" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontColor,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;labelBackgroundColor=#FFFFFF;fontStyle=0" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.9619" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-330" edge="1" parent="1" source="u130w_49E-vowd3G54OP-259" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#FFFFFF;fontSize=11;strokeColor=#000000;endArrow=none;endFill=0;endSize=10;entryX=0.845;entryY=0.002;entryDx=0;entryDy=0;entryPerimeter=0;fontStyle=0" target="u130w_49E-vowd3G54OP-178" value="">
+          <mxGeometry relative="1" x="0.012" as="geometry">
+            <mxPoint x="5840" y="2303.5" as="sourcePoint" />
+            <mxPoint x="5490" y="3474" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-331" connectable="0" parent="u130w_49E-vowd3G54OP-330" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontColor,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;labelBackgroundColor=#FFFFFF;fontStyle=0" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.9779" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-332" connectable="0" parent="u130w_49E-vowd3G54OP-330" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontColor,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;labelBackgroundColor=#FFFFFF;fontStyle=0" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.9719" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-333" connectable="0" parent="u130w_49E-vowd3G54OP-330" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontColor,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;labelBackgroundColor=#FFFFFF;fontStyle=0" value="memberi notifikasi" vertex="1">
+          <mxGeometry relative="1" x="-0.5012" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-334" edge="1" parent="1" source="u130w_49E-vowd3G54OP-174" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.573;entryY=0.007;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;endArrow=none;endFill=0;fontStyle=0" target="u130w_49E-vowd3G54OP-250">
+          <mxGeometry relative="1" x="0.5228" as="geometry">
+            <Array as="points">
+              <mxPoint x="5350.3" y="2050.5" />
+              <mxPoint x="5350" y="2101.4" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-335" connectable="0" parent="u130w_49E-vowd3G54OP-334" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontColor,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;fontStyle=0" value="membuat" vertex="1">
+          <mxGeometry relative="1" x="0.3325" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-336" connectable="0" parent="u130w_49E-vowd3G54OP-334" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontColor,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;fontStyle=0" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.7335" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-337" connectable="0" parent="u130w_49E-vowd3G54OP-334" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontColor,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;fontStyle=0" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.6525" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-338" edge="1" parent="1" source="u130w_49E-vowd3G54OP-174" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.696;entryY=0.012;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;endArrow=none;endFill=0;fontStyle=0" target="u130w_49E-vowd3G54OP-218">
+          <mxGeometry relative="1" x="-0.0009" as="geometry">
+            <Array as="points">
+              <mxPoint x="5266.3" y="2070" />
+              <mxPoint x="5140" y="2070" />
+              <mxPoint x="5140" y="2198.5" />
+              <mxPoint x="5055.3" y="2198.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-339" connectable="0" parent="u130w_49E-vowd3G54OP-338" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontColor,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;fontStyle=0" value="mengelola" vertex="1">
+          <mxGeometry relative="1" x="0.4637" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-340" connectable="0" parent="u130w_49E-vowd3G54OP-338" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontColor,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;fontStyle=0" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.9458" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u130w_49E-vowd3G54OP-341" connectable="0" parent="u130w_49E-vowd3G54OP-338" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontColor,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;fontStyle=0" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.9747" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="qwR7LuhrQ95kTobtEbjx-1" edge="1" parent="1" source="u130w_49E-vowd3G54OP-211" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.001;entryY=0.417;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;exitX=1;exitY=0.061;exitDx=0;exitDy=0;exitPerimeter=0;" target="u130w_49E-vowd3G54OP-219">
+          <mxGeometry relative="1" x="-0.0574" as="geometry">
+            <Array as="points">
+              <mxPoint x="4475" y="2520" />
+              <mxPoint x="4615.5" y="2520" />
+              <mxPoint x="4615.5" y="2419.9" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="qwR7LuhrQ95kTobtEbjx-4" connectable="0" parent="qwR7LuhrQ95kTobtEbjx-1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="1..1" vertex="1">
+          <mxGeometry relative="1" x="-0.7987" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="qwR7LuhrQ95kTobtEbjx-5" connectable="0" parent="qwR7LuhrQ95kTobtEbjx-1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.8931" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="qwR7LuhrQ95kTobtEbjx-6" connectable="0" parent="qwR7LuhrQ95kTobtEbjx-1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="menghasilkan" vertex="1">
+          <mxGeometry relative="1" x="-0.0354" y="-4" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  </mxfile>
