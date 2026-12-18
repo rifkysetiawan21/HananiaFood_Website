@@ -9,6 +9,8 @@ use App\Http\Controllers\Api\KeranjangController;
 use App\Http\Controllers\Api\PesananController;
 use App\Http\Controllers\Api\StatusPesananController;
 use App\Http\Controllers\Api\PembayaranController;
+use App\Http\Controllers\Api\ProduksiController;
+use App\Http\Controllers\Api\PengirimanController;
 
 // 1. Autentikasi & Pelanggan (PIC 1: Walgi Renden)
 Route::prefix('auth')->group(function () {
@@ -67,4 +69,21 @@ Route::middleware(['auth:sanctum', 'aktif'])->group(function () {
 
 Route::middleware(['auth:sanctum', 'aktif', 'admin'])->group(function () {
     Route::post('/admin/pesanan/{id}/pembayaran/verifikasi', [PembayaranController::class, 'verifikasi']);
+});
+
+// 4. Produksi Dapur, Pengiriman, & Kurir (PIC 4: Faroq Dzaky)
+Route::middleware(['auth:sanctum', 'aktif', 'admin'])->group(function () {
+    Route::post('/admin/pesanan/{id}/produksi/mulai', [ProduksiController::class, 'mulai']);
+    Route::post('/admin/pesanan/{id}/produksi/selesai', [ProduksiController::class, 'selesaiMasak']);
+    Route::put('/admin/pesanan/{id}/produksi', [ProduksiController::class, 'simpanStatus']);
+
+    Route::get('/admin/kurir', [PengirimanController::class, 'daftarKurir']);
+    Route::put('/admin/pesanan/{id}/pengiriman', [PengirimanController::class, 'tetapkanKurir']);
+    Route::post('/admin/pesanan/{id}/pengiriman/verifikasi', [PengirimanController::class, 'verifikasiAntar']);
+});
+
+Route::middleware(['auth:sanctum', 'aktif'])->group(function () {
+    Route::patch('/kurir/pesanan/{id}/estimasi', [PengirimanController::class, 'ubahEstimasi']);
+    Route::post('/kurir/pesanan/{id}/bukti-antar', [PengirimanController::class, 'unggahBuktiAntar']);
+    Route::get('/pesanan/{id}/pengiriman/bukti', [PengirimanController::class, 'lihatBuktiAntar']);
 });
