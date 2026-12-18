@@ -6,6 +6,9 @@ use App\Http\Controllers\Api\PelangganController;
 use App\Http\Controllers\Api\MenuController;
 use App\Http\Controllers\Api\KategoriController;
 use App\Http\Controllers\Api\KeranjangController;
+use App\Http\Controllers\Api\PesananController;
+use App\Http\Controllers\Api\StatusPesananController;
+use App\Http\Controllers\Api\PembayaranController;
 
 // 1. Autentikasi & Pelanggan (PIC 1: Walgi Renden)
 Route::prefix('auth')->group(function () {
@@ -47,3 +50,21 @@ Route::prefix('keranjang')
         Route::get('/', [KeranjangController::class, 'index']);
         Route::put('/items', [KeranjangController::class, 'updateItem']);
     });
+
+// 3. Pesanan, Status Pesanan, & Pembayaran (PIC 3: Muhammad Rifky Setiawan)
+Route::middleware(['auth:sanctum', 'aktif'])->group(function () {
+    Route::get('/pesanan', [PesananController::class, 'index']);
+    Route::post('/pesanan/checkout', [PesananController::class, 'checkout']);
+    Route::get('/pesanan/{id}', [PesananController::class, 'show']);
+
+    Route::post('/pesanan/{id}/batal', [StatusPesananController::class, 'batal']);
+    Route::post('/pesanan/{id}/selesai', [StatusPesananController::class, 'selesai']);
+
+    Route::patch('/pesanan/{id}/pembayaran/metode', [PembayaranController::class, 'ubahMetode']);
+    Route::post('/pesanan/{id}/pembayaran/bukti', [PembayaranController::class, 'unggahBukti']);
+    Route::get('/pesanan/{id}/pembayaran/bukti', [PembayaranController::class, 'lihatBukti']);
+});
+
+Route::middleware(['auth:sanctum', 'aktif', 'admin'])->group(function () {
+    Route::post('/admin/pesanan/{id}/pembayaran/verifikasi', [PembayaranController::class, 'verifikasi']);
+});
