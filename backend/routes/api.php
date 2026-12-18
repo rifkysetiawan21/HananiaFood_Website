@@ -11,6 +11,8 @@ use App\Http\Controllers\Api\StatusPesananController;
 use App\Http\Controllers\Api\PembayaranController;
 use App\Http\Controllers\Api\ProduksiController;
 use App\Http\Controllers\Api\PengirimanController;
+use App\Http\Controllers\Api\NotifikasiController;
+use App\Http\Controllers\Api\LaporanController;
 
 // 1. Autentikasi & Pelanggan (PIC 1: Walgi Renden)
 Route::prefix('auth')->group(function () {
@@ -86,4 +88,18 @@ Route::middleware(['auth:sanctum', 'aktif'])->group(function () {
     Route::patch('/kurir/pesanan/{id}/estimasi', [PengirimanController::class, 'ubahEstimasi']);
     Route::post('/kurir/pesanan/{id}/bukti-antar', [PengirimanController::class, 'unggahBuktiAntar']);
     Route::get('/pesanan/{id}/pengiriman/bukti', [PengirimanController::class, 'lihatBuktiAntar']);
+});
+
+// 5. Notifikasi, Dashboard, & Laporan Penjualan (PIC 5: Satria Ari Permana)
+Route::middleware(['auth:sanctum', 'aktif'])->group(function () {
+    Route::get('/notifikasi', [NotifikasiController::class, 'index']);
+    Route::patch('/notifikasi/{id}/baca', [NotifikasiController::class, 'baca']);
+    Route::patch('/notifikasi/baca-semua', [NotifikasiController::class, 'bacaSemua']);
+});
+
+Route::middleware(['auth:sanctum', 'aktif', 'admin'])->group(function () {
+    Route::post('/notifikasi', [NotifikasiController::class, 'tambah']);
+    Route::get('/admin/dashboard', [LaporanController::class, 'dashboard']);
+    Route::get('/admin/laporan/penjualan', [LaporanController::class, 'penjualan']);
+    Route::get('/admin/laporan/ringkasan', [LaporanController::class, 'ringkasan']);
 });
